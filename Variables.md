@@ -45,5 +45,5 @@ Use contexts to namespace related groups of variables and help organise your cod
 #### context="@"
 Points to the current static context set by the `{exp:stash:context}` tag.
 
-### context="@URI"
+#### context="@URI"
 Points to the full URI of the current page.
