@@ -5,12 +5,13 @@
   * [[Lists]]  
   * [[Conditionals]] 
   * [[Manipulating parse order]] 
-  * [[Caching]]   
+  * [[Caching]]  
 * Advanced use
   * [[Bundles]]   
   * [[Embeds]]   
   * [[Template design patterns]]   
-  * [[Mustash]]   
+  * [[Mustash]] 
+[[Terminology]]   
 * Tag reference
   * [[{exp:stash:get}]]   
   * [[{exp:stash:set}]]   
