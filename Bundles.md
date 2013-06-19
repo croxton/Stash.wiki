@@ -13,7 +13,9 @@ This is the default bundle for all variables captured by the `{exp:stash:static}
 
 ### Basic use
 
-### Cache-breaking
-Bundles can be a useful when you need to clear a group of cached variables that are related in some way.
+        {exp:stash:set name="foo" bundle="my_custom_bundle"}
 
 ### Saving form data to a custom bundle
+
+### Cache-breaking
+Bundles can be a useful when you need to clear a group of cached variables that are related in some way.
