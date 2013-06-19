@@ -40,7 +40,7 @@ This guide is intended to make you immediately productive with Stash, and help y
 * Context
 * Set/get syntax
 * Blocks and default values
-* Append/preppend
+* Append/prepend
 * Match/against
 * Filtering
 * String manipulations
