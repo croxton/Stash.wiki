@@ -1,7 +1,8 @@
 1. Copy the stash folder to ./system/expressionengine/third_party/
 2. In the CP, navigate to Add-ons > Modules and click the 'Install' link for the Stash module and the Stash extension
-3. Create a folder to contain your Stash template files. Ideally this should be above the public webroot of your website.
-4. Open your webroot index.php file, find the "CUSTOM CONFIG VALUES" section and add the following lines:
+3. Create a folder to contain your Stash template files, e.g. 'stash_templates'. Ideally this should be **above** the public webroot of your website.
+4. Create a folder to contain your Stash static cache files, e.g. 'stash_cache'. This must be **below** the public webroot of your website. Set permissions to 777 or change the owner of the directory (CHOWN) to the user PHP runs as.
+5. Open your webroot index.php file, find the "CUSTOM CONFIG VALUES" section and add the following lines:
 
         $assign_to_config['stash_file_basepath'] = '/path/to/stash_templates/';
         $assign_to_config['stash_file_sync'] = TRUE; // set to FALSE for production
