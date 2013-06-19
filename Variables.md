@@ -47,3 +47,6 @@ Points to the current static context set by the `{exp:stash:context}` tag.
 
 #### context="@URI"
 Points to the full URI of the current page.
+
+### Bundle
+Bundles are categories for variables. There are three default bundles: _default_, _template_ and _static_. 
