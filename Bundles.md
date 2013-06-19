@@ -17,7 +17,7 @@ This is the default bundle for all variables captured by the `{exp:stash:static}
 
 ### Saving form data to a custom bundle
 
-The `{exp:stash:bundle}` tag can be used to save a group of variables into a single variable in a defined bundle. This is more efficient when saving a large number of form variables.
+When you need to persist form values across pages, the `{exp:stash:bundle}` tag can be used to save a group of variables into a single variable in a defined bundle. This is more efficient when saving a large number of form variables.
 
     {!-- set a static context for the form values, which we can reference as '@' --}
     {exp:stash:context name="my_search_form"}
