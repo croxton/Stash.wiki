@@ -21,6 +21,9 @@ _Variables that you create are available to templates embedded below the level a
 	    {stash:content}Some content{/stash:content}
     {/exp:stash:set}
 
+    {!-- get a variable from the $_GET or $_POST superglobal arrays --}
+    {exp:stash:get name="foo" dynamic="yes"}
+
 ##Append / prepend
 
     {exp:stash:set name="foo"}bar{/exp:stash:set}
