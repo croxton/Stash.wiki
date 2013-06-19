@@ -2,6 +2,8 @@ Bundles are categories for variables. There are three default bundles: _default_
 
 If you are using Mustash, you can create and manage your bundles in the Control Panel interface.
 
+Built-in bundles
+
 #### bundle="default"
 This is the default place for all variables and lists that you create in your templates using the set/get syntax.
 
