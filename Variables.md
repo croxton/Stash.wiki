@@ -17,8 +17,8 @@ _Variables that you create are available to templates embedded below the level a
 
     {!-- set multiple variables in one go --}
     {exp:stash:set}
-	{stash:title}A title{/stash:title}	
-	{stash:content}Some content{/stash:content}
+	    {stash:title}A title{/stash:title}	
+	    {stash:content}Some content{/stash:content}
     {/exp:stash:set}
 
 ##Append/Prepend
