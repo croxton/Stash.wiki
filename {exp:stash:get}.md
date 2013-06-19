@@ -51,7 +51,7 @@ Retrieve the variable in the natural parse order of the template (like a standar
 ##### `process="end"`
 Retrieve the variable at the end of template parsing after other tags and variables have been parsed
 
-#### priority = [int]
+#### priority = [ _int_ ]
 Determines the order in which the variable is retrieved when using process="end". Lower numbers are parsed first (default="1")
 
 #### strip_tags = [ yes | no ]
