@@ -94,7 +94,7 @@ Set a default value for your variable placeholders.
     Do this
     {/if}
 
-###Switchee integration
+###Switchee
 
     {!-- Set a native Stash variable --}
     {exp:stash:set_value name="foo" value="bar"}
