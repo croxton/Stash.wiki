@@ -1,4 +1,4 @@
-[Get started](wiki#get-started)  
+[Get started](/wiki#get-started)  
 [Tag reference](home#tag-reference)  
 [Basic concepts](home#basic-concepts)  
 [Advanced use](home#advanced-use)  
