@@ -40,8 +40,10 @@ Use for pagination, search queries, or chunks of personalised content that you n
 A 'site' variable is set only once until it expires, and is visible to ALL site visitors. Use for caching common parts of your template.
 
 ###Context
-Use contexts to namespace related groups of variables and help organise your code. Contexts may be environmental (for example, the page uri), arbitrary ('my_context'), or a pointer.
+Use contexts to namespace related groups of variables and help organise your code. Contexts may be environmental (for example, the page uri), arbitrary ('my_context'), or a pointer. Pointers point to a predefined context:
 
-#### `context="@"`
+#### context="@"
+Points to the current static context set by the `{exp:stash:context}` tag.
 
-### `context="@URI"`
+### context="@URI"
+Points to the full URI of the current page.
