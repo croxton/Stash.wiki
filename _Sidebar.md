@@ -1,16 +1,11 @@
 * [[Home]] 
-* [[Setup]]    
-* Basic use
-  * [[Variables]]     
-  * [[Lists]]  
-  * [[Conditionals]] 
-  * [[Manipulating parse order]] 
-  * [[Caching]]  
-* Advanced use
-  * [[Bundles]]   
-  * [[Embeds]]   
-  * [[Template design patterns]]   
-  * [[Mustash]]  
+* [[Setup]]
+* [[Variables]]     
+* [[Lists]]  
+* [[Bundles]]   
+* [[Embeds]]   
+* [[Caching]]  
+* [[Template design patterns]]
 * [[Terminology]]  
 * Tag reference
   * [[{exp:stash:get}]]   
