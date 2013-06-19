@@ -38,4 +38,11 @@ _Variables that you create are available to templates embedded below the level a
     {!-- validating the value against a regular expression --}
     {exp:stash:get name="foo" dynamic="yes" match="#^[a-zA-Z0-9]+$#"}
 
+##Default values
+    {exp:stash:get name="foo" default="bar"}
+
+    {exp:stash:block name="foo"}
+    bar
+    {/exp:stash:block}
+
 If the variable you are trying to append or prepend to doesn't exist, it will be created.
