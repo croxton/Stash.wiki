@@ -30,6 +30,12 @@ _Variables that you create are available to templates embedded below the level a
 
 ###Shortcut syntax
 
+    {!-- set a variable --}
+    {exp:stash:foo}bar{/exp:stash:foo}
+
+    {!-- get a variable --}
+    {exp:stash:foo}
+
 ##Append / prepend
 
     {exp:stash:set name="foo"}bar{/exp:stash:set}
