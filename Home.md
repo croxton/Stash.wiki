@@ -5,7 +5,23 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[Installing Stash]]   
 [[Upgrading Stash]]
 
+# Basic concepts
+
+[[Variables]]
+[[Conditionals]]
+[[Parsing]]
+[[Lists]]
+[[Caching]]
+
+# Advanced use
+
+[[Bundles & dynamic variables]]
+[[Embeds]]
+[[Patterns]]
+[[Mustash]]
+
 # Tag reference
+
 [[{exp:stash:get}]]   
 [[{exp:stash:set}]]   
 [[{exp:stash:block}]]   
@@ -31,54 +47,5 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[{exp:stash:static}]]   
 [[Shortcut tag syntax]]   
 [[Using Stash methods in your own add-ons]]   
-
-# Basic concepts
-
-## Variables
-[[Variable types]]   
-[[Scope]]   
-[[Context]]   
-[[Set/get syntax]]   
-[[Blocks and default values]]   
-[[Append/prepend]]   
-[[Match/against]]   
-[[Filtering]]   
-[[String manipulations]]   
-
-## Conditionals
-
-## Parsing
-[[Parsing tags, variables and conditionals]]   
-[[Post-processing tags]]   
-[[Parse depth and recursion]]   
-
-## Lists
-[[One dimension]]   
-[[Two dimensions]]   
-[[Three or more dimensions]]   
-[[Append/prepending lists]]   
-[[Sorting, ordering and sort types]]   
-[[Offset, limit & fractions]]   
-[[Randomizing / Shuffling specific columns]]   
-[[Pagination]]   
-[[Prefixes & no results]]   
-
-## Caching
-[[Saving variables]]   
-[[Cache breaking]]   
-
-# Advanced use
-
-## Bundles & dynamic variables
-
-## Embeds
-
-## Patterns
-
-[[Template partials]]   
-[[MVVM (Model View ViewModel)]]   
-[[Template Inheritance]]   
-
-## Caching & Mustash
 
 # Techniques
