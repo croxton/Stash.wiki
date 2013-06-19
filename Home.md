@@ -46,5 +46,5 @@ This guide is intended to make you immediately productive with Stash, and help y
 ###Techniques
 If you have used Stash to solve a tricky problem, please feel free to add your solution in this section.
 
-[[Listing entries per category]]
-[[NOT matching a pattern when filtering a list]]
+[[Listing entries per category]]  
+[[NOT matching a pattern when filtering a list]]  
