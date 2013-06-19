@@ -4,7 +4,7 @@ Variables can be set dynamically from the GET or POST superglobals and can optio
 
 _Variables that you create are available to templates embedded below the level at which you are using the tag, or later in the parse order of the current template._
 
-##Set/Get
+##Set / get
 
     {!-- set a variable --}
     {exp:stash:set name="foo"}bar{/exp:stash:set}
@@ -21,7 +21,7 @@ _Variables that you create are available to templates embedded below the level a
 	    {stash:content}Some content{/stash:content}
     {/exp:stash:set}
 
-##Append/Prepend
+##Append / prepend
 
     {exp:stash:set name="foo"}bar{/exp:stash:set}
 
@@ -30,3 +30,5 @@ _Variables that you create are available to templates embedded below the level a
 
     {!-- get a variable (prints "barfoo") --}
     {exp:stash:get name="foo"}
+
+If the variable you are trying to append or prepend to doesn't exist, it will be created.
