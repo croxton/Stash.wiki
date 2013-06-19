@@ -7,11 +7,9 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[Variables]]     
 [[Lists]]  
 [[Bundles]]   
-[[Embeds]]   
+[[Embeds]]  
+[[Caching]]   
 [[Template design patterns]]   
-[[Caching]]  
-
-### Terminology
 [[Terminology]]  
   
 ### Tag reference
