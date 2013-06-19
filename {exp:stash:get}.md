@@ -1,6 +1,6 @@
 Retrieve a variable value.
 
-# Parameters
+## Parameters
 #### name = [ _string_ ]
 The name of your variable (required)
 
@@ -69,7 +69,7 @@ Return only part of the string designated by the first capture group in a regula
 	{!-- strip a trailing pipe character --}
 	{exp:stash:get name="title" filter="#^(.*)\|$#"}
 
-# Examples
+## Examples
 
 #### Simple
 
