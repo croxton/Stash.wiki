@@ -28,18 +28,20 @@ When you need to persist form values across pages, the `{exp:stash:bundle}` tag 
     {exp:stash:bundle name="form" context="@" refresh="10" parse="inward"}
         {exp:stash:get dynamic="yes" type="snippet" name="orderby" default="entry_date" match="#^[a-zA-Z0-9_-]+$#"}
         {exp:stash:get dynamic="yes" type="snippet" name="sort" default="asc" match="#^asc$|^desc$#"}
-        {exp:stash:get dynamic="yes" type="snippet" name="category" default="" match="#^[a-zA-Z0-9_-]+$#"}
+
+        {!-- multi-select fields get converted to a pipe-delimited string, e.g. 1|2|3 --}
+        {exp:stash:get dynamic="yes" type="snippet" name="category" default="" match="#^[0-9|]+$#"}
     {/exp:stash:bundle}
 
     {!-- now we could use like this in an embedded view template --}
     {!-- note that the use of '@' pointers means we can reuse the form code elsewhere --}
     <input name="orderby" value="{@:orderby}">
 
-    {!-- if we have captured an array of values in a variable --}
+    {!-- if we have captured an array of values in a variable we can use {if IN()} --}
     {exp:stash:get_bundle name="search_form" context="{segment_3}"}
     <select>
         {exp:getchannels site_id="1"}
-            <option value="{channel_id}" {if '{channel_id}' IN ({@:channel_id})} selected="selected"{/if}>{channel_title}</option>
+            <option value="{category}" {if '{category}' IN ({@:category})} selected="selected"{/if}>{channel_title}</option>
         {/exp:getchannels}
     </select>
     {/exp:stash:get_bundle}
