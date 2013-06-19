@@ -35,7 +35,14 @@ When you need to persist form values across pages, the `{exp:stash:bundle}` tag 
     {!-- note that the use of '@' pointers means we can reuse the form code elsewhere --}
     <input name="orderby" value="{@:orderby}">
 
-    {!-- and if we wanted to populate a select menu --}
+    {!-- if we have captured an array of values in a variable --}
+    {exp:stash:get_bundle name="search_form" context="{segment_3}"}
+    <select>
+        {exp:getchannels site_id="1" restricted="no" channel="{my_channels}"}
+            <option value="{channel_id}" {if '{channel_id}' IN ({@:channel_id})} selected="selected"{/if}>{channel_title}</option>
+        {/exp:getchannels}
+    </select>
+    {/exp:stash:get_bundle}
 
 ### Cache-breaking
 Bundles can be a useful when you need to clear a group of cached variables that are related in some way.
