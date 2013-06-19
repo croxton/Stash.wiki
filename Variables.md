@@ -35,7 +35,7 @@ _Variables that you create are available to templates embedded below the level a
     {!-- get a variable from the $_GET or $_POST superglobal arrays --}
     {exp:stash:get name="foo" dynamic="yes"}
 
-    {!-- validating the value --}
+    {!-- validating the value against a regular expression --}
     {exp:stash:get name="foo" dynamic="yes" match="#^[a-zA-Z0-9]+$#"}
 
 If the variable you are trying to append or prepend to doesn't exist, it will be created.
