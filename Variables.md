@@ -46,3 +46,19 @@ If the variable you are trying to append or prepend to doesn't exist, it will be
     {exp:stash:block name="foo"}
     bar
     {/exp:stash:block}
+
+##Conditionals
+
+    {!-- Set a native Stash variable --}
+    {exp:stash:set_value name="foo" value="bar"}
+
+    {if {exp:stash:not_empty name="foo"}}
+    Do this
+    {/if}
+
+    {!-- Set a snippet variable --}
+    {exp:stash:set_value name="foo" type="snippet" value="bar"}
+
+    {if foo}
+    Do this
+    {/if}
