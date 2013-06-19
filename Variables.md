@@ -12,6 +12,15 @@ _Variables that you create are available to templates embedded below the level a
     {!-- get a variable (prints "bar") --}
     {exp:stash:get name="foo"}
 
+    {!-- single tag set --}
+    {exp:stash:set_value name="foo" value="bar"}
+
+    {!-- set multiple variables in one go --}
+    {exp:stash:set}
+	{stash:title}A title{/stash:title}	
+	{stash:content}Some content{/stash:content}
+    {/exp:stash:set}
+
 ##Append/Prepend
 
     {exp:stash:set name="foo"}bar{/exp:stash:set}
