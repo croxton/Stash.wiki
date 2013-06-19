@@ -8,7 +8,7 @@
   * [[Embeds]]   
   * [[Caching]]  
   * [[Terminology]]  
-* [[Template design patterns]]
+* Template design patterns
   * [[Template Partials]]
   * [[MVVM (Model-View-ViewModel]]  
   * [[Template Inheritance]]       
