@@ -107,8 +107,16 @@ Set a default value for your variable placeholders.
     {/exp:switchee}
 
 ##Copy
+
+Make a copy of an existing variable. By default the cloned variable will be created with the same scope, context and type of the original, but that can be changed:  
+
     {exp:stash:set name="foo"}bar{/exp:stash:set}
     {exp:stash:copy name="foo" copy_name="foo_copy"}
 
+    {exp:stash:copy name="foo" copy_name="foo_copy2" copy_scope="site" copy_context="foo" copy_type="snippet"}
+
     {!-- prints "bar" --}
     {exp:stash:get name="foo_copy"}
+
+    {!-- prints "bar" --}
+    {exp:stash:get name="foo_copy2" scope="site" context="foo" type="snippet"}
