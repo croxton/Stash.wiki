@@ -10,7 +10,7 @@
   * [[Terminology]]  
 * Template design patterns
   * [[Template Partials]]
-  * [[MVVM (Model-View-ViewModel]]  
+  * [[MVVM (Model-View-ViewModel)]]  
   * [[Template Inheritance]]       
 * Tag reference
   * [[{exp:stash:get}]]   
