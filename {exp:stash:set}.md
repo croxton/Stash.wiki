@@ -1,12 +1,12 @@
 Set a variable.
 
 ## Parameters
-### name = [string]
+### name = [ _string_ ]
 The name of your variable (optional). 
 This should be a unique name. Use underscores for spaces and use only alphanumeric characters.
 Note: if you use the same variable twice the second one will overwrite the first.
 
-### type = ['variable'|'snippet']
+### type = [ variable | snippet ]
 The type of variable to create (optional, default is 'variable').
 
 #### `type = "variable"`
@@ -15,45 +15,45 @@ A variable is stored in the Stash session, and can be retrieved using `{exp:stas
 #### `type = "snippet"`
 A 'snippet' works just like snippets in ExpressionEngine, and can be used in the same way, e.g. `{my_var}`. When using snippets it is possible to overwrite existing EE global variables in the current request. Note that EE snippets can also be retrieved using `{exp:stash:get name="a_snippet" type="snippet"}`
 
-### save = ['yes'|'no']
+### save = [ yes | no ]
 Do you want to store the variable in the database so that it persists across page loads? (optional, default is 'no')
 Note that you should never save user data that is sensitive.
 
-### refresh = [int]
+### refresh = [ _int_ ]
 The number of minutes to store the variable (optional, default is 1440 - or one day)
 
-### replace = ['yes'|'no']                
+### replace = [ yes | no ]                
 Do you want the variable to be overwritten if it already exists? (optional, default is 'yes')
 
-### output = ['yes'|'no']
+### output = [ yes | no ]
 Do you want to output the content inside the tag pair (optional, default is 'no')
 
-### parse_tags = ['yes'|'no']
+### parse_tags = [ yes | no ]
 Do you want to parse any tags (modules or plugins) contained inside the stash tag pair (optional, default is 'no')
 
-### parse_vars = ['yes'|'no']
+### parse_vars = [ yes | no ]
 Parse variables inside the template? (optional, default is 'yes', IF parse_tags is 'yes')
 
-### parse_conditionals = ['yes'|'no']
+### parse_conditionals = [ yes | no ]
 Parse if/else conditionals inside the variable? (optional, default is 'no')
 
-### parse_depth = [int]
+### parse_depth = [ _int_ ]
 How many passes of the template to make by the parser? (optional, default is 1) 
 By default the parse depth is '1', meaning nested module tags would remain un-parsed. 
 Set to a higher number to make repeated passes. More passes means more overhead (processing time).
 
-### match = [#regex#]
+### match = [ _#regex#_ ]
 Variable will only be set if the content matches the supplied regular expression (optional)
 
-### against = [string]
+### against = [ _string_ ]
 String to match against if using the match= parameter (optional).
 By default, the variable content is used.
 
-### site_id = [int]
+### site_id = [ _int_ ]
 When using MSM specify the site id here (optional). 
 By default, the site_id of the site currently being viewed will be used.
 
-### context = [string]
+### context = [ _string_ ]
 If you want to assign the variable to a context, add it here. 
 Tip: Use '@' to refer to the current context:
 
@@ -61,7 +61,7 @@ Tip: Use '@' to refer to the current context:
 	...
 	{exp:stash:set}
 
-### scope = ['local'|'user'|'site']
+### scope = [ local | user | site ]
 Determines if an instance of the variable is set for the current page only, for the current user, or globally (set for everyone who visits the site) (optional, default is 'user').
 
 #### `scope = "local"`
@@ -75,13 +75,13 @@ Use for pagination, search queries, or chunks of personalised content that you n
 #### `scope = "site"`
 A 'site' variable is set only once until it expires, and is visible to ALL site visitors. Use for caching common parts of your template.
 
-### append = ['yes'|'no']
+### append = [ yes | no ]
 The value is appended to the existing variable. (optional, default is 'no'). Equivalent to using `{exp:stash:append}`
 
-### prepend = ['yes'|'no']
+### prepend = [ yes | no ]
 The value is prepended to the existing variable. (optional, default is 'no'). Equivalent to using `{exp:stash:prepend}`
 
-### no_results_prefix = [string]
+### no_results_prefix = [ _string_ ]
 Prefix for `{if no_results}...{/if}` for use in any *nested* tags:
 
 	{exp:stash:set name="content" no_results_prefix="my_prefix" parse_tags="yes" output="yes"}
