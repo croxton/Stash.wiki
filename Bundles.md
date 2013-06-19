@@ -17,5 +17,19 @@ This is the default bundle for all variables captured by the `{exp:stash:static}
 
 ### Saving form data to a custom bundle
 
+    {!-- set a static context for the form values, which we can reference as '@' --}
+    {exp:stash:context name="my_search_form"}
+
+    {exp:stash:bundle name="form" context="@" refresh="10" parse="inward"}
+        {exp:stash:get dynamic="yes" type="snippet" name="orderby" default="entry_date" match="#^[a-zA-Z0-9_-]+$#"}
+        {exp:stash:get dynamic="yes" type="snippet" name="sort" default="asc" match="#^asc$|^desc$#"}
+        {exp:stash:get dynamic="yes" type="snippet" name="category" default="" match="#^[a-zA-Z0-9_-]+$#"}
+    {/exp:stash:bundle}
+
+    {!-- now we could use like this in an embedded view template --}
+    <input name="orderby" value="{@:orderby}">
+
+    {!-- and if we wanted to populate a select menu --}
+
 ### Cache-breaking
 Bundles can be a useful when you need to clear a group of cached variables that are related in some way.
