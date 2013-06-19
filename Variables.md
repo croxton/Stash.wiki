@@ -45,7 +45,10 @@ Append or prepend to a variable. If the variable you are trying to append or pre
     {!-- append a value to an existing variable --}
     {exp:stash:append name="foo"}foo{/exp:stash:append}
 
-    {!-- get a variable (prints "barfoo") --}
+    {!-- append another value using single tag --}
+    {exp:stash:append_value name="foo" value="foo"}
+
+    {!-- get a variable (prints "barfoofoo") --}
     {exp:stash:get name="foo"}
 
 ##Dynamic variables
