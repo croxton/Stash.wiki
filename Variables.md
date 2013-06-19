@@ -40,4 +40,8 @@ Use for pagination, search queries, or chunks of personalised content that you n
 A 'site' variable is set only once until it expires, and is visible to ALL site visitors. Use for caching common parts of your template.
 
 ###Context
-Use contexts to namespace related groups of variables and help organise your code.
+Use contexts to namespace related groups of variables and help organise your code. Contexts may be environmental (for example, the page uri), arbitrary ('my_context'), or a pointer.
+
+#### `context="@"`
+
+### `context="@URI"`
