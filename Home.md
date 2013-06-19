@@ -9,6 +9,7 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[Conditionals]]  
 [[Manipulating parse order]]  
 [[Caching]]  
+[[Terminology]]  
  
 ### Advanced use
 [[Bundles]]   
