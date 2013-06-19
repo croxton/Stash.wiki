@@ -1,0 +1,1 @@
+Lists are single or multidimensional arrays of key/value pairs.
