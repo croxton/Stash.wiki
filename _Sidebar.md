@@ -1,5 +1,5 @@
 * [[Home]] 
-* [[Installation]]    
+* [[Setup]]    
 * [[Basic concepts]]
   * [[Variables]]     
   * [[Lists]]  
