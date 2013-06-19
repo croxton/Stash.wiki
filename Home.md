@@ -44,4 +44,4 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[Using Stash methods in your own add-ons]]
    
 ###Techniques
-[[Techniques]]
+If you have used Stash to solve a tricky problem, please feel free to add your solution in this section.
