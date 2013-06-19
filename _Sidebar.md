@@ -1,6 +1,7 @@
 * [[Home]]
 
 **Getting started**
+
   * [[Setup]]
 
 * Using Stash
