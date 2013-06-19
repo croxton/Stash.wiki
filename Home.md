@@ -11,7 +11,7 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[Caching]]    
 [[Terminology]]  
 
-### [[Template design patterns]]     
+### Template design patterns    
 [[Template Partials]]      
 [[MVVM (Model-View-ViewModel]]      
 [[Template Inheritance]]       
