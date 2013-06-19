@@ -30,6 +30,7 @@ When you need to persist form values across pages, the `{exp:stash:bundle}` tag 
     {/exp:stash:bundle}
 
     {!-- now we could use like this in an embedded view template --}
+    {!-- note that the use of '@' pointers means we can reuse the form code elsewhere --}
     <input name="orderby" value="{@:orderby}">
 
     {!-- and if we wanted to populate a select menu --}
