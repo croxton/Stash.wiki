@@ -13,7 +13,7 @@ This is the default bundle for all variables captured by the `{exp:stash:static}
 
 ### Basic use
 
-        {exp:stash:set name="foo" bundle="my_custom_bundle"}
+    {exp:stash:set name="foo" bundle="my_custom_bundle"}
 
 ### Saving form data to a custom bundle
 
