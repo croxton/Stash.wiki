@@ -1,4 +1,4 @@
-###Type
+##Type
 
 Stash can store variables in two different places:
 
@@ -8,7 +8,7 @@ A variable is stored in the Stash session, and can be retrieved using `{exp:stas
 #### type="snippet"
 A 'snippet' works just like snippets in ExpressionEngine, and can be used in the same way, e.g. `{my_var}`. When using snippets it is possible to overwrite existing EE global variables in the current request. Note that EE snippets can also be retrieved using `{exp:stash:get name="a_snippet" type="snippet"}`
 
-###Scope
+##Scope
 Scope refers to the visibility of a variable. An instance of the variable can be set for the current page only, for the current user, or globally for everyone that visits your site.
 
 #### scope="local"
@@ -22,7 +22,7 @@ Use for pagination, search queries, or chunks of personalised content that you n
 #### scope="site"
 A 'site' variable is set only once until it expires, and is visible to ALL site visitors. Use for caching common parts of your template.
 
-###Context
+##Context
 Use contexts to namespace related groups of variables and help organise your code. Contexts may be environmental (for example, the page uri or entry_id), arbitrary ('my_context'), or a **pointer**. Pointers are _references_ to a predefined namespace:
 
 #### context="@"
@@ -31,7 +31,7 @@ Points to the current static context set by the `{exp:stash:context name="my_con
 #### context="@URI"
 Points to the full URI of the current page.
 
-### Bundle
+## Bundle
 Bundles are categories for variables. There are three default bundles: _default_, _template_ and _static_, and you are able to create your own simply by specifying a name with the `bundle=""` parameter.
 
 #### bundle="default"
