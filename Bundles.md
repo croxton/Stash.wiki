@@ -1,0 +1,12 @@
+Bundles are categories for variables. There are three default bundles: _default_, _template_ and _static_, and you are able to create your own simply by specifying a name with the `bundle=""` parameter using creating variables, lists and embeds.
+
+#### bundle="default"
+This is the default place for all variables and lists that you create in your templates using the set/get syntax.
+
+#### bundle="template"
+This is the default bundle for all stash templates embedded with the `{stash:embed}` tag.
+
+#### bundle="static"
+This is the default bundle for all variables captured by the `{exp:stash:static}` tag.
+
+## Saving form data to a bundle
