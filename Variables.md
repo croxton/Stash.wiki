@@ -12,7 +12,7 @@ _Variables that you create are available to templates embedded below the level a
     {!-- get a variable (prints "bar") --}
     {exp:stash:get name="foo"}
 
-##Parameters
+##Core concepts
 
 ###Type
 
