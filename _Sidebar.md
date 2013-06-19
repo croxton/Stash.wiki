@@ -10,7 +10,7 @@
   * [[Bundles]]   
   * [[Embeds]]   
   * [[Template design patterns]]   
-  * [[Mustash]] 
+  * [[Mustash]]   
 [[Terminology]]   
 * Tag reference
   * [[{exp:stash:get}]]   
