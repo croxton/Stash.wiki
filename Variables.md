@@ -12,6 +12,11 @@ _Variables that you create are available to templates embedded below the level a
     {!-- get a variable (prints "bar") --}
     {exp:stash:get name="foo"}
 
+    {!-- get a variable into a block (prints "bar") --}
+    {exp:stash:block name="foo"}
+    If 'foo' doesn't exist, this will be printed
+    {/exp:stash:block}
+
     {!-- single tag set --}
     {exp:stash:set_value name="foo" value="bar"}
 
