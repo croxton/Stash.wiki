@@ -42,3 +42,21 @@ This is the default bundle for all stash templates embedded with the `{stash:emb
 
 #### bundle="static"
 This is the default bundle for all variables captured by the `{exp:stash:static}` tag.
+
+## Process
+
+#### process="static"
+
+#### process="start"
+
+#### process="inline"
+
+#### process="end"
+
+## Parse stage
+
+#### parse_stage="set"
+
+#### parse_stage="get"
+
+#### parse_stage="both"
