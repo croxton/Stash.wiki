@@ -43,6 +43,3 @@
 * [[{exp:stash:static}]]   
 * [[Shortcut tag syntax]]   
 * [[Using Stash methods in your own add-ons]]
-
-**Techniques**   
-* [[Techniques]]
