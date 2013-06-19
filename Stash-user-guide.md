@@ -2,8 +2,8 @@ This guide is intended to make you immediately productive with Stash, and help y
 
 # Get started
 
-* [Installing Stash](https://github.com/croxton/Stash/wiki/Installing-Stash)
-* Upgrading Stash
+[[Installing Stash]]
+[[Upgrading Stash]]
 
 # Tag reference
 * {exp:stash:get}
