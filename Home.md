@@ -3,22 +3,22 @@ This guide is intended to make you immediately productive with Stash, and help y
 # Get started
 
 [[Installing Stash]]   
-[[Upgrading Stash]]
+[[Upgrading Stash]]   
 
 # Basic concepts
 
-[[Variables]]
-[[Conditionals]]
-[[Parsing]]
-[[Lists]]
-[[Caching]]
+[[Variables]]   
+[[Conditionals]]   
+[[Parsing]]   
+[[Lists]]   
+[[Caching]]   
 
 # Advanced use
 
-[[Bundles & dynamic variables]]
-[[Embeds]]
-[[Patterns]]
-[[Mustash]]
+[[Bundles & dynamic variables]]   
+[[Embeds]]   
+[[Patterns]]   
+[[Mustash]]   
 
 # Tag reference
 
