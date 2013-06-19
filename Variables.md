@@ -4,17 +4,6 @@ Variables can be set dynamically from the GET or POST superglobals and can optio
 
 _Variables that you create are available to templates embedded below the level at which you are using the tag, or later in the parse order of the current template._
 
-##Basic syntax
-
-        {!-- set a variable --}
-        {exp:stash:set name="foo"}bar{/exp:stash:set}
-
-        {!-- get a variable (prints "bar") --}
-        {exp:stash:get name="foo"}
-
-
-##Core concepts
-
 ###Type
 
 Stash can store variables in two different places:
