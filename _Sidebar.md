@@ -1,6 +1,6 @@
 * [[Home]] 
 * [[Setup]]    
-* Basic concepts
+* Basic use
   * [[Variables]]     
   * [[Lists]]  
   * [[Conditionals]] 
@@ -10,8 +10,8 @@
   * [[Bundles]]   
   * [[Embeds]]   
   * [[Template design patterns]]   
-  * [[Mustash]]   
-[[Terminology]]   
+  * [[Mustash]]  
+* [[Terminology]]  
 * Tag reference
   * [[{exp:stash:get}]]   
   * [[{exp:stash:set}]]   
