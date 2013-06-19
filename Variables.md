@@ -56,9 +56,17 @@ If the variable you are trying to append or prepend to doesn't exist, it will be
     Do this
     {/if}
 
+    {if "{exp:stash:get name='foo'}" == "bar"}
+    Do this
+    {/if}
+
     {!-- Set a snippet variable --}
     {exp:stash:set_value name="foo" type="snippet" value="bar"}
 
     {if foo}
+    Do this
+    {/if}
+
+    {if foo == "bar"}
     Do this
     {/if}
