@@ -1,5 +1,51 @@
-[Get started](/croxton/Stash/wiki#get-started)  
-[Tag reference](/croxton/Stash/wiki#tag-reference)  
-[Basic concepts](/croxton/Stash/wiki#basic-concepts)  
-[Advanced use](/croxton/Stash/wiki#advanced-use)  
-[Techniques](/croxton/Stash/wiki#techniques)  
+[[Home]] 
+
+## Get started
+
+[[Installing Stash]]   
+[[Upgrading Stash]]   
+
+## Basic concepts
+
+[[Variables]]   
+[[Conditionals]]   
+[[Parsing]]   
+[[Lists]]   
+[[Caching]]   
+
+## Advanced use
+
+[[Bundles & dynamic variables]]   
+[[Embeds]]   
+[[Patterns]]   
+[[Mustash]]   
+
+## Tag reference
+
+[[{exp:stash:get}]]   
+[[{exp:stash:set}]]   
+[[{exp:stash:block}]]   
+[[{exp:stash:set_value}]]   
+[[{exp:stash:append}]]   
+[[{exp:stash:append_value}]]   
+[[{exp:stash:prepend}]]   
+[[{exp:stash:prepend_value}]]   
+[[{exp:stash:copy}]]   
+[[{exp:stash:context}]]   
+[[{exp:stash:not_empty}]]   
+[[{exp:stash:set_list}]]   
+[[{exp:stash:get_list}]]   
+[[{exp:stash:append_list}]]   
+[[{exp:stash:prepend_list}]]   
+[[{exp:stash:list_count}]]   
+[[{exp:stash:unset}]]   
+[[{exp:stash:flush_cache}]]   
+[[{exp:stash:bundle}]]   
+[[{stash:embed}]]   
+[[{exp:stash:parse}]]   
+[[{exp:stash:cache}]]   
+[[{exp:stash:static}]]   
+[[Shortcut tag syntax]]   
+[[Using Stash methods in your own add-ons]]   
+
+## Techniques
