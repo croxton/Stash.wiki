@@ -1,6 +1,6 @@
 Retrieve a variable value.
 
-## Parameters
+### Parameters
 #### name = [ _string_ ]
 The name of your variable (required)
 
