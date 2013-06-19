@@ -1,0 +1,18 @@
+1. Copy the stash folder to ./system/expressionengine/third_party/
+2. In the CP, navigate to Add-ons > Modules and click the 'Install' link for the Stash module and the Stash extension
+3. Create a folder to contain your Stash template files. Ideally this should be above the public webroot of your website.
+4. Open your webroot index.php file, find the "CUSTOM CONFIG VALUES" section and add the following lines:
+
+        $assign_to_config['stash_file_basepath'] = '/path/to/stash_templates/';
+        $assign_to_config['stash_file_sync'] = TRUE; // set to FALSE for production
+        $assign_to_config['stash_file_extensions'] = array('html', 'md', 'css', 'js', 'rss', 'xml');
+        $assign_to_config['stash_static_basepath'] = '/path/to/static_cache/';
+        $assign_to_config['stash_static_url'] = 'http://my_website.com/static_cache/';
+        $assign_to_config['stash_static_cache_enabled'] = FALSE; // set to TRUE to enable static caching
+        $assign_to_config['stash_cookie'] = 'stashid'; // the stash cookie name
+        $assign_to_config['stash_cookie_expire'] = 0; // seconds - 0 means expire at end of session
+        $assign_to_config['stash_default_scope'] = 'local'; // default variable scope if not specified
+        $assign_to_config['stash_limit_bots'] = TRUE; // stop database writes by bots to reduce load on busy sites
+        $assign_to_config['stash_bots'] = array('bot', 'crawl', 'spider', 'archive', 'search', 'java', 'yahoo', 'teoma');
+
+(of course if you're using a custom config bootstrap file, add the config items there instead)
