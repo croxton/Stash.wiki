@@ -1,3 +1,5 @@
+## Installing Stash
+
 1. Copy the stash folder to ./system/expressionengine/third_party/
 2. In the CP, navigate to Add-ons > Modules and click the 'Install' link for the Stash module and the Stash extension
 3. Create a folder to contain your Stash template files, e.g. 'stash_templates'. Ideally this should be **above** the public webroot of your website.
@@ -17,3 +19,8 @@
         $assign_to_config['stash_bots'] = array('bot', 'crawl', 'spider', 'archive', 'search', 'java', 'yahoo', 'teoma');
 
 (of course if you're using a custom config bootstrap file, add the config items there instead)
+
+## Upgrading Stash
+
+1. Copy the stash folder to ./system/expressionengine/third_party/
+2. In the CP, navigate to Add-ons > Modules and click the 'Run module upgrades' link
