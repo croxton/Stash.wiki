@@ -1,5 +1,5 @@
 * [[Home]]
-* Getting started
+###Getting started
   * [[Setup]]
 * Using Stash
   * [[Variables]]     
