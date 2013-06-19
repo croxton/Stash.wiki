@@ -17,7 +17,7 @@ _Variables that you create are available to templates embedded below the level a
 
 ###Type
 
-Stash can store variables in two different places. These are specified by the `type=""` parameter
+Stash can store variables in two different places. These are specified by the `type=""` parameter.
 
 #### 'variable'
 A variable is stored in the Stash session, and can be retrieved using `{exp:stash:get name="my_var"}` or `{exp:stash:my_var}`
@@ -26,7 +26,7 @@ A variable is stored in the Stash session, and can be retrieved using `{exp:stas
 A 'snippet' works just like snippets in ExpressionEngine, and can be used in the same way, e.g. `{my_var}`. When using snippets it is possible to overwrite existing EE global variables in the current request. Note that EE snippets can also be retrieved using `{exp:stash:get name="a_snippet" type="snippet"}`
 
 ###Scope
-Determines if an instance of the variable is set for the current page only, for the current user, or globally (set for everyone who visits the site)
+The `scope=""` parameter determines the visibility of a variable. An instance of the variable can be set for the current page only, for the current user, or globally for everyone that visits your site.
 
 #### 'local'
 A 'local' variable exists in memory for the duration of the current HTTP request, and expires once the page has been rendered. It cannot be saved to the database.
