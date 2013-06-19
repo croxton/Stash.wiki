@@ -59,7 +59,7 @@ If the variable you are trying to append or prepend to doesn't exist, it will be
     {exp:stash:get name="foo" default="bar"}
 
     {exp:stash:block name="foo"}
-    bar
+    If 'foo' doesn't exist, this will be printed
     {/exp:stash:block}
 
 ##Conditionals
