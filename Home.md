@@ -1,11 +1,11 @@
 This guide is intended to make you immediately productive with Stash, and help you understand how all of the pieces fit together.
 
-# Get started
+## Get started
 
 [[Installing Stash]]   
 [[Upgrading Stash]]   
 
-# Basic concepts
+## Basic concepts
 
 [[Variables]]   
 [[Conditionals]]   
@@ -13,14 +13,14 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[Lists]]   
 [[Caching]]   
 
-# Advanced use
+## Advanced use
 
 [[Bundles & dynamic variables]]   
 [[Embeds]]   
 [[Patterns]]   
 [[Mustash]]   
 
-# Tag reference
+## Tag reference
 
 [[{exp:stash:get}]]   
 [[{exp:stash:set}]]   
@@ -48,4 +48,4 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[Shortcut tag syntax]]   
 [[Using Stash methods in your own add-ons]]   
 
-# Techniques
+## Techniques
