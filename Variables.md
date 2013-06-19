@@ -85,3 +85,10 @@ If the variable you are trying to append or prepend to doesn't exist, it will be
     {if foo == "bar"}
     Do this
     {/if}
+
+##Copy
+    {exp:stash:set name="foo"}bar{/exp:stash:set}
+    {exp:stash:copy name="foo" copy_name="foo_copy"}
+
+    {!-- prints "bar" --}
+    {exp:stash:get name="foo_copy"}
