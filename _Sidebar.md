@@ -1,17 +1,21 @@
 * [[Home]]
+
 * Getting started
   * [[Setup]]
+
 * Using Stash
   * [[Variables]]     
   * [[Lists]]  
   * [[Bundles]]   
   * [[Embeds]]   
   * [[Caching]]  
-  * [[Terminology]]  
+  * [[Terminology]] 
+ 
 * Template design patterns
   * [[Template Partials]]
   * [[MVVM (Model-View-ViewModel)]]  
-  * [[Template Inheritance]]       
+  * [[Template Inheritance]] 
+      
 * Tag reference
   * [[{exp:stash:get}]]   
   * [[{exp:stash:set}]]   
@@ -37,5 +41,6 @@
   * [[{exp:stash:cache}]]   
   * [[{exp:stash:static}]]   
   * [[Shortcut tag syntax]]   
-  * [[Using Stash methods in your own add-ons]]   
+  * [[Using Stash methods in your own add-ons]]
+   
 * [[Techniques]]
