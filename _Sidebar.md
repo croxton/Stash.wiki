@@ -1,12 +1,12 @@
 * [[Home]] 
 * [[Setup]]    
-* [[Basic concepts]]
+* Basic concepts
   * [[Variables]]     
   * [[Lists]]  
   * [[Conditionals]] 
   * [[Manipulating parse order]] 
   * [[Caching]]   
-* [[Advanced use]]
+* Advanced use
   * [[Bundles]]   
   * [[Embeds]]   
   * [[Template design patterns]]   
@@ -37,4 +37,4 @@
   * [[{exp:stash:static}]]   
   * [[Shortcut tag syntax]]   
   * [[Using Stash methods in your own add-ons]]   
-* Techniques
+* [[Techniques]]
