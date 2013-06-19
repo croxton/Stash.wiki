@@ -67,7 +67,7 @@ Set a default value for your variable placeholders.
 
 ##Conditionals
 
-###If/else conditionals
+###If/else advanced conditionals
 
     {!-- Set a native Stash variable --}
     {exp:stash:set_value name="foo" value="bar"}
