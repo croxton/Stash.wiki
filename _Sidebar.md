@@ -2,15 +2,15 @@
 
 **Getting started**
 
-  * [[Setup]]
+* [[Setup]]
 
-* Using Stash
-  * [[Variables]]     
-  * [[Lists]]  
-  * [[Bundles]]   
-  * [[Embeds]]   
-  * [[Caching]]  
-  * [[Terminology]] 
+**Using Stash**
+* [[Variables]]     
+* [[Lists]]  
+* [[Bundles]]   
+* [[Embeds]]   
+* [[Caching]]  
+* [[Terminology]] 
  
 * Template design patterns
   * [[Template Partials]]
