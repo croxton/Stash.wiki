@@ -71,11 +71,11 @@ Return only part of the string designated by the first capture group in a regula
 
 ## Examples
 
-#### Simple
+### Simple
 
 	{exp:stash:get name="title"}
 	
-#### Advanced	
+### Advanced	
 	Let's say you have a search form and you need to register a form field value and persist it across page views:
 	
 	{exp:stash:get name="my_form_field_name" type="snippet" dynamic="yes" cache="yes" refresh="30"}
