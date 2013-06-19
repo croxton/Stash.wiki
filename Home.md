@@ -3,18 +3,13 @@ This guide is intended to make you immediately productive with Stash, and help y
 ### Getting started
 [[Setup]]    
 
-### Basic use
+### Usage
 [[Variables]]     
 [[Lists]]  
-[[Conditionals]]  
-[[Manipulating parse order]]  
-[[Caching]]  
-
-### Advanced use
 [[Bundles]]   
 [[Embeds]]   
 [[Template design patterns]]   
-[[Mustash]] 
+[[Caching]]  
 
 ### Terminology
 [[Terminology]]  
