@@ -5,6 +5,7 @@ Variables can be set dynamically from the GET or POST superglobals and can optio
 _Variables that you create are available to templates embedded below the level at which you are using the tag, or later in the parse order of the current template._
 
 ##Set / get
+Set and get a variable.
 
 ### Standard syntax
 
@@ -37,6 +38,7 @@ _Variables that you create are available to templates embedded below the level a
     {exp:stash:foo}
 
 ##Append / prepend
+Append or prepend to a variable. If the variable you are trying to append or prepend to doesn't exist, it will be created.
 
     {exp:stash:set name="foo"}bar{/exp:stash:set}
 
@@ -46,16 +48,17 @@ _Variables that you create are available to templates embedded below the level a
     {!-- get a variable (prints "barfoo") --}
     {exp:stash:get name="foo"}
 
-If the variable you are trying to append or prepend to doesn't exist, it will be created.
-
 ##Dynamic variables
-    {!-- get a variable from the $_GET or $_POST superglobal arrays --}
-    {exp:stash:get name="foo" dynamic="yes"}
 
-    {!-- validating the value against a regular expression --}
+Get a variable from the $_GET or $_POST superglobal arrays
+
+    {!-- validate the value against a regular expression --}
     {exp:stash:get name="foo" dynamic="yes" match="#^[a-zA-Z0-9]+$#"}
 
 ##Default values
+
+Set a default value for your variable placeholders.
+
     {exp:stash:get name="foo" default="bar"}
 
     {exp:stash:block name="foo"}
@@ -63,6 +66,8 @@ If the variable you are trying to append or prepend to doesn't exist, it will be
     {/exp:stash:block}
 
 ##Conditionals
+
+###If/else conditionals
 
     {!-- Set a native Stash variable --}
     {exp:stash:set_value name="foo" value="bar"}
@@ -85,6 +90,18 @@ If the variable you are trying to append or prepend to doesn't exist, it will be
     {if foo == "bar"}
     Do this
     {/if}
+
+###Switchee integration
+
+    {!-- Set a native Stash variable --}
+    {exp:stash:set_value name="foo" value="bar"}
+
+    {!-- Evaluate it --}
+    {exp:switchee variable="stash:foo" parse="inward"}
+        {case value="bar"}
+            Do this   
+        {/case}
+    {/exp:switchee}
 
 ##Copy
     {exp:stash:set name="foo"}bar{/exp:stash:set}
