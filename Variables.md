@@ -31,6 +31,8 @@ _Variables that you create are available to templates embedded below the level a
     {!-- get a variable (prints "barfoo") --}
     {exp:stash:get name="foo"}
 
+If the variable you are trying to append or prepend to doesn't exist, it will be created.
+
 ##Dynamic variables
     {!-- get a variable from the $_GET or $_POST superglobal arrays --}
     {exp:stash:get name="foo" dynamic="yes"}
@@ -44,5 +46,3 @@ _Variables that you create are available to templates embedded below the level a
     {exp:stash:block name="foo"}
     bar
     {/exp:stash:block}
-
-If the variable you are trying to append or prepend to doesn't exist, it will be created.
