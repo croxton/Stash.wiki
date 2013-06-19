@@ -12,7 +12,7 @@ Look in the $_POST and $_GET superglobals arrays, for the variable (optional, de
 If Stash doesn't find the variable in the superglobals, it will look in the uri segment array for the variable name and takes the value from the next segment, e.g.: /variable_name/variable_value
 
 #### save = ['yes'|'no']
-When using dynamic="yes" or file="yes", do you want to store the value we have retrieved in the database so that it persists across page loads? (optional, default is 'no')
+When using dynamic="yes", do you want to store the value we have retrieved in the database so that it persists across page loads? (optional, default is 'no')
 
 #### refresh = [int]
 When using `save="yes"`, this parameter sets the number of minutes to store the variable (optional, default is 1440 - or one day)
