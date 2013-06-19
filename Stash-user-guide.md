@@ -2,7 +2,7 @@ This guide is intended to make you immediately productive with Stash, and help y
 
 # Get started
 
-[[Installing Stash]]
+[[Installing Stash]]   
 [[Upgrading Stash]]
 
 # Tag reference
