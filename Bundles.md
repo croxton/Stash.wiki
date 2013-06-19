@@ -38,7 +38,7 @@ When you need to persist form values across pages, the `{exp:stash:bundle}` tag 
     {!-- if we have captured an array of values in a variable --}
     {exp:stash:get_bundle name="search_form" context="{segment_3}"}
     <select>
-        {exp:getchannels site_id="1" restricted="no" channel="{my_channels}"}
+        {exp:getchannels site_id="1"}
             <option value="{channel_id}" {if '{channel_id}' IN ({@:channel_id})} selected="selected"{/if}>{channel_title}</option>
         {/exp:getchannels}
     </select>
