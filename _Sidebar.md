@@ -7,8 +7,11 @@
   * [[Bundles]]   
   * [[Embeds]]   
   * [[Caching]]  
-  * [[Template design patterns]]
   * [[Terminology]]  
+* [[Template design patterns]]
+  * [[Template Partials]]
+  * [[MVVM (Model-View-ViewModel]]  
+  * [[Template Inheritance]]       
 * Tag reference
   * [[{exp:stash:get}]]   
   * [[{exp:stash:set}]]   
