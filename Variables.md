@@ -6,6 +6,8 @@ _Variables that you create are available to templates embedded below the level a
 
 ##Set / get
 
+### Basic variable syntax
+
     {!-- set a variable --}
     {exp:stash:set name="foo"}bar{/exp:stash:set}
 
@@ -25,6 +27,8 @@ _Variables that you create are available to templates embedded below the level a
 	    {stash:title}A title{/stash:title}	
 	    {stash:content}Some content{/stash:content}
     {/exp:stash:set}
+
+###Shortcut syntax
 
 ##Append / prepend
 
