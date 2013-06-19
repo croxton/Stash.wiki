@@ -1,12 +1,14 @@
-* [[Home]] 
-* [[Setup]]
-* [[Variables]]     
-* [[Lists]]  
-* [[Bundles]]   
-* [[Embeds]]   
-* [[Caching]]  
-* [[Template design patterns]]
-* [[Terminology]]  
+* [[Home]]
+* Getting started
+  * [[Setup]]
+* Using Stash
+  * [[Variables]]     
+  * [[Lists]]  
+  * [[Bundles]]   
+  * [[Embeds]]   
+  * [[Caching]]  
+  * [[Template design patterns]]
+  * [[Terminology]]  
 * Tag reference
   * [[{exp:stash:get}]]   
   * [[{exp:stash:set}]]   
