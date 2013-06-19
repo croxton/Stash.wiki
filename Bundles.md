@@ -22,6 +22,7 @@ The `{exp:stash:bundle}` tag can be used to save a group of variables into a sin
     {!-- set a static context for the form values, which we can reference as '@' --}
     {exp:stash:context name="my_search_form"}
 
+    {!-- register user-submitted values form the $_POST array, validate, and save to the 'form' bundle --}
     {exp:stash:bundle name="form" context="@" refresh="10" parse="inward"}
         {exp:stash:get dynamic="yes" type="snippet" name="orderby" default="entry_date" match="#^[a-zA-Z0-9_-]+$#"}
         {exp:stash:get dynamic="yes" type="snippet" name="sort" default="asc" match="#^asc$|^desc$#"}
