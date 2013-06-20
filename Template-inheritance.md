@@ -1,7 +1,6 @@
 Essentially this pattern allows you to extend parent view and viewModel templates with child templates loaded on the fly. Views contain block elements that contain default markup. 
 
 ### EE templates
-
 about
    index.html
 work
@@ -171,5 +170,5 @@ partials
 
 ### /stash_templates/partials/project_detail.html
 
-<img src="{project_image}" alt="">
-<a href="{project_prev}">Previous</a> | <a href="{project_next}">Next</a>
+        <img src="{project_image}" alt="">
+        <a href="{project_prev}">Previous</a> | <a href="{project_next}">Next</a>
