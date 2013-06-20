@@ -26,6 +26,7 @@ Essentially this pattern allows you to extend parent view and viewModel template
         parse_stage="both"
         stash:_status="open"
         stash:_channel="pages"
+        stash:_layout="standard"
     }
 
 ### /stash_templates/viewmodels/page_vm.html
