@@ -1,4 +1,4 @@
-Essentially this pattern allows you to extend parent view and viewModel templates with child templates loaded on the fly. Views contain block elements that render default content. 
+Essentially this pattern allows you to extend parent view and viewModel templates with child templates loaded on the fly. Views contain block elements that render default content.
 
 ### EE templates
 
@@ -18,6 +18,8 @@ Essentially this pattern allows you to extend parent view and viewModel template
 
 
 ### /templates/default_site/work.html
+
+Loads the primary viewModel and caches the rendered templates as a variable, using the page URI as the context. 
 
     {stash:embed
         context="@URI"
