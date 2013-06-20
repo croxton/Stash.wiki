@@ -50,7 +50,7 @@ Loads the primary viewModel, compiles and caches the rendered templates as a var
 
         {!-- standard entry fields --}
         {exp:stash:set type="snippet"}
-            {stash:pg_title}{title}{/exp:low_replace}{/stash:pg_title}
+            {stash:pg_title}{title}{/stash:pg_title}
             {stash:pg_entry_id}{entry_id}{/stash:pg_entry_id}
             {stash:pg_url_title}{url_title}{/stash:pg_url_title}
         {/exp:stash:set}
