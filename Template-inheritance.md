@@ -116,7 +116,7 @@ Loads the primary viewModel, compiles and caches the rendered templates as a var
                 disable="member_data|pagination|categories"
                 url_title="{segment_3}"
                 dynamic="off"
-		require_entry="yes"
+                require_entry="yes"
             }
                 {if switchee_no_results}
                     {redirect="site/404"}
