@@ -107,7 +107,7 @@ Essentially this pattern allows you to extend parent view and viewModel template
             {!-- get project data --}
             {exp:channel:entries 
                 channel="projects"
-                status="{stash:_statuses}" 
+                status="{stash:_status}" 
                 limit="1" 
                 disable="member_data|pagination|categories"
                 url_title="{segment_3}"
@@ -133,7 +133,7 @@ Essentially this pattern allows you to extend parent view and viewModel template
             {!-- prev/next entry links --}
             {exp:channel:next_entry
                 channel="projects"
-                status="{stash:_statuses}"
+                status="{stash:_status}"
                 url_title="{segment_3}"
                 parse="inward"
             }
@@ -142,7 +142,7 @@ Essentially this pattern allows you to extend parent view and viewModel template
 
             {exp:channel:prev_entry
                 channel="projects"
-                status="{stash:_statuses}"
+                status="{stash:_status}"
                 url_title="{segment_3}"
                 parse="inward"
             }
