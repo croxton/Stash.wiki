@@ -85,10 +85,6 @@ Essentially this pattern allows you to extend parent view and viewModel template
             {exp:stash:set_list 
                 name="projects" 
                 parse_tags="yes" 
-                save="yes" 
-                scope="site" 
-                replace="no" 
-                refresh="60"
             }
                 {exp:channel:entries 
                     channel="projects"
