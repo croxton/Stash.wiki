@@ -19,7 +19,7 @@ Essentially this pattern allows you to extend parent view and viewModel template
 
 ### /templates/default_site/work.html
 
-Loads the primary viewModel and caches the rendered templates as a variable, using the page URI as the context. 
+Loads the primary viewModel, compiles and caches the rendered templates as a variable, using the page URI as the context. 
 
     {stash:embed
         context="@URI"
