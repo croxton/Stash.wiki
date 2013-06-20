@@ -8,15 +8,17 @@ work
    index.html
 
 ### Stash templates
-layouts
-   page.html
-viewmodels
-   page_vm.html
-   projects_vm.html
+layouts    
+       page.html
+viewmodels    
+       page_vm.html    
+       projects_vm.html    
 partials
-   project_list.html
-   project_detail.html
+       project_list.html    
+       project_detail.html    
 
+
+### /stash_templates/viewmodels/page_vm.html
 
 ### /stash_templates/viewmodels/page_vm.html
     {stash:embed context="layouts" name="{stash:_layout}"}
@@ -123,30 +125,51 @@ partials
 
             {/exp:channel:entries} 
 
+            {!-- prev/next entry links --}
+            {exp:channel:next_entry
+                channel="projects"
+                status="{stash:_statuses}"
+                url_title="{segment_3}"
+                parse="inward"
+            }
+                {exp:stash:set name="project_next_url" type="snippet"}{url_title}{/exp:stash:set}
+            {/exp:channel:next_entry}
+
+            {exp:channel:prev_entry
+                channel="projects"
+                status="{stash:_statuses}"
+                url_title="{segment_3}"
+                parse="inward"
+            }
+                {exp:stash:set name="project_prev_url" type="snippet"}{url_title}{/exp:stash:set}
+            {/exp:channel:prev_entry}
         {/case}
         {/exp:switchee}
 
 ### /stash_templates/layouts/page.html
-<!DOCTYPE html>
-<html>
-    {sn_head}
-    <body>   
-        <h1>{pg_title}</h1>
-        <div class="content">
-            {exp:stash:block name="pg_content"}
-               {if pg_intro}<p class="intro">{pg_intro}</p>{/if}
-               {pg_body}
-            {/exp:stash:block}
-        </div>
-        {sn_footer}
-    </body>
-</html>
+        <!DOCTYPE html>
+        <html>
+            {sn_head}
+            <body>   
+                <h1>{pg_title}</h1>
+                <div class="content">
+                {exp:stash:block name="pg_content"}
+                    {if pg_intro}<p class="intro">{pg_intro}</p>{/if}
+                    {pg_body}
+                {/exp:stash:block}
+                </div>
+                {sn_footer}
+            </body>
+        </html>
 
 ### /stash_templates/partials/project_list.html
-        <ul class="nav-inline">
-            {exp:stash:get_list name="node_children" offset="1/2"}
-            <li><a href="/{segment_1}/{url_title}">{title}</a></li>
+        <ul class="list list--projects">
+            {exp:stash:get_list name="projects"}
+            <li><a href="/{segment_1}/{segment_2}/{url_title}">{title}</a></li>
             {/exp:stash:get_list}
         </ul>
 
 ### /stash_templates/partials/project_detail.html
+
+<img src="{project_image}" alt="">
+<a href="{project_prev}">Previous</a> | <a href="{project_next}">Next</a>
