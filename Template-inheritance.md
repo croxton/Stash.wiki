@@ -8,7 +8,7 @@ Essentially this pattern allows you to extend parent view and viewModel template
 ### Stash templates
 
     layouts    
-       page.html
+       standard.html
     viewmodels    
        page_vm.html    
        projects_vm.html    
