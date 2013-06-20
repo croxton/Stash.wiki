@@ -170,7 +170,7 @@ Essentially this pattern allows you to extend parent view and viewModel template
 ### /stash_templates/partials/project_list.html
         <ul class="list list--projects">
             {exp:stash:get_list name="projects"}
-            <li><a href="/{segment_1}/{segment_2}/{url_title}">{title}</a></li>
+            <li><a href="/{segment_1}/{segment_2}/{project_url_title}">{project_title}</a></li>
             {/exp:stash:get_list}
         </ul>
 
