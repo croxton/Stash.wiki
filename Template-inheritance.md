@@ -1,18 +1,20 @@
 Essentially this pattern allows you to extend parent view and viewModel templates with child templates loaded on the fly. Views contain block elements that contain default markup. 
 
 ### EE templates
-about
-   index.html
-work
-   index.html
+
+    about
+       index.html
+    work
+       index.html
 
 ### Stash templates
-layouts    
+
+    layouts    
        page.html
-viewmodels    
+    viewmodels    
        page_vm.html    
        projects_vm.html    
-partials
+    partials
        project_list.html    
        project_detail.html    
 
