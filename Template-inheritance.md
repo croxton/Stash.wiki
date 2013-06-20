@@ -1,4 +1,4 @@
-Essentially this pattern allows you to extend parent view and viewModel templates with child templates loaded on the fly. Views contain block elements that render default content.
+Essentially this pattern allows you to extend parent view and viewModel templates with child templates loaded on the fly. Views may contain block elements that render default content.
 
 In the following example we're using a custom field to optionally choose a 'widget' (child viewModel) for the page content. The child vM extends the parent vM and can load it's own partial layout and overload fields in the parent view.
 
