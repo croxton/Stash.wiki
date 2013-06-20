@@ -2,8 +2,6 @@ Essentially this pattern allows you to extend parent view and viewModel template
 
 ### EE templates
 
-    about
-       index.html
     work
        index.html
 
@@ -19,7 +17,16 @@ Essentially this pattern allows you to extend parent view and viewModel template
        project_detail.html    
 
 
-### /stash_templates/viewmodels/page_vm.html
+### /templates/default_site/work.html
+
+    {stash:embed
+        context="@URI"
+        name="page_vm"
+        file_name="viewmodels:page_vm"
+        parse_stage="both"
+        stash:_statuses="{if in_group(1|6)}open|Preview{/if}{if not_in_group(1|6)}open{/if}"
+        stash:_channel="pages"
+    }
 
 ### /stash_templates/viewmodels/page_vm.html
     {stash:embed context="layouts" name="{stash:_layout}"}
