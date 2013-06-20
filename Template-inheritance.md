@@ -12,9 +12,10 @@ layouts
    page.html
 viewmodels
    page_vm.html
-   work_list_vm.html
+   projects_vm.html
 partials
-   work_list.html
+   project_list.html
+   project_detail.html
 
 
 ### /stash_templates/viewmodels/page_vm.html
@@ -45,7 +46,7 @@ partials
             {stash:pg_body}{page_body}{/stash:pg_body}
         {/exp:stash:set}
 
-        {!-- load a widget into the content area of our layout? --}
+        {!-- load a widget (child viewModel)? --}
         {exp:switchee variable="{page_widget}" parse="inward"}
             {case value="#^S+#"}
                 {!-- load the associated viewModel for the widget --}
@@ -55,38 +56,75 @@ partials
                     process="inline" 
                     replace="yes"
                 }
-                {!-- load the layout for the widget --}
-                {exp:stash:set name="pg_content"}{exp:stash:embed:partials:{page_widget}}{/exp:stash:set}
             {/case}
         {/exp:switchee}
 
     {/exp:channel:entries}
 
-### /stash_templates/viewmodels/work_vm.html
+### /stash_templates/viewmodels/projects_vm.html
 
-{exp:switchee variable="{segment_3}" parse="inward"}
+    {exp:switchee variable="{segment_3}" parse="inward"}
 
-{!-- project listing --}
-{case value=""}
-{!-- generate a list of project work --}
-{exp:stash:set_list 
-    name="projects" 
-    parse_tags="yes" 
-    save="yes" 
-    scope="site" 
-    replace="no" 
-    refresh="60"
-}
-    {exp:channel:entries 
-        channel="projects"
-        status="open" 
-        disable="member_data|pagination|categories"
-        dynamic="off"
-    }
-        {stash:quote_body}{quote_body}{/stash:quote_body}
-        {stash:quote_source}{quote_source}{/stash:quote_source}
-    {/exp:channel:entries}   
-{/exp:stash:set_list}
+        {!-- project listing --}
+        {case value=""}
+
+            {!-- load the project_list layout into the pg_content block --}
+            {exp:stash:set name="pg_content"}{exp:stash:embed:partials:project_list}{/exp:stash:set}
+
+            {exp:stash:set_list 
+                name="projects" 
+                parse_tags="yes" 
+                save="yes" 
+                scope="site" 
+                replace="no" 
+                refresh="60"
+            }
+                {exp:channel:entries 
+                    channel="projects"
+                    status="open" 
+                    disable="member_data|pagination|categories"
+                    dynamic="off"
+                }
+                    {stash:project_title}{title}{/stash:project_title}
+                    {stash:project_url_title}{url_title}{/stash:project_url_title}
+                {/exp:channel:entries}   
+            {/exp:stash:set_list}
+        {/case}
+
+        {!-- project detail --}
+        {case default="yes"}
+
+            {!-- load the project_detail layout into the pg_content block --}
+            {exp:stash:set name="pg_content"}{exp:stash:embed:partials:project_detail}{/exp:stash:set}
+
+            {!-- get project data --}
+            {exp:channel:entries 
+                channel="projects"
+                status="{stash:_statuses}" 
+                limit="1" 
+                disable="member_data|pagination|categories"
+                url_title="{segment_3}"
+                dynamic="off"
+		require_entry="yes"
+            }
+                {if switchee_no_results}
+                    {redirect="site/404"}
+                {/if}
+
+                {exp:stash:set type="snippet"}
+
+                    {!-- override the heading in the main layout --}
+                    {stash:pg_title}{title}{/stash:pg_title}
+
+                    {!-- capture project custom fields for use in the project_detail partial --}
+                    {stash:project_image}{project_image}{/stash:project_image}
+
+                {/exp:stash:set}
+
+            {/exp:channel:entries} 
+
+        {/case}
+        {/exp:switchee}
 
 ### /stash_templates/layouts/page.html
 <!DOCTYPE html>
@@ -94,14 +132,21 @@ partials
     {sn_head}
     <body>   
         <h1>{pg_title}</h1>
-        {if pg_intro}<p class="intro">{pg_intro}</p>{/if}
-        <div class="bodycopy">
+        <div class="content">
             {exp:stash:block name="pg_content"}
-                {pg_body}
+               {if pg_intro}<p class="intro">{pg_intro}</p>{/if}
+               {pg_body}
             {/exp:stash:block}
         </div>
         {sn_footer}
     </body>
 </html>
 
-### /stash_templates/partials/work.html
+### /stash_templates/partials/project_list.html
+        <ul class="nav-inline">
+            {exp:stash:get_list name="node_children" offset="1/2"}
+            <li><a href="/{segment_1}/{url_title}">{title}</a></li>
+            {/exp:stash:get_list}
+        </ul>
+
+### /stash_templates/partials/project_detail.html
