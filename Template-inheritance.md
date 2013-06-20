@@ -32,7 +32,7 @@ Essentially this pattern allows you to extend parent view and viewModel template
 ### /stash_templates/viewmodels/page_vm.html
     {stash:embed context="layouts" name="{stash:_layout}"}
 
-    {!-- capture entry data, default to 'welcome' entry --}
+    {!-- capture entry data --}
     {exp:channel:entries 
         channel="{stash:_channel}"
         status="{stash:_status}" 
