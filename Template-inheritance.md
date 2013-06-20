@@ -24,7 +24,7 @@ Essentially this pattern allows you to extend parent view and viewModel template
         name="page_vm"
         file_name="viewmodels:page_vm"
         parse_stage="both"
-        stash:_statuses="{if in_group(1|6)}open|Preview{/if}{if not_in_group(1|6)}open{/if}"
+        stash:_statuses="open"
         stash:_channel="pages"
     }
 
