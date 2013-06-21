@@ -1,6 +1,6 @@
 Returns 0 or 1 depending on whether a variable is empty or not. Useful for conditionals.
 
-	{if {exp:stash:not_empty name="my_variable" type="snippet"}}
+	{if {exp:stash:not_empty name="my_variable"}}
 		{my_variable}								
 	{/if}
 
