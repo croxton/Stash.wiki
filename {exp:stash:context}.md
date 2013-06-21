@@ -1,4 +1,4 @@
-Set the current [context](Terminology#context) (namespace) for variables that you set/get. After setting the context, use the '@' pointer to reference the namespace in your set/get code:
+Set the current [context](Terminology#context) (namespace) for variables that you set/get. After setting the context, use the `@` pointer to reference the namespace in your set/get code:
 
 	{exp:stash:context name="news"}
 
