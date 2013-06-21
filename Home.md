@@ -48,3 +48,4 @@ If you have used Stash to solve a specific problem in ExpressionEngine, please f
 
 [[Listing entries per category]]  
 [[NOT matching a pattern when filtering a list]]  
+[[Capturing pagination]]  
