@@ -56,6 +56,9 @@ Retrieve the variable at the end of template parsing after other tags and variab
 ### priority = [ _int_ ]
 Determines the order in which the variable is retrieved when using process="end". Lower numbers are parsed first (default="1")
 
+### trim = [ yes | no ]
+Remove whitespace and linebreaks from the variable? (optional, default is 'no').
+
 ### strip_tags = [ yes | no ]
 Strip HTML tags from the returned variable? (optional, default is 'no').
 
