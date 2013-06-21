@@ -36,7 +36,7 @@ Embed a Stash template file in your template. Works similar to an EE embed, with
 The name of the template instance and the filename of your template (without the suffix), if file_name parameter is not set.
 
 ### context = [ _string_ ]
-The variable namespace, which must have a corresponding subfolder in the Stash template folder.	
+The variable namespace, which must have a corresponding subfolder in the Stash template folder if file_name parameter is not set. Use `@URI` to use the current page URI as the context.
 
 ### file_name = [ _string_ ]
 The file name (without the suffix) if different from the variable name, e.g. 'my_file' or 'my_context:my_file'.
@@ -48,7 +48,7 @@ How long to cache the template output for in seconds (default='1440').
 Do you want the cache to be recreated if it already exists? (default='no')
 Note: set `stash_file_sync = true` in your EE config to override this value globally. You will need to do this during development.
 
-### process = [ start | inline | end ]
+### process = [ start | inline | end | static ]
 When in the parse order of your EE template do you want the embed to be included (default='end').
 
 #### `process="start"`
@@ -59,6 +59,9 @@ Embed the template in the natural parse order of the template.
 
 #### `process="end"`
 Embed the template at the end of template parsing after other tags and variables have been parsed (like a standard EE embed).
+
+#### `process="static"`
+Cache the template as a static file.
 
 ### priority = [ _int_ ]
 Determines the order in which the template is parsed when using process="end". Lower numbers are parsed first (default="0").
