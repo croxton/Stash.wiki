@@ -1,7 +1,18 @@
 Cache an entire page, or an arbitrary region of a template.
 
     {exp:stash:cache}
-    ...
+
+        {!-- this will be cached --}
+        {exp:channel:entries channel="blog"}
+            {title}
+        {/exp:channel:entries}
+
+        {!-- this will be escaped --}
+        {stash:nocache}
+            {exp:channel:entries channel="news"}
+                {title}
+            {/exp:channel:entries}
+        {/stash:nocache}    
     {/exp:stash:cache}
 
 ## Parameters
