@@ -1,4 +1,4 @@
-Embed a Stash template file in your template. Works similar to an EE embed, with the following advantages:
+Embed a Stash template file in your template. This is similar to an EE embed, but with the following advantages:
 
 * Control over the process stage (when in the parse order of the host template that the embed is included)
 * Control over the parse stage (whether the template is parsed and cached, or cached then parsed on retrieval, or both)
