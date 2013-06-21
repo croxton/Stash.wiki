@@ -21,7 +21,7 @@ Cache an entire page, or an arbitrary region of a template. This will create a c
 The name of your cached variable (optional). If you are using multiple cache tags in the same template, you must set a unique name for each.
 
 ### bundle = [ _string_ ]
-The bundle to assign the cached variable to (optional, default is 'template'). Bundles are categories that you can use to group your cached variables, and use as a target for cache-breaking.
+The bundle to assign the cached variable to (optional, default is 'template'). Bundles are categories that you can use to group and organize your cached variables.
 
 ### context = [ _string_ ]
 Define a context for your cached variable (optional). This is essentially a prefix for the name. Use to 'tag' your variables, in order to use as a target for cache-breaking.
