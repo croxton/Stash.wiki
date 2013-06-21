@@ -22,8 +22,6 @@ Makes a copy of an existing variable. By default the cloned variable will be cre
 
 ## Parameters
 
-Accepts the same parameters as [[{exp:stash:set}]], and the following:
-
 ### copy_name = "[ _string_ ]"
 The name of the copy.
 
