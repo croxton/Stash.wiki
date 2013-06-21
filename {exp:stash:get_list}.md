@@ -27,12 +27,12 @@ The sort order, either ascending (asc) or descending (desc) (optional, default i
 ### sort_type = [ string | integer ]
 The data type of the column you are ordering by, either 'string' or 'integer' (optional, default is "string").
 
-### limit = [ _int_ | _fraction_]
-Limit the number of rows returned. Pass a fraction, e.g. `1/3`  to limit to a fraction of the absolute count. (optional). 
-
 ### offset = [ _int_ | _fraction_ ]
 Offset from 0. Pass a fraction, e.g. `1/3`  to offset from a fraction of the absolute count 
 (default is 0).
+
+### limit = [ _int_ | _fraction_]
+Limit the number of rows returned. Pass a fraction, e.g. `1/3`  to limit to a fraction of the absolute count - the offset. (optional). 
 
 ### match = [ #regex# ]
 Match a column in the list against a regular expression. Only rows in the list that match will be returned.
@@ -90,7 +90,9 @@ Pagination variables use the same syntax as [Channel Entry pagination](http://ex
 
 The `{paginate}{/paginate}` tag pair can optionally be prefixed, if using `prefix=""`
 
-## Advanced example
+## Examples
+
+### Pagination & prefix
 
 	{exp:stash:get_list 
 		name="recent_discussion_topics" 
@@ -155,3 +157,34 @@ The `{paginate}{/paginate}` tag pair can optionally be prefixed, if using `prefi
     	{/my_prefix:paginate}
 
 	{/exp:stash:get_list}	
+
+### Using fractions to split lists
+
+    {!-- split into thirds --}
+    <ul class="col-a">
+        {exp:stash:get_list name="my_list" orderby="title" sort="asc" limit="1/3"}
+            <li><a href="#" data-marker="{url_title}">{title}</a></li>
+        {/exp:stash:get_list}
+    </ul>
+    <ul class="col-b">
+        {exp:stash:get_list name="my_list" orderby="title" sort="asc" offset="1/3" limit="1/3"}
+            <li><a href="#" data-marker="{url_title}">{title}</a></li>
+        {/exp:stash:get_list}
+    </ul>
+    <ul class="modal-c">
+        {exp:stash:get_list name="my_list" orderby="title" sort="asc" offset="2/3"}
+            <li><a href="#" data-marker="{url_title}">{title}</a></li>
+        {/exp:stash:get_list}
+    </ul>
+
+    {!-- split into halfs --}
+    <ul class="col-a">
+        {exp:stash:get_list name="my_list" orderby="title" sort="asc" limit="1/2"}
+            <li><a href="#" data-marker="{url_title}">{title}</a></li>
+        {/exp:stash:get_list}
+    </ul>
+    <ul class="col-b">
+        {exp:stash:get_list name="my_list" orderby="title" sort="asc" offset="1/2"}
+            <li><a href="#" data-marker="{url_title}">{title}</a></li>
+        {/exp:stash:get_list}
+    </ul>
