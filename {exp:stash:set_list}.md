@@ -1,6 +1,12 @@
 Set an array of key/value pairs, defined by stash variable pairs `{stash:my_key}my_value{/stash:my_key}`.
 Automatically detects and captures multiple rows of variables pairs, so can be used to capture data from tags and tag pairs that loop.
 
+	{exp:stash:set_list name="my_list"}
+            {stash:item_title}My title{/stash:item_title}
+            {stash:item_summary}Summary text{/stash:item_summary}
+            {stash:item_copy}Bodycopy goes here{/stash:item_copy}
+         {/exp:stash:set_list}
+
 ## Parameters
 Accepts the same parameters as [[{exp:stash:set}]], with the following changes / additions:
 
@@ -13,23 +19,19 @@ Column to match against. If against is not specified or is not a valid list colu
 ### prefix = [string]
 Prefix for `{if no_results}`, e.g. `{if my_prefix:no_results}`
 
-### Example usage 1
-	{exp:stash:set_list name="my_list"}
-        {stash:item_title}My title{/stash:item_title}
- 		{stash:item_summary}Summary text{/stash:item_summary}
-        {stash:item_copy}Bodycopy goes here{/stash:item_copy}
-    {/exp:stash:set_list}
+### Examples
 
-### Example usage 2
-	{exp:channel:entries channel="products" limit="1" entry_id="123"}
-		{exp:stash:set_list name="my_product"}
-	        {stash:item_title}{title}{/stash:item_title}
-	 		{stash:item_summary}{summary}{/stash:item_summary}
-	        {stash:item_copy}{copy}{/stash:item_copy}
-	    {/exp:stash:set_list}
-	{/exp:channel:entries}
+#### Capturing channel entry data
+
+	{exp:stash:set_list name="my_products"}
+	        {exp:channel:entries channel="products"}
+	                {stash:item_title}{title}{/stash:item_title}
+	                {stash:item_summary}{summary}{/stash:item_summary}
+	                {stash:item_copy}{copy}{/stash:item_copy}
+		{/exp:channel:entries}
+ 	{/exp:stash:set_list}
 	
-### Example usage 3: capturing and caching Playa / Matrix tag pairs
+#### Capturing and caching Playa / Matrix tag pairs
 	{exp:channel:entries channel="blog" entry_id="123"}
 		{exp:stash:set_list name="blog_related_entries" parse_tags="yes" save="yes" scope="site"}
 			{blog_related}
@@ -38,7 +40,7 @@ Prefix for `{if no_results}`, e.g. `{if my_prefix:no_results}`
 		{/exp:stash:set_list}	
 	{/exp:channel:entries}	
 	
-### Example usage 4: match against - set items where the topic title begins with 'A'
+#### Match against - set items where the topic title begins with 'A'
 	{exp:stash:set_list name="recent_discussion_topics" parse_tags="yes" match="#^A#" against="topic_title"}
 		{exp:forum:topic_titles 
 			orderby="post_date" 
@@ -54,7 +56,7 @@ Prefix for `{if no_results}`, e.g. `{if my_prefix:no_results}`
 		{/exp:forum:topic_titles}
 	{/exp:stash:set_list}	
 	
-### Example usage 5: nesting. Yep, you really can do this...
+#### Nesting
 
 	{exp:stash:set_list name="my_entries" parse_tags="yes" parse_depth="2"}
 		{exp:channel:entries channel="clients" limit="5"}
@@ -84,7 +86,7 @@ Prefix for `{if no_results}`, e.g. `{if my_prefix:no_results}`
 	
 	{/exp:stash:get_list}
 
-### Example usage 6: handling no_results
+#### Handling no_results
 
 no_results should ideally be handled by get_list, however it is possible to set a variable within the no_results block
 
