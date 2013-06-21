@@ -81,10 +81,10 @@ Use for pagination, search queries, or chunks of personalised content that you n
 A 'site' variable is set only once until it expires, and is visible to ALL site visitors. Use for caching common parts of your template.
 
 ### append = [ yes | no ]
-The value is appended to the existing variable. (optional, default is 'no'). Equivalent to using `{exp:stash:append}`
+The value is appended to the existing variable. (optional, default is 'no'). Equivalent to using [[{exp:stash:append}]]
 
 ### prepend = [ yes | no ]
-The value is prepended to the existing variable. (optional, default is 'no'). Equivalent to using `{exp:stash:prepend}`
+The value is prepended to the existing variable. (optional, default is 'no'). Equivalent to using [[{exp:stash:prepend}]]
 
 ### no_results_prefix = [ _string_ ]
 Prefix for `{if no_results}...{/if}` for use in any *nested* tags:
