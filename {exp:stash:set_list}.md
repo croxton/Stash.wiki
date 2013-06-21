@@ -16,7 +16,7 @@ Match a column in the list against a regular expression. Only rows in the list t
 ### against = [ list column ]
 Column to match against. If against is not specified or is not a valid list column, `match="#regex#"` will be applied to the whole block of tagdata passed to set_list.
 
-### prefix = [string]
+### prefix = [ _string_ ]
 Prefix for `{if no_results}`, e.g. `{if my_prefix:no_results}`
 
 ## Examples
