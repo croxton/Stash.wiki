@@ -7,6 +7,7 @@ Embed a Stash template file in your template. Works similar to an EE embed, with
 * Precisely control the parse depth when a template is parsed (the number of passes made by EEs template parser)
 * Set caching duration per embed
 * Use multiple instances of the same template without extra overhead
+* Embed different filetypes (permitted file extensions are defined by the `stash_file_extensions` config value).
 
 ## Setting up
 * Make sure you follow the [[setup]] guide to set up a Stash template folder
@@ -33,7 +34,7 @@ Embed a Stash template file in your template. Works similar to an EE embed, with
 ## Parameters
 
 ### name = [ _string_ ]
-The name of the template instance and the filename of your template (without the suffix), if file_name parameter is not set.
+The name of the template instance and the filename of your template, if file_name parameter is not set. If you omit the suffix, `.html` is assumed. Otherwise your files may use one of the extensions defined by the `stash_file_extensions` configuration parameter.
 
 ### context = [ _string_ ]
 The variable namespace, which must have a corresponding subfolder in the Stash template folder if file_name parameter is not set. Use `@URI` to use the current page URI as the context.
