@@ -12,13 +12,14 @@ Accepts the same parameters as [[{exp:stash:get}]], and the following:
 
 ### orderby = [ column | random | random:col_1,col_2 ]
 
-The variable you want to sort the list by.
+#### `orderby="column"`
+The name of the column to order the list by, e.g. `orderby="title"`
 
-#### `random="random"`
+#### `orderby="random"`
 Shuffle the list. 
 
-#### `random="random:col_1,col_2"`
-Shuffle one or more named columns of the list.
+#### `orderby="random:col_1,col_2"`
+Shuffle one or more named columns of the list, e.g. `orderby="random:title,image"`
 
 ### sort = [ asc | desc ]
 The sort order, either ascending (asc) or descending (desc) (optional, default is "asc").
