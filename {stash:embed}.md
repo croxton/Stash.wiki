@@ -63,7 +63,7 @@ Embed the template in the natural parse order of the template.
 Embed the template at the end of template parsing after other tags and variables have been parsed (like a standard EE embed).
 
 #### `process="static"`
-Cache the template as a static file.
+Cache the template as a static file. Note that this only makes sense if the stash embed is the **only** tag in the template, since the static cache file will contain only the rendered output of the embed.
 
 ### priority = [ _int_ ]
 Determines the order in which the template is parsed when using process="end". Lower numbers are parsed first (default="0").
