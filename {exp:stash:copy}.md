@@ -22,6 +22,18 @@ Makes a copy of an existing variable. By default the cloned variable will be cre
 
 ## Parameters
 
+### name = "[ _string_ ]"
+The name of the original.
+
+### scope = "[ local | user | site ]"
+The [scope](Terminology#scope) of the original.
+
+### context = "[ _string_ ]"
+The [context](Terminology#context) of the original.
+
+### type = "[ variable | snippet ]"
+The [type](Terminology#type) of the original.
+
 ### copy_name = "[ _string_ ]"
 The name of the copy.
 
