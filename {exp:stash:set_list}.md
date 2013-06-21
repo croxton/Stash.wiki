@@ -1,5 +1,5 @@
-Set an array of key/value pairs, defined by stash variable pairs {stash:my_key}my_value{/stash:my_key}.
-Automatically detects and captures multiple rows of variables pairs, so can be used to capture data from tags and tag pairs that loop
+Set an array of key/value pairs, defined by stash variable pairs `{stash:my_key}my_value{/stash:my_key}`.
+Automatically detects and captures multiple rows of variables pairs, so can be used to capture data from tags and tag pairs that loop.
 
 ## Parameters
 Accepts the same parameters as [[{exp:stash:set}]], with the following changes / additions:
