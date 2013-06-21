@@ -47,7 +47,7 @@ How many passes of the template to make by the parser? (optional, default is 1)
 By default the parse depth is '1', meaning nested module tags would remain un-parsed. 
 Set to a higher number to make repeated passes. More passes means more overhead (processing time).
 
-### match = [ _#regex#_ ]
+### match = [ #regex# ]
 Variable will only be set if the content matches the supplied regular expression (optional)
 
 ### against = [ _string_ ]
