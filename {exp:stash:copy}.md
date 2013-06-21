@@ -31,5 +31,7 @@ The name of the copy.
 The [scope](Terminology#scope) of the copy.
 
 ### copy_context = "[ _string_ ]"
+The [context](Terminology#context) of the copy.
 
 ### copy_type = "[ variable | snippet ]"
+The [type](Terminology#type) of the copy.
