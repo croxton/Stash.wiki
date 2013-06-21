@@ -1,6 +1,6 @@
 Cache an entire page, or an arbitrary region of a template. This will create a cached variable linked to the current page URI. 
 
-    {exp:stash:cache bundle="my_blog" context="rants"}
+    {exp:stash:cache bundle="my_blog"}
 
         {!-- this will be cached --}
         {exp:channel:entries channel="blog"}
