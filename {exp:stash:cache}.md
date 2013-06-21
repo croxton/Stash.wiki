@@ -23,33 +23,29 @@ Do you want the cached variable to be overwritten if it already exists? (optiona
 ### parse_depth = [ _int_ ]
 How many passes of the template to make by the parser? (optional, default is 4)
 
-### process = [ start | inline | end | static ]
-When in the parse order of your EE template do you want the embed to be included (default='end').
-
-#### `process="start"`
-Embed the template before any other variables and tags in your template are parsed (similar to an EE snippet).
+### process = [ inline | end | static ]
+When in the parse order of your EE template do you want the cache to be created? (optional, default is 'end')
 
 #### `process="inline"`
-Embed the template in the natural parse order of the template.
+Cache is created in the natural parse order of the template.
 
 #### `process="end"`
-Embed the template at the end of template parsing after other tags and variables have been parsed (like a standard EE embed).
+Cache is created at the end of template parsing after other tags and variables have been parsed.
 
 #### `process="static"`
-Cache the template as a static file. Note that this only makes sense if the stash embed is the **only** tag in the template, since the static cache file will contain only the rendered output of the embed.
+Cache the tagdata wrapped by the tag as a static file. Note that this only makes sense if the cache tag wraps the entire content of the template, since only the tags inside it will be saved to the static file.
 
 ### priority = [ _int_ ]
 Determines the order in which the template is parsed when using process="end". Lower numbers are parsed first (default="0").
 
 ### parse_stage = [ set | get | both ]
-When to parse the template: parse and cached, or cache then parsed on retrieval, or do both (default="get").
+When to parse the tagdata enclosed by the cache tag: parse and cache, or cache then parsed on retrieval, or do both (default="set").
 
 #### `parse_stage="set"`
-Parse the template the first time it is read from the file, and cache the rendered result. Subsequent retrievals will return the cached template from the database and not the original template file (unless replace="yes" or stash_file_sync = true).
+Parse the template the first time it is read, and cache the rendered result. Subsequent retrievals will return the cached template from the database without parsing the original content (unless `replace="yes"`).
 
 #### `parse_stage="get"`
-Read the template file and cache it to the database. When output to the template on the first and subsequent retrievals the template will be parsed. This is similar to how EE templates work.
+Cache the tagdata without parsing it. When output to the template on the first and subsequent retrievals the template will be parsed. Note that this option is disabled when processing the cache as a static file (`process="static"`)
 
 #### `parse_stage="both"`
-Parse the template before caching AND after it is retrieved. This can be very useful when enclosing regions of your template with `{stash:nocache}{/stash:nocache}`. On SET the template code inside {stash:nocache} will not be parsed, but everything else will. On GET it will be parsed. This provides a way to partially cache some of your template code while leaving other areas dynamic.
-
+Parse the tagdata before caching AND after it is retrieved. This can be very useful when enclosing regions of your template with `{stash:nocache}{/stash:nocache}`. On SET the template code inside {stash:nocache} will not be parsed, but everything else will. On GET it will be parsed. This provides a way to partially cache some of your template code while leaving other areas dynamic. Note that this option is disabled when processing the cache as a static file (`process="static"`)
