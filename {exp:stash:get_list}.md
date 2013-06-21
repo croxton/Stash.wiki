@@ -10,31 +10,31 @@ Retrieve a list and apply a custom order, sort, limit and offset.
 ## Parameters
 Accepts the same parameters as [[{exp:stash:get}]], and the following:
 
-### orderby = [string]
+### orderby = [ _string_ ]
 The variable you want to sort the list by.
 
-### sort = ['asc'|'desc']
+### sort = [ asc | desc ]
 The sort order, either ascending (asc) or descending (desc) (optional, default is "asc").
 
-### sort_type = [string|integer]
+### sort_type = [ string | integer ]
 The data type of the column you are ordering by, either 'string' or 'integer' (optional, default is "string").
 
-### limit = [int]
+### limit = [ _int_ ]
 Limit the number of rows returned (optional).
 
-### offset = [int]
+### offset = [ _int_ ]
 Offset from 0 (optional, default is 0).
 
-### match = [#regex#]
+### match = [ #regex# ]
 Match a column in the list against a regular expression. Only rows in the list that match will be returned.
 
-### against = [list column]
+### against = [ list column ]
 Column to match against. If against is not specified or is not a valid list column, `match="#regex#"` will be applied to the whole string return by get_list.
 
-### unique = ['yes'|'no']
+### unique = [ yes | no ]
 Remove duplicate list rows (optional, default is 'no')
 
-### process = ['inline'|'end']
+### process = [ inline | end ]
 When in the parse order of your EE template do you want the variable to be retrieved (default='inline')
 
 #### `process="inline"`
@@ -43,10 +43,10 @@ Retrieve the variable in the natural parse order of the template (like a standar
 #### `process="end"`
 Retrieve the variable at the end of template parsing after other tags and variables have been parsed
 
-### priority = [int]
+### priority = [ _int_ ]
 Determines the order in which the variable is retrieved when using process="end". Lower numbers are parsed first (default="1")
 
-### paginate = ['bottom'|'top'|'both']
+### paginate = [ bottom | top | both ]
 This parameter is for use with list pagination and determines where the pagination code will appear.
 
 #### `paginate="top"` 
@@ -58,13 +58,13 @@ The navigation text and links will appear below your list.
 #### `paginate="both"` 
 The navigation text and links will appear both above and below your list.
 
-### paginate_base = [string]
-Override the normal pagination link locations and point instead to the explicitly stated uri. This parameter is essential when using query string style pagination with `pagination_param=""`
+### paginate_base = [ _string_]
+Override the normal paginati on link locations and point instead to the explicitly stated uri. This parameter is essential when using query string style pagination with `pagination_param=""`
 
-### paginate_param = [string]
+### paginate_param = [ _string_ ]
 A parameter containing the page offset value. If set to a value, query-string style pagination links are created (e.g, ?page=P10) instead of the default segment style links (/P10); this can be useful when working with Structure / Page module uris. 
 
-### prefix = [string]
+### prefix = [ _string_ ]
 Prefix for common iteration variables such as `{count}`, `{total:results}`, `{switch}` and `{if no_results}`. Useful when outputting a list inside another tag.
 
 ## single variables
