@@ -51,7 +51,7 @@ Cache the tagdata wrapped by the tag as a static file. Note that this only makes
 Determines the order in which the template is parsed when using process="end". Lower numbers are parsed first (default="0").
 
 ### parse_stage = [ set | get | both ]
-When to parse the tagdata enclosed by the cache tag: parse and cache, or cache then parsed on retrieval, or do both (default="set").
+When to parse the tagdata enclosed by the cache tag: parse and cache, or cache then parsed on retrieval, or do both (default="both").
 
 #### `parse_stage="set"`
 Parse the template the first time it is read, and cache the rendered result. Subsequent retrievals will return the cached template from the database without parsing the original content (unless `replace="yes"`).
