@@ -22,7 +22,7 @@ Limit the unset to variables in a named bundle (optional)
 ### flush_cache = ['yes'|'no']
 Delete the variable value from the database, if it has been saved (optional, default is 'yes').
 
-### Example usage
+### Examples
 
 	{!-- unset 'my_var' --}
 	{exp:stash:unset name="my_var"}
