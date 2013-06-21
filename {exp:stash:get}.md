@@ -1,4 +1,4 @@
-Retrieve a variable value.
+_Single tag_. Retrieve a variable value.
 
 ## Parameters
 ### name = [ _string_ ]
