@@ -1,6 +1,6 @@
 Retrieve a variable value.
 
-	{exp:stash:get name="my_form_field_name"}
+	{exp:stash:get name="my_var"}
 
 ## Parameters
 ### name = [ _string_ ]
