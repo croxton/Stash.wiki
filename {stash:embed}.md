@@ -32,23 +32,23 @@ Embed a Stash template file in your template. Works similar to an EE embed, with
 
 ## Parameters
 
-### name = [string]
+### name = [ _string_ ]
 The name of the template instance and the filename of your template (without the suffix), if file_name parameter is not set.
 
-### context = [string]
+### context = [ _string_ ]
 The variable namespace, which must have a corresponding subfolder in the Stash template folder.	
 
-### file_name = [string]
+### file_name = [ _string_ ]
 The file name (without the suffix) if different from the variable name, e.g. 'my_file' or 'my_context:my_file'.
 
-### refresh = [int]
+### refresh = [ _int_ ]
 How long to cache the template output for in seconds (default='1440').
 
-### replace = ['yes'|'no']
+### replace = [ yes | no ]
 Do you want the cache to be recreated if it already exists? (default='no')
 Note: set `stash_file_sync = true` in your EE config to override this value globally. You will need to do this during development.
 
-### process = ['start'|'inline'|'end']
+### process = [ start | inline | end ]
 When in the parse order of your EE template do you want the embed to be included (default='end').
 
 #### `process="start"`
@@ -60,10 +60,10 @@ Embed the template in the natural parse order of the template.
 #### `process="end"`
 Embed the template at the end of template parsing after other tags and variables have been parsed (like a standard EE embed).
 
-### priority = [int]
+### priority = [ _int_ ]
 Determines the order in which the template is parsed when using process="end". Lower numbers are parsed first (default="0").
 
-### parse_stage = ['set'|'get'|'both']
+### parse_stage = [ set | get | both ]
 When to parse the template: parse and cached, or cache then parsed on retrieval, or do both (default="get").
 
 #### `parse_stage = "set"`
@@ -75,7 +75,7 @@ Read the template file and cache it to the database. When output to the template
 #### `parse_stage="both"`
 Parse the template before caching AND after it is retrieved. This can be very useful when enclosing regions of your template with `{stash:nocache}{/stash:nocache}`. On SET the template code inside {stash:nocache} will not be parsed, but everything else will. On GET it will be parsed. This provides a way to partially cache some of your template code while leaving other areas dynamic.
 
-### parse_depth = [int]
+### parse_depth = [ _int_ ]
 How many passes of the template to make by the parser? (default is 3)
 
 ### stash:my_variable="value"
