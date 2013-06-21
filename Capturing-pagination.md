@@ -3,7 +3,7 @@ Capture your entries and pagination data like this:
     {exp:channel:entries}
         {exp:stash:append_list name="my_entries"}
             {stash:title}{title}{/stash:title}
-            {stash:url_title}{url_title}{/stash:url}
+            {stash:url_title}{url_title}{/stash:url_title}
         {/exp:stash:append_list}
 
         {paginate}
