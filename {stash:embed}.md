@@ -53,13 +53,13 @@ Note: set `stash_file_sync = true` in your EE config to override this value glob
 ### process = [ start | inline | end | static ]
 When in the parse order of your EE template do you want the embed to be included (default='end').
 
-#### `process="start"`
+#### `process = "start"`
 Embed the template before any other variables and tags in your template are parsed (similar to an EE snippet).
 
-#### `process="inline"`
+#### `process = "inline"`
 Embed the template in the natural parse order of the template.
 
-#### `process="end"`
+#### `process = "end"`
 Embed the template at the end of template parsing after other tags and variables have been parsed (like a standard EE embed).
 
 #### `process="static"`
@@ -77,7 +77,7 @@ Parse the template the first time it is read from the file, and cache the render
 #### `parse_stage = "get"`
 Read the template file and cache it to the database. When output to the template on the first and subsequent retrievals the template will be parsed. This is similar to how EE templates work.
 
-#### `parse_stage="both"`
+#### `parse_stage = "both"`
 Parse the template before caching AND after it is retrieved. This can be very useful when enclosing regions of your template with `{stash:nocache}{/stash:nocache}`. On SET the template code inside {stash:nocache} will not be parsed, but everything else will. On GET it will be parsed. This provides a way to partially cache some of your template code while leaving other areas dynamic.
 
 ### parse_depth = [ _int_ ]
