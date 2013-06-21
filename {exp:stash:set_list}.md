@@ -23,7 +23,7 @@ Prefix for `{if no_results}`, e.g. `{if my_prefix:no_results}`
 
 #### Capturing channel entry data
 
-	{exp:stash:set_list name="my_products"}
+	{exp:stash:set_list name="my_products" parse_tags="yes"}
 	        {exp:channel:entries channel="products"}
 	                {stash:item_title}{title}{/stash:item_title}
 	                {stash:item_summary}{summary}{/stash:item_summary}
