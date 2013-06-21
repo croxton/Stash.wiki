@@ -1,5 +1,7 @@
 Sets a variable to a value.
 
+	{exp:stash:set name="my_var"}Value{/exp:stash:set}
+
 ## Parameters
 ### name = [ _string_ ]
 The name of your variable (optional). 
