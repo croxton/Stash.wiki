@@ -26,6 +26,9 @@
 2. In the CP, navigate to Add-ons > Modules and click the 'Run module upgrades' link
 
 ## Static cache setup
+
+If you want to use static caching follow these steps:
+
 1. Create a cache directory in your <strong>public webroot</strong> and CHMOD to 777 (or CHOWN to the user PHP runs as).</li>
 
 2. Set 'stash_static_basepath' to the full path of your newly created cache directory in your config.</li>
