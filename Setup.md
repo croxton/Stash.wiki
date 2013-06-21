@@ -27,40 +27,40 @@
 
 ## Static cache setup
 <IfModule mod_rewrite.c>
- 
-RewriteEngine on	
+     
+    RewriteEngine on    
 
-#################################################################################
-# START STASH STATIC CACHE
+    #################################################################################
+    # START STASH STATIC CACHE
 
-# Exclude POST requests
-RewriteCond %{REQUEST_METHOD} !=POST
+    # Exclude POST requests
+    RewriteCond %{REQUEST_METHOD} !=POST
 
-# Exclude CSS/ACT EE URLs
-RewriteCond %{QUERY_STRING} !^(css|ACT|URL)
+    # Exclude CSS/ACT EE URLs
+    RewriteCond %{QUERY_STRING} !^(css|ACT|URL)
 
-# Remove index.php from conditions
-RewriteCond $1 ^(index.php/)*(.*)(/*)$
+    # Remove index.php from conditions
+    RewriteCond $1 ^(index.php/)*(.*)(/*)$
 
-# Check if cached index.html exists
-RewriteCond path/to/static_cache/site_id/$2/index.html (.*\.(.*))$
-RewriteCond %1 -f
+    # Check if cached index.html exists
+    RewriteCond path/to/static_cache/site_id/$2/index.html (.*\.(.*))$
+    RewriteCond %1 -f
 
-# Rewrite to the cached page
-RewriteRule ^(index.php/*)*(.*)(/*) http://www.my-site.com/static_cache/site_id/$2/index.%2 [L]
+    # Rewrite to the cached page
+    RewriteRule ^(index.php/*)*(.*)(/*) http://www.my-site.com/static_cache/site_id/$2/index.%2 [L]
 
-<?php endforeach; ?>
-# END STASH STATIC CACHE RULES
-#################################################################################
+    <?php endforeach; ?>
+    # END STASH STATIC CACHE RULES
+    #################################################################################
 
-# -------------------------------------------------------------------------------
-# Officially supported method to remove index.php from ExpressionEngine URLs
-# See: http://ellislab.com/expressionengine/user-guide/urls/remove_index.php.html
-# -------------------------------------------------------------------------------
+    # -------------------------------------------------------------------------------
+    # Officially supported method to remove index.php from ExpressionEngine URLs
+    # See: http://ellislab.com/expressionengine/user-guide/urls/remove_index.php.html
+    # -------------------------------------------------------------------------------
 
-RewriteCond $1 !\.(gif|jpe?g|png)$ [NC]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)$ /index.php/$1 [L]
+    RewriteCond $1 !\.(gif|jpe?g|png)$ [NC]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ /index.php/$1 [L]
 
-</IfModule>
+    </IfModule>
