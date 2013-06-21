@@ -1,0 +1,1 @@
+Retrieve a variable value. If the variable has no value, the enclosed tagdata is returned.
