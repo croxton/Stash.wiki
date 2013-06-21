@@ -41,3 +41,6 @@ Delete the variable value from the database, if it has been saved (optional, def
 
 	{!-- unset all variables with the name 'my_var' in the @URI context --}
 	{exp:stash:unset context="@URI" name="my_var"}
+
+	{!-- unset all variables that begin with 'my_' in the 'my_context' context --}
+	{exp:stash:unset name="#^my_context:my_#"}
