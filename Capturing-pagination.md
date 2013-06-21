@@ -29,7 +29,7 @@ Capture your entries and pagination data like this:
     <ul>
     {exp:stash:get_list name="my_entries"}
     <li>
-        <a href="{url_title}" class="grid-inner">{title}</a>
+        <a href="{url_title}">{title}</a>
     </li>
     {/exp:stash:get_list}
     </ul>
