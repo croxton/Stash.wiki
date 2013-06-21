@@ -58,7 +58,7 @@ The navigation text and links will appear below your list.
 #### `paginate="both"` 
 The navigation text and links will appear both above and below your list.
 
-### paginate_base = [ _string_]
+### paginate_base = [ _string_ ]
 Override the normal paginati on link locations and point instead to the explicitly stated uri. This parameter is essential when using query string style pagination with `pagination_param=""`
 
 ### paginate_param = [ _string_ ]
