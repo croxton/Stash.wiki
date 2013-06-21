@@ -15,4 +15,4 @@ Parse the enclosed tagdata at the end of template parsing after other tags and v
 Determines the order in which the enclosed tagadata is parsed when using process="end". Lower numbers are parsed first (default="1")
 
 ### parse_depth = [ _int_ ]
-How many passes of the enclosed tagdata to make by the parser? (default is 4)
+How many passes of the enclosed tagdata to make by the parser? (default is 3)
