@@ -1,4 +1,4 @@
-Makes a copy of an existing variable. By default the cloned variable will be created with the same scope, context and type of the original, but that can be changed. Only variables assigned to the [default bundle](Terminology#bundledefault) can be copied.
+Makes a copy of an existing variable. By default the cloned variable will be created with the same scope, context and type of the original, but that can be changed. Currently, only variables assigned to the [default bundle](Terminology#bundledefault) can be copied.
 
     {exp:stash:set name="foo"}bar{/exp:stash:set}
 
