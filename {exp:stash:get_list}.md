@@ -77,7 +77,8 @@ Prefix for common iteration variables such as `{count}`, `{total:results}`, `{sw
 
 ## pagination variables
 
-Pagination variables use the same syntax as [Channel Entry pagination](http://expressionengine.com/user_guide/modules/channel/pagination_page.html)
+Pagination variables use the same syntax as [Channel Entry pagination](http://expressionengine.com/user_guide/modules/channel/pagination_page.html).
+
 The `{paginate}{/paginate}` tag pair can optionally be prefixed, if using `prefix=""`
 
 ## Advanced example
