@@ -1,4 +1,4 @@
-Cache an entire page, or an arbitrary region of a template. This will create a cached variable linked to the current page URI. 
+Cache an entire page, or an arbitrary region of a template. This will create a cached variable linked to the current page URI.
 
     {exp:stash:cache bundle="my_blog"}
 
@@ -37,9 +37,6 @@ How many passes of the template to make by the parser? (optional, default is 4)
 
 ### process = [ inline | end | static ]
 When in the parse order of your EE template do you want the cache to be created? (optional, default is 'end')
-
-#### `process="inline"`
-Cache is created in the natural parse order of the template.
 
 #### `process="end"`
 Cache is created at the end of template parsing after other tags and variables have been parsed.
