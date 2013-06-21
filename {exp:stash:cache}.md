@@ -47,9 +47,6 @@ Cache is created at the end of template parsing after other tags and variables h
 #### `process="static"`
 Cache the tagdata wrapped by the tag as a static file. Note that this only makes sense if the cache tag wraps the entire content of the template, since only the tags inside it will be saved to the static file.
 
-### priority = [ _int_ ]
-Determines the order in which the template is parsed when using process="end". Lower numbers are parsed first (default="0").
-
 ### parse_stage = [ set | get | both ]
 When to parse the tagdata enclosed by the cache tag: parse and cache, or cache then parsed on retrieval, or do both (default="both").
 
