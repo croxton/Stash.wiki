@@ -27,11 +27,12 @@ The sort order, either ascending (asc) or descending (desc) (optional, default i
 ### sort_type = [ string | integer ]
 The data type of the column you are ordering by, either 'string' or 'integer' (optional, default is "string").
 
-### limit = [ _int_ ]
-Limit the number of rows returned (optional).
+### limit = [ _int_ | _fraction_]
+Limit the number of rows returned. Pass a fraction, e.g. `1/3`  to limit to a fraction of the absolute count. (optional). 
 
-### offset = [ _int_ ]
-Offset from 0 (optional, default is 0).
+### offset = [ _int_ | _fraction_ ]
+Offset from 0. Pass a fraction, e.g. `1/3`  to offset from a fraction of the absolute count 
+(default is 0).
 
 ### match = [ #regex# ]
 Match a column in the list against a regular expression. Only rows in the list that match will be returned.
@@ -43,7 +44,7 @@ Column to match against. If against is not specified or is not a valid list colu
 Remove duplicate list rows (optional, default is 'no')
 
 ### process = [ inline | end ]
-When in the parse order of your EE template do you want the variable to be retrieved (default='inline')
+When in the parse order of your EE template do you want the variable to be retrieved (default is 'inline')
 
 #### `process="inline"`
 Retrieve the variable in the natural parse order of the template (like a standard EE tag)
