@@ -1,4 +1,4 @@
-_Tag pair_. Sets a variable to a value.
+Sets a variable to a value.
 
 ## Parameters
 ### name = [ _string_ ]
