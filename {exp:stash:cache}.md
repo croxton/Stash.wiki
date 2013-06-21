@@ -1,6 +1,6 @@
-Cache an entire page, or an arbitrary region of a template.
+Cache an entire page, or an arbitrary region of a template. This will create a cached variable linked to the current page URI. 
 
-    {exp:stash:cache}
+    {exp:stash:cache bundle="my_blog" context="rants"}
 
         {!-- this will be cached --}
         {exp:channel:entries channel="blog"}
@@ -18,13 +18,13 @@ Cache an entire page, or an arbitrary region of a template.
 
 ## Parameters
 ### name = [ _string_ ]
-The name of your cached variable (optional).
-
-### context = [ _string_ ]
-If you want to assign the cached variable to a context, add it here. 
+The name of your cached variable (optional). If you are using multiple cache tags in the same template, you must set a unique name for each.
 
 ### bundle = [ _string_ ]
-The bundle to assign the cached variable to (optional, default is 'template').
+The bundle to assign the cached variable to (optional, default is 'template'). Bundles are categories that you can use to group your cached variables, and use as a target for cache-breaking.
+
+### context = [ _string_ ]
+Define a context for your cached variable (optional). This is essentially a prefix for the name. Use to 'tag' your variables, in order to use as a target for cache-breaking.
 
 ### refresh = [ _int_ ]
 The number of minutes to store the cached variable (optional, default is 0 - never)
