@@ -10,7 +10,7 @@ Retrieve a list and apply a custom order, sort, limit and offset.
 ## Parameters
 Accepts the same parameters as [[{exp:stash:get}]], and the following:
 
-### orderby = [ _string_ | random | random:col_1,col_2 ]
+### orderby = [ column | random | random:col_1,col_2 ]
 
 The variable you want to sort the list by.
 
