@@ -1,4 +1,4 @@
-Retrieve a list and apply a custom order, sort, limit and offset. Lists can be paginated, split by fractions, and filtered by regular expressions.
+Retrieve a list and apply a custom order, sort, limit and offset. Lists can be paginated, split by fractions, or filtered by regular expressions.
 
 	{exp:stash:get_list name="product_entries" orderby="item_title" sort="asc" limit="10"}
 		<h2 class="{switch="one|two|three"}">{item_title}</h2>
