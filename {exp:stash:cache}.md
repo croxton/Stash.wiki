@@ -35,7 +35,7 @@ Do you want the cached variable to be overwritten if it already exists? (optiona
 ### parse_depth = [ _int_ ]
 How many passes of the template to make by the parser? (optional, default is 4)
 
-### process = [ inline | end | static ]
+### process = [ end | static ]
 When in the parse order of your EE template do you want the cache to be created? (optional, default is 'end')
 
 #### `process="end"`
