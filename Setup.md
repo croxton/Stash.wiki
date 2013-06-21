@@ -26,6 +26,16 @@
 2. In the CP, navigate to Add-ons > Modules and click the 'Run module upgrades' link
 
 ## Static cache setup
+1. Create a cache directory in your <strong>public webroot</strong> and CHMOD to 777 (or CHOWN to the user PHP runs as).</li>
+
+2. Set 'stash_static_basepath' to the full path of your newly created cache directory in your config.</li>
+
+3. Set 'stash_static_url' to the absolute or root-relative URL of the cache directory in your config.</li>
+
+4. Set 'stash_static_cache_enabled' to TRUE in your config.
+
+5. Edit this .htaccess file with the path and url to your static cache directory, and save it in your public webroot:
+
 <IfModule mod_rewrite.c>
      
     RewriteEngine on    
