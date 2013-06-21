@@ -67,7 +67,7 @@ A parameter containing the page offset value. If set to a value, query-string st
 ### prefix = [ _string_ ]
 Prefix for common iteration variables such as `{count}`, `{total:results}`, `{switch}` and `{if no_results}`. Useful when outputting a list inside another tag.
 
-## single variables
+## Single variables
 
 * `{count}` - The "count" out of the row being displayed. If five rows are being displayed, then for the fourth row the {count} variable would have a value of "4".
 * `{total_results}` -  the total number of rows in the list currently being displayed
@@ -75,7 +75,7 @@ Prefix for common iteration variables such as `{count}`, `{total:results}`, `{sw
 * `{absolute_results}` - the absolute total number of rows in the list, regardless of limit / offset.
 * `{switch="one|two|three"}` - this variable permits you to rotate through any number of values as the list rows are displayed. The first row will use "one", the second will use "two", the third "option_three", the fourth "option_one", and so on.
 
-## pagination variables
+## Pagination variables
 
 Pagination variables use the same syntax as [Channel Entry pagination](http://expressionengine.com/user_guide/modules/channel/pagination_page.html).
 
