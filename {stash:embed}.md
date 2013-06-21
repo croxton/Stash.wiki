@@ -79,7 +79,7 @@ Read the template file and cache it to the database. When output to the template
 Parse the template before caching AND after it is retrieved. This can be very useful when enclosing regions of your template with `{stash:nocache}{/stash:nocache}`. On SET the template code inside {stash:nocache} will not be parsed, but everything else will. On GET it will be parsed. This provides a way to partially cache some of your template code while leaving other areas dynamic.
 
 ### parse_depth = [ _int_ ]
-How many passes of the template to make by the parser? (default is 3)
+How many passes of the template to make by the parser? (default is 4)
 
 ### stash:my_variable="value"
 
