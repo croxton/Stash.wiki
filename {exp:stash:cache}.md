@@ -12,7 +12,8 @@ Cache an entire page, or an arbitrary region of a template.
             {exp:channel:entries channel="news"}
                 {title}
             {/exp:channel:entries}
-        {/stash:nocache}    
+        {/stash:nocache}
+    
     {/exp:stash:cache}
 
 ## Parameters
