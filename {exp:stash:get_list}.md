@@ -15,7 +15,7 @@ Accepts the same parameters as [[{exp:stash:get}]], and the following:
 The variable you want to sort the list by.
 
 #### `random="random"`
-Use `random` to shuffle the list. 
+Shuffle the list. 
 
 #### `random="random:col1,col2"`
 Shuffle one or more named columns of the list.
