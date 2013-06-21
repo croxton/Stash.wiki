@@ -8,6 +8,7 @@ Embed a Stash template file in your template. Works similar to an EE embed, with
 * Set caching duration per embed
 * Use multiple instances of the same template without extra overhead
 * Embed different filetypes (permitted file extensions are defined by the `stash_file_extensions` config value).
+* Optional static caching of a template.
 
 ## Setting up
 * Make sure you follow the [[setup]] guide to set up a Stash template folder
