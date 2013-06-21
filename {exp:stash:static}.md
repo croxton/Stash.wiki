@@ -1,4 +1,6 @@
-Cache an entire page to a static file. Simply place this tag anywhere in your template.
+Cache an entire page to a static file. Note that you cannot escape certain parts of your template to remain dynamic when using the static cache.
+
+Simply place this tag anywhere in your template.
 
     {exp:stash:static}
 
