@@ -160,7 +160,7 @@ The `{paginate}{/paginate}` tag pair can optionally be prefixed, if using `prefi
 
 ### Using fractions to split lists
 
-    {!-- split into thirds --}
+    {!-- split into three --}
     <ul class="col-a">
         {exp:stash:get_list name="my_list" orderby="title" sort="asc" limit="1/3"}
             <li><a href="#" data-marker="{url_title}">{title}</a></li>
@@ -177,7 +177,7 @@ The `{paginate}{/paginate}` tag pair can optionally be prefixed, if using `prefi
         {/exp:stash:get_list}
     </ul>
 
-    {!-- split into halfs --}
+    {!-- split into two --}
     <ul class="col-a">
         {exp:stash:get_list name="my_list" orderby="title" sort="asc" limit="1/2"}
             <li><a href="#" data-marker="{url_title}">{title}</a></li>
