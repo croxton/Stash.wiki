@@ -30,6 +30,9 @@ Do you want the variable to be overwritten if it already exists? (optional, defa
 ### output = [ yes | no ]
 Do you want to output the content inside the tag pair (optional, default is 'no')
 
+### trim = [ yes | no ]
+Remove whitespace and linebreaks from the captured value? (optional, default is 'no').
+
 ### parse_tags = [ yes | no ]
 Do you want to parse any tags (modules or plugins) contained inside the stash tag pair (optional, default is 'no')
 
