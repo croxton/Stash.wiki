@@ -9,7 +9,7 @@ Embed a Stash template file in your template. Works similar to an EE embed, with
 * Use multiple instances of the same template without extra overhead
 
 ## Setting up
-* Make sure you follow the installation instructions (above) to set up a Stash template folder
+* Make sure you follow the [[setup]] guide to set up a Stash template folder
 * During development, set `stash_file_sync = TRUE` to keep your Stash template files in sync with the database
 * For production use I highly recommend setting `stash_file_sync = FALSE` so that cached Stash templates are served from your database, unless you have added the replace="yes" parameter for a particular embed. Be careful to test first!
 
