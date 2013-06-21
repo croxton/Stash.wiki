@@ -90,7 +90,7 @@ Pass variables to the Stash template as parameters in the form `stash:my_variabl
 	{!-- inside my_template inline variables can be accessed like so --}
 	{stash:my_var}	
 	
-### Advanced example: dynamic Stash embeds using the static context pointer '@'
+### Examples
 
 	{!-- file at stash_templates/my_context/my_template.html --}
 
