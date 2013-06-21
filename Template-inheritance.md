@@ -2,7 +2,7 @@ The template inheritance pattern allows you to use templates in a modular fashio
 
 * A base "view" template that contains the skeletal markup of your site and defines placeholders and blocks that child templates can override.
 
-* A base "viewModel" template that sets up common variables and default content, and loads child viewModel templates on demand when specific functionality is required. Child viewModules should be considered as discrete, self-contained, reusable modules.
+* A base "viewModel" template that sets up common variables and default content, and loads child viewModel templates on demand when specific functionality is required. Child viewModules are considered to be discrete, self-contained, reusable modules.
 
 In the following example we're using a custom field to optionally choose a 'widget' (child viewModel) to format the page content. The child vM extends the parent vM and can load it's own partial layouts into blocks, and/or overload placeholder variables in the parent view.
 
