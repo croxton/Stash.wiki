@@ -32,7 +32,7 @@ Offset from 0. Pass a fraction, e.g. `1/3`  to offset from a fraction of the abs
 (default is 0).
 
 ### limit = [ _int_ | _fraction_]
-Limit the number of rows returned. Pass a fraction, e.g. `1/3`  to limit to a fraction of the absolute count - the offset. (optional). 
+Limit the number of rows returned. Pass a fraction, e.g. `1/3`  to limit to a fraction of the absolute count. (optional). 
 
 ### match = [ #regex# ]
 Match a column in the list against a regular expression. Only rows in the list that match will be returned.
