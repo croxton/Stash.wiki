@@ -37,7 +37,7 @@ If you want to use static caching follow these steps:
 
 4. Set 'stash_static_cache_enabled' to TRUE in your config.
 
-5. Edit this .htaccess file with the path and url to your static cache directory, and save it in your public webroot:
+5. Edit this .htaccess file with the path and url to your static cache directory, and save it in your public webroot. Replace 'site_id' with the id of your site. If you are using MSM, create an .htaccess file for each site and save it in the site's directory.
 
 <IfModule mod_rewrite.c>
      
