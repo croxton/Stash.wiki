@@ -58,7 +58,7 @@ Get a variable from the $_GET or $_POST superglobal arrays. Use `match="#regex#"
     {!-- validate the value against a regular expression --}
     {exp:stash:get name="foo" dynamic="yes" match="#^[a-zA-Z0-9]+$#"}
 
-**Note: ALWAYS take care to validate user-submitted data. ** 
+**Note: ALWAYS take care to validate user-submitted data.**
 
 ##Default values
 
