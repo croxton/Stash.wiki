@@ -3,6 +3,7 @@
 **Getting started**
 
 * [[Setup]]
+* [[Static cache setup]]    
 
 **Using Stash**
 * [[Variables]]     
