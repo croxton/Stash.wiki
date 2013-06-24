@@ -1,7 +1,7 @@
 Lists are single or multidimensional arrays of key/value pairs. Lists can be sorted, randomized, paginated, split into fractions, cached and filtered in various useful ways.
 ## One dimensional lists
 
-A single row of key/value pairs.
+A single row of key/value pairs. 
 
     {exp:stash:set_list name="my_list"}
         {stash:item_title}My title{/stash:item_title}
@@ -17,7 +17,7 @@ A single row of key/value pairs.
 
 ## Two-dimensional lists
 
-Multiple rows of key/value pairs.
+Multiple rows of key/value pairs. Like Channel Entries, common iteration variables such as `{count}`, `{switch="one|two|three"}` and `{total_results}` are available when retrieving lists.
 
 ### Method 1: Using append / prepend
 
