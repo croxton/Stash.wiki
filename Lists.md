@@ -85,3 +85,70 @@ Nested lists can be used to capture content from nested looping tags such as Pla
 
         </div>
     {/exp:stash:get_list}
+
+
+##Pagination
+
+	{exp:stash:get_list 
+		name="recent_discussion_topics" 
+		parse_tags="yes" 
+		parse_conditionals="yes" 
+		process="end" 
+		prefix="my_prefix"
+		paginate="bottom"
+	}
+		{if my_prefix:count == 1}
+		<table class="data" cellpadding="0" cellspacing="0">
+
+			<thead>
+				<tr>
+					<th class="left first">Title</th>
+					<th>Last post</th>
+					<th>Date</th>
+				</tr>
+			</thead>
+
+			<tbody>
+		{/if}
+				<tr class="{my_prefix:switch='|rowAlt'}">
+					<td class="left first"><a href="{topic_url}"><strong>{topic_title}</strong></a></td>
+					<td><a href="{last_author_url}">{last_author_name}</a></td>
+					<td>{last_post_date}</td>
+				</tr>
+		{if my_prefix:count == my_prefix:total_results}
+			</tbody>
+		</table>
+		<p><a href="/forum/viewforum/{stash:forum}">View all topics in this forum &raquo;</a></p>
+		{/if}
+		
+		{if my_prefix:no_results}
+		<p>No forum topics yet. <a href="/forum/newtopic/{stash:forum}">Start a discussion &raquo;</a></p>
+		{/if}
+		
+		{my_prefix:paginate}
+    		{pagination_links}
+    	    <ul>
+    			{first_page}
+    			        <li><a href="{pagination_url}" class="page-first">First Page</a></li>
+    			{/first_page}
+
+    			{previous_page}
+    			        <li><a href="{pagination_url}" class="page-previous">Previous Page</a></li>
+    			{/previous_page}
+
+    			{page}
+    			        <li><a href="{pagination_url}" class="page-{pagination_page_number} {if current_page}active{/if}">{pagination_page_number}</a></li>
+    			{/page}
+
+    			{next_page}
+    			        <li><a href="{pagination_url}" class="page-next">Next Page</a></li>
+    			{/next_page}
+
+    			{last_page}
+    			        <li><a href="{pagination_url}" class="page-last">Last Page</a></li>
+    			{/last_page}
+    	    </ul>
+    		{/pagination_links}
+    	{/my_prefix:paginate}
+
+	{/exp:stash:get_list}		
