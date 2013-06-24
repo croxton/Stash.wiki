@@ -22,7 +22,7 @@ Multiple rows of key/value pairs.
 
 ### Method 1: Using append / prepend
 
-We can capture a list by appending a row with each loop of a tag:
+We can capture a list by appending a row with each loop of the tag pair:
 
     {exp:channel:entries channel="clients" limit="5"}
         {exp:stash:append_list name="my_list"}
@@ -41,7 +41,7 @@ We can capture a list by appending a row with each loop of a tag:
     {/exp:stash:get_list}
 
 ### Method 2: wrapping around a looping tag pair
-We could capture the list by wrapping around `{exp:stash:set_list}` around the the looping tag and parsing. Stash will detect that there are multiple rows in the output of the parsed tag and capture them as a multidimensional list:
+Alternatively, we can capture the list by wrapping around `{exp:stash:set_list}` around the the looping tag and parsing. Stash will detect that there are multiple rows in the output of the parsed tag(s) it encloses and capture them as a multidimensional list:
 
     {!-- or we could capture the list by wrapping around the looping tag and parsing --}
     {exp:stash:set_list name="my_list" parse_tags="yes"}
