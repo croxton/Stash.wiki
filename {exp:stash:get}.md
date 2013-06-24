@@ -21,6 +21,9 @@ Tip: you can also hardcode the context in the variable name, and use '@' to refe
 	{exp:stash:get name="@:title"}
 	{exp:stash:get name="news:title"}
 
+### bundle = [ _string_ ]
+The [Bundle](Terminology#bundle) the variable is assigned to (optional, default is 'default').
+
 ### dynamic = [ yes | no ]
 Look in the $_POST and $_GET superglobals arrays, for the variable (optional, default is 'no').
 If Stash doesn't find the variable in the superglobals, it will look in the uri segment array for the variable name and takes the value from the next segment, e.g.: /variable_name/variable_value
