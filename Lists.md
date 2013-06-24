@@ -38,7 +38,7 @@ Multiple rows of key/value pairs.
 
 ## Three (and more) dimensional lists
 
-Nested lists can be used to capture content from looping tags such as Playa and Matrix. We do this by passing a variable uniquely identifying the outer list as a context for the inner list, creating a parent-child relationship between the lists:
+Nested lists can be used to capture content from nested looping tags such as Playa and Matrix. We do this by passing a variable uniquely identifying the outer list as a context for the inner list, creating a parent-child relationship between the lists:
 
     {exp:stash:set_list name="my_list" parse_tags="yes" parse_depth="2"}
         {exp:channel:entries channel="clients" limit="5"}
