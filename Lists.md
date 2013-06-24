@@ -1,4 +1,4 @@
-Lists are single or multidimensional arrays of key/value pairs. Lists can be sorted, randomized, paginated, split into fractions, cached and filtered in various useful ways.
+Lists are single or multidimensional arrays of key/value pairs. Lists can be sorted, randomized, paginated, split into fractions, cached and filtered in various useful ways. Like Channel Entries, common iteration variables such as `{count}`, `{switch="one|two|three"}` and `{total_results}` are available when retrieving lists.
 
 ## One dimensional lists
 
