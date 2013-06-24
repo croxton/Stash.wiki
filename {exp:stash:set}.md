@@ -43,8 +43,8 @@ Tip: Use '@' to refer to the current context:
 Assign the variable to a named [Bundle](Terminology#bundle). If your bundle does not exist, it will be created (optional, default is 'default')
 
 ### save = [ yes | no ]
-Do you want to store the variable in the database so that it persists across page loads? (optional, default is 'no')
-Note that you should never save user data that is sensitive.
+Do you want to store the variable in the database so that it persists across page loads?
+Note that you should never save user data that is sensitive (optional, default is 'no')
 
 ### refresh = [ _int_ ]
 The number of minutes to store the variable (optional, default is 1440 - or one day)
