@@ -89,7 +89,7 @@ Nested lists can be used to capture content from nested looping tags such as Pla
 
 ##Pagination
 
-Lists can be paginated in much the same way as (Channel Entries)[http://ellislab.com/expressionengine/user-guide/modules/channel/pagination_page.html]. Prefixes can be used to namespace common iteration values, which can be handy if you are retrieving your list inside another tag:
+Lists can be paginated in much the same way as [Channel Entries](http://ellislab.com/expressionengine/user-guide/modules/channel/pagination_page.html). Prefixes can be used to namespace common iteration values, which can be handy if you are retrieving your list inside another tag:
 
 	{exp:stash:get_list 
 		name="recent_discussion_topics" 
