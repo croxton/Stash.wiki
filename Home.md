@@ -11,6 +11,7 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[Caching]]    
 [[Mustash]]   
 [[Terminology]]  
+[[Techniques]]  
 
 ### Template design patterns    
 [[Template Partials]]      
@@ -42,11 +43,4 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[{exp:stash:cache}]]   
 [[{exp:stash:static}]]   
 [[Shortcut tag syntax]]   
-[[Using Stash methods in your own add-ons]]
-   
-###Techniques
-If you have used Stash to solve a specific problem in ExpressionEngine, please feel free to add your solution as a page and list it here.
-
-[[Listing entries per category]]  
-[[NOT matching a pattern when filtering a list]]  
-[[Capturing pagination]]  
+[[Using Stash methods in your own add-ons]]    
