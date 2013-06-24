@@ -12,6 +12,7 @@
 * [[Caching]]  
 * [[Mustash]]
 * [[Terminology]] 
+* [[Techniques]] 
  
 **Template design patterns**
 * [[Template Partials]]
