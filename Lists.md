@@ -10,7 +10,7 @@ A single row of key/value pairs.
         {stash:item_copy}Bodycopy goes here{/stash:item_copy}
     {/exp:stash:set_list}
 
-    {exp:stash:get name="my_list"}
+    {exp:stash:get_list name="my_list"}
         <h1>{item_title}</h1>
         {if item_summary}<p>{item_summary}</p>{/if}
         {item_copy}
@@ -28,7 +28,7 @@ Multiple rows of key/value pairs.
         {/exp:channel:entries}  
     {/exp:stash:set_list}
 
-    {exp:stash:get name="my_list"}
+    {exp:stash:get_list name="my_list"}
         <div class="{switch='row|rowAlt'}">
             <h1>{item_title} (item {count} of {absolute_count})</h1>
             {if item_summary}<p>{item_summary}</p>{/if}
