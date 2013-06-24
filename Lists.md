@@ -20,7 +20,17 @@ A single row of key/value pairs.
 
 Multiple rows of key/value pairs.
 
-    {exp:stash:set_list name="my_list" parse_tags="yes" parse_depth="2"}
+    {!-- we could capture a list by appending a row with each loop of a tag --}
+    {exp:channel:entries channel="clients" limit="5"}
+        {exp:stash:append_list name="my_list" parse_tags="yes" parse_depth="2"}
+            {stash:item_title}{title}{/stash:item_title}
+            {stash:item_summary}{summary}{/stash:item_summary}
+            {stash:item_copy}{copy}{/stash:item_copy}
+        {/exp:stash:append_list}
+    {/exp:channel:entries}  
+
+    {!-- or we could capture the list by wrapping around the looping tag and parsing --}
+    {exp:stash:set_list name="my_list" parse_tags="yes"}
         {exp:channel:entries channel="clients" limit="5"}
             {stash:item_title}{title}{/stash:item_title}
             {stash:item_summary}{summary}{/stash:item_summary}
@@ -28,6 +38,7 @@ Multiple rows of key/value pairs.
         {/exp:channel:entries}  
     {/exp:stash:set_list}
 
+    {!-- we can retrieve like this --}
     {exp:stash:get_list name="my_list"}
         <div class="{switch='row|rowAlt'}">
             <h1>{item_title} (item {count} of {absolute_count})</h1>
