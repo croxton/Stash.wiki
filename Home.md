@@ -18,7 +18,7 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[Template Inheritance]]       
   
 ### Tag reference
-[[{exp:stash:set}]]
+[[{exp:stash:set}]]    
 [[{exp:stash:get}]]     
 [[{exp:stash:block}]]   
 [[{exp:stash:set_value}]]   
