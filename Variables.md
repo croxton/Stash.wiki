@@ -29,7 +29,7 @@ Set and get a variable.
 	    {stash:content}Some content{/stash:content}
     {/exp:stash:set}
 
-###Shortcut syntax
+###Short syntax
 
     {!-- set a variable --}
     {exp:stash:foo}bar{/exp:stash:foo}
