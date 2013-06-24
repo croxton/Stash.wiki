@@ -152,4 +152,29 @@ Lists can be paginated in much the same way as [Channel Entries](http://ellislab
     		{/pagination_links}
     	{/my_prefix:paginate}
 
-	{/exp:stash:get_list}		
+	{/exp:stash:get_list}
+
+
+## Filtering lists
+
+### match/against
+
+When setting or getting a list, captured rows can be filtered by a regular expression matched against a specific column value: 
+
+    {Set items where topic_title begins with 'A' --}
+    {exp:stash:set_list name="recent_discussion_topics" parse_tags="yes" match="#^A#" against="topic_title"}
+        {exp:forum:topic_titles 
+            orderby="post_date" 
+            sort="desc" 
+            limit="5" 
+            forums="1"
+        }   
+            {stash:topic_url}{thread_path='forum/viewthread'}{/stash:topic_url}
+            {stash:topic_title}{title}{/stash:topic_title}
+            {stash:last_author_url}{last_author_profile_path='member'}{/stash:last_author_url}
+            {stash:last_author_name}{last_author}{/stash:last_author_name}
+            {stash:last_post_date}{last_post_date}{/stash:last_post_date}
+        {/exp:forum:topic_titles}
+    {/exp:stash:set_list}   
+
+## Sorting		
