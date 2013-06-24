@@ -41,7 +41,7 @@ This is the default place for all variables and lists that you create in your te
 This is the default bundle for all stash templates embedded with the `{stash:embed}` tag.
 
 #### bundle="static"
-This is the default bundle for all variables captured by the `{exp:stash:static}` tag.
+This is the default bundle for all variables captured by the `{exp:stash:static}` tag. This bundle should only be used for full-page static caching, you cannot use it for page fragments.
 
 ## Process
 
