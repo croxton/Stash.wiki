@@ -17,6 +17,28 @@ A variable is stored in the Stash session, and can be retrieved using `{exp:stas
 #### `type = "snippet"`
 A 'snippet' works just like snippets in ExpressionEngine, and can be used in the same way, e.g. `{my_var}`. When using snippets it is possible to overwrite existing EE global variables in the current request. Note that EE snippets can also be retrieved using `{exp:stash:get name="a_snippet" type="snippet"}`
 
+### scope = [ local | user | site ]
+Determines if an instance of the variable is set for the current page only, for the current user, or globally (set for everyone who visits the site) (optional, default is 'user').
+
+#### `scope = "local"`
+A 'local' variable exists in memory for the duration of the current HTTP request, and expires once the page has been rendered. It cannot be saved to the database.
+
+#### `scope = "user"`
+A 'user' variable behaves like a local variable but can optionally be saved to the database for persistence across page loads (with `save="yes"`). When saved, the variable is linked to the user's session id, and so it's content is only visible to that user. While a user-scoped variable can be set to expire after an arbitrary time period (with `refresh=""`), by default it will expire anyway once the users' session has ended. For persistence of user-scoped variables beyond the user's current browser session set the 'stash_cookie_expire' configuration setting to the desired number of seconds.
+
+Use for pagination, search queries, or chunks of personalised content that you need to persist across pages. 
+
+#### `scope = "site"`
+A 'site' variable is set only once until it expires, and is visible to ALL site visitors. Use for caching common parts of your template.
+
+### context = [ _string_ ]
+If you want to assign the variable to a context, add it here. 
+Tip: Use '@' to refer to the current context:
+
+	{exp:stash:set name="title" context="@"}
+	...
+	{exp:stash:set}
+
 ### save = [ yes | no ]
 Do you want to store the variable in the database so that it persists across page loads? (optional, default is 'no')
 Note that you should never save user data that is sensitive.
@@ -57,28 +79,6 @@ By default, the variable content is used.
 ### site_id = [ _int_ ]
 When using MSM specify the site id here (optional). 
 By default, the site_id of the site currently being viewed will be used.
-
-### context = [ _string_ ]
-If you want to assign the variable to a context, add it here. 
-Tip: Use '@' to refer to the current context:
-
-	{exp:stash:set name="title" context="@"}
-	...
-	{exp:stash:set}
-
-### scope = [ local | user | site ]
-Determines if an instance of the variable is set for the current page only, for the current user, or globally (set for everyone who visits the site) (optional, default is 'user').
-
-#### `scope = "local"`
-A 'local' variable exists in memory for the duration of the current HTTP request, and expires once the page has been rendered. It cannot be saved to the database.
-
-#### `scope = "user"`
-A 'user' variable behaves like a local variable but can optionally be saved to the database for persistence across page loads (with `save="yes"`). When saved, the variable is linked to the user's session id, and so it's content is only visible to that user. While a user-scoped variable can be set to expire after an arbitrary time period (with `refresh=""`), by default it will expire anyway once the users' session has ended. For persistence of user-scoped variables beyond the user's current browser session set the 'stash_cookie_expire' configuration setting to the desired number of seconds.
-
-Use for pagination, search queries, or chunks of personalised content that you need to persist across pages. 
-
-#### `scope = "site"`
-A 'site' variable is set only once until it expires, and is visible to ALL site visitors. Use for caching common parts of your template.
 
 ### append = [ yes | no ]
 The value is appended to the existing variable. (optional, default is 'no'). Equivalent to using [[{exp:stash:append}]]
