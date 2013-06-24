@@ -64,7 +64,6 @@ htaccess file
     # Rewrite to the cached page
     RewriteRule ^(index.php/*)*(.*)(/*) http://www.my-site.com/static_cache/site_id/$2/index.%2 [L]
 
-    <?php endforeach; ?>
     # END STASH STATIC CACHE RULES
     #################################################################################
 
