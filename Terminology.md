@@ -34,7 +34,7 @@ Points to the current static context set by the `{exp:stash:context name="my_con
 Points to the full URI of the current page.
 
 ## Bundle
-Bundles are categories for variables that have been cached (when using `save="yes"` with set/get, or [[caching]]). There are three default bundles: _default_, _template_ and _static_, and you are able to create your own simply by specifying a name with the `bundle=""` parameter.
+Bundles are categories for variables that have been cached (when using `save="yes"` with `{exp:stash:set}`, or [[caching]]). There are three default bundles: _default_, _template_ and _static_, and you are able to create your own simply by specifying a name with the `bundle=""` parameter.
 
 #### bundle="default"
 This is the default place for all variables and lists that you create in your templates using the set/get syntax.
