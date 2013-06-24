@@ -53,10 +53,12 @@ Append or prepend to a variable. If the variable you are trying to append or pre
 
 ##Dynamic variables
 
-Get a variable from the $_GET or $_POST superglobal arrays
+Get a variable from the $_GET or $_POST superglobal arrays. Use `match="#regex#"` to validate the global value against a regular expression. 
 
     {!-- validate the value against a regular expression --}
     {exp:stash:get name="foo" dynamic="yes" match="#^[a-zA-Z0-9]+$#"}
+
+**Note: ALWAYS take care to validate user-submitted data.** 
 
 ##Default values
 
