@@ -19,8 +19,8 @@
 * [[Template Inheritance]] 
       
 **Tag reference**
-* [[{exp:stash:get}]]   
 * [[{exp:stash:set}]]   
+* [[{exp:stash:get}]]   
 * [[{exp:stash:block}]]   
 * [[{exp:stash:set_value}]]   
 * [[{exp:stash:append}]]   
