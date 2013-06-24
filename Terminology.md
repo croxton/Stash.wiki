@@ -38,7 +38,7 @@ Bundles are categories for variables that have been cached. There are three defa
 This is the default place for all variables and lists that you create in your templates using the set/get syntax.
 
 #### bundle="template"
-This is the default bundle for all stash templates embedded with the `{stash:embed}` tag.
+This is the default bundle for all stash templates embedded with the `{stash:embed}` tag, and page fragments captured by the `{exp:stash:cache}` tag.
 
 #### bundle="static"
 This is the default bundle for all variables captured by the `{exp:stash:static}` tag. This bundle should only be used for full-page static caching, you cannot use it for page fragments.
