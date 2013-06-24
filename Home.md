@@ -1,7 +1,8 @@
 This guide is intended to make you immediately productive with Stash, and help you understand how all of the pieces fit together.
 
 ### Getting started
-[[Setup]]    
+[[Installing & upgrading]]]]  
+[[Static cache setup]]  
 
 ### Using Stash
 [[Variables]]     
