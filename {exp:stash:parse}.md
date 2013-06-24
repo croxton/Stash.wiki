@@ -1,5 +1,13 @@
 Parse arbitrary regions of your template.
 
+    {exp:stash:parse process="inline" parse_depth="2"}
+        {exp:channel:entries}
+            {exp:stash:set name="my_title"}{title}{/exp:stash:set}
+        {/exp:channel:entries}
+    {/exp:stash:parse}
+
+    {exp:stash:get name="my_title"}
+
 ## Parameters
 
 ### process = [ inline | end ]
