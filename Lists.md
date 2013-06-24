@@ -20,7 +20,10 @@ A single row of key/value pairs.
 
 Multiple rows of key/value pairs.
 
-    {!-- we could capture a list by appending a row with each loop of a tag --}
+### Append / prepend
+
+We can capture a list by appending a row with each loop of a tag:
+
     {exp:channel:entries channel="clients" limit="5"}
         {exp:stash:append_list name="my_list"}
             {stash:item_title}{title}{/stash:item_title}
@@ -28,6 +31,17 @@ Multiple rows of key/value pairs.
             {stash:item_copy}{copy}{/stash:item_copy}
         {/exp:stash:append_list}
     {/exp:channel:entries}  
+
+    {exp:stash:get_list name="my_list"}
+        <div class="{switch='row|rowAlt'}">
+            <h1>{item_title} (item {count} of {absolute_count})</h1>
+            {if item_summary}<p>{item_summary}</p>{/if}
+            {item_copy}
+        </div>
+    {/exp:stash:get_list}
+
+### Wrapping around a looping tag pair
+Or, we could capture the list by wrapping around `{exp:stash:set_list}` around the the looping tag and parsing. Stash will detect that there are multiple rows in the output of the parsed tag and capture them as a multidimensional list:
 
     {!-- or we could capture the list by wrapping around the looping tag and parsing --}
     {exp:stash:set_list name="my_list" parse_tags="yes"}
@@ -37,15 +51,6 @@ Multiple rows of key/value pairs.
             {stash:item_copy}{copy}{/stash:item_copy}
         {/exp:channel:entries}  
     {/exp:stash:set_list}
-
-    {!-- we can retrieve like this --}
-    {exp:stash:get_list name="my_list"}
-        <div class="{switch='row|rowAlt'}">
-            <h1>{item_title} (item {count} of {absolute_count})</h1>
-            {if item_summary}<p>{item_summary}</p>{/if}
-            {item_copy}
-        </div>
-    {/exp:stash:get_list}
 
 ## Three (and more) dimensional lists
 
