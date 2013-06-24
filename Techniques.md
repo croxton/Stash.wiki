@@ -1,0 +1,5 @@
+A collection of techniques for solving specific problems in ExpressionEngine.
+
+[[Listing entries per category]]  
+[[NOT matching a pattern when filtering a list]]  
+[[Capturing pagination]]  
