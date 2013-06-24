@@ -1,4 +1,4 @@
-The following 'shortcut' syntax may be used with ExpressionEngine 2.5+.
+The following shorter syntax may be used with ExpressionEngine 2.5+.
 
 ## {exp:stash:your_var_name} or {exp:stash:your_context:your_var_name}
 
