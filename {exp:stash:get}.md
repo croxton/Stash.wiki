@@ -9,6 +9,18 @@ The name of your variable (required)
 ### type = [ variable | snippet ]
 The type of variable to retrieve (optional, default is 'variable').
 
+### scope = [ local | user | site ]
+Is the variable set for the current page only, for the current user, or globally (set for everyone who visits the site) (optional, default is 'user').
+Note: use the same scope that you used when you set the variable.
+
+### context = [ _string_ ]
+If the variable was defined within a context, set it here
+Tip: you can also hardcode the context in the variable name, and use '@' to refer to the current context:
+
+	{exp:stash:get name="title" context="@"}
+	{exp:stash:get name="@:title"}
+	{exp:stash:get name="news:title"}
+
 ### dynamic = [ yes | no ]
 Look in the $_POST and $_GET superglobals arrays, for the variable (optional, default is 'no').
 If Stash doesn't find the variable in the superglobals, it will look in the uri segment array for the variable name and takes the value from the next segment, e.g.: /variable_name/variable_value
@@ -31,18 +43,6 @@ Do you want to output the variable or just get the variable quietly in the backg
 ### site_id = [ _int_ ]
 When using MSM specify the site id here (optional). 
 By default, the site_id of the site currently being viewed will be used. This parameter allows you to share variables across multiple sites.
-
-### context = [ _string_ ]
-If the variable was defined within a context, set it here
-Tip: you can also hardcode the context in the variable name, and use '@' to refer to the current context:
-
-	{exp:stash:get name="title" context="@"}
-	{exp:stash:get name="@:title"}
-	{exp:stash:get name="news:title"}
-
-### scope = [ local | user | site ]
-Is the variable set for the current page only, for the current user, or globally (set for everyone who visits the site) (optional, default is 'user').
-Note: use the same scope that you used when you set the variable.
 
 ### process = [ inline | end ]
 When in the parse order of your EE template do you want the variable to be retrieved (default='inline')
