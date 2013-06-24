@@ -161,7 +161,7 @@ Lists can be paginated in much the same way as [Channel Entries](http://ellislab
 
 When setting or getting a list, captured rows can be filtered by a regular expression matched against a specific column value: 
 
-    {Set items where topic_title begins with 'A' --}
+    {!-- Capture items where the topic title begins with 'A' only --}
     {exp:stash:set_list name="recent_discussion_topics" parse_tags="yes" match="#^A#" against="topic_title"}
         {exp:forum:topic_titles 
             orderby="post_date" 
