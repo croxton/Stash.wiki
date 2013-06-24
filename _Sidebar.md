@@ -2,7 +2,7 @@
 
 **Getting started**
 
-* [[Setup]]
+* [[Installing & upgrading]]
 * [[Static cache setup]]    
 
 **Using Stash**
