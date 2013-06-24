@@ -22,7 +22,7 @@ Multiple rows of key/value pairs.
 
     {!-- we could capture a list by appending a row with each loop of a tag --}
     {exp:channel:entries channel="clients" limit="5"}
-        {exp:stash:append_list name="my_list" parse_tags="yes" parse_depth="2"}
+        {exp:stash:append_list name="my_list"}
             {stash:item_title}{title}{/stash:item_title}
             {stash:item_summary}{summary}{/stash:item_summary}
             {stash:item_copy}{copy}{/stash:item_copy}
