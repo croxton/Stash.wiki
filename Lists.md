@@ -22,16 +22,49 @@ Multiple rows of key/value pairs.
 
     {exp:stash:set_list name="my_list" parse_tags="yes" parse_depth="2"}
         {exp:channel:entries channel="clients" limit="5"}
-            {stash:item_title}{title}{/stash:entry_title}
+            {stash:item_title}{title}{/stash:item_title}
             {stash:item_summary}{summary}{/stash:item_summary}
             {stash:item_copy}{copy}{/stash:item_copy}
         {/exp:channel:entries}  
     {/exp:stash:set_list}
 
     {exp:stash:get name="my_list"}
-        <div class="row-{count}">
+        <div class="{switch='row|rowAlt'}">
             <h1>{item_title} (item {count} of {absolute_count})</h1>
             {if item_summary}<p>{item_summary}</p>{/if}
             {item_copy}
+        </div>
+    {/exp:stash:get_list}
+
+## Three (and more) dimensional lists
+
+Nested lists can be used to capture content from looping tags such as Playa and Matrix.
+
+    {exp:stash:set_list name="my_list" parse_tags="yes" parse_depth="2"}
+        {exp:channel:entries channel="clients" limit="5"}
+
+            {stash:item_title}{title}{/stash:item_title}
+            {stash:item_entry_id}{title}{/stash:item_entry_id}
+
+            {exp:stash:set_list:nested name="related_entries" context="{entry_id}" parse_tags="yes"}
+                {!-- this could be a Matrix or Playa tag pair --}
+                {contact_docs}
+                    {stash:related_title}{mx_title}{/stash:related_title}
+                {/contact_docs}
+            {/exp:stash:set_list:nested}    
+
+        {/exp:channel:entries}  
+    {/exp:stash:set_list}
+
+    {exp:stash:get name="my_list"}
+        <div class="{switch='row|rowAlt'}">
+            <h1>{item_title} (item {count} of {absolute_count})</h1>
+
+            {exp:stash:get_list:nested name="related_entries" context="{entry_id}" prefix="nested"}
+                <div class="{nested:switch='row|rowAlt'}">
+                    {related_title} (Related item {nested:count} of {nested:absolute_count})
+                </div>
+            {/exp:stash:get_list:nested}
+
         </div>
     {/exp:stash:get_list}
