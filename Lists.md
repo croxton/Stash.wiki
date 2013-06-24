@@ -60,7 +60,7 @@ Nested lists can be used to capture content from looping tags such as Playa and 
         <div class="{switch='row|rowAlt'}">
             <h1>{item_title} (item {count} of {absolute_count})</h1>
 
-            {exp:stash:get_list:nested name="related_entries" context="{entry_id}" prefix="nested"}
+            {exp:stash:get_list:nested name="related_entries" context="{item_entry_id}" prefix="nested"}
                 <div class="{nested:switch='row|rowAlt'}">
                     {related_title} (Related item {nested:count} of {nested:absolute_count})
                 </div>
