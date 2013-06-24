@@ -44,5 +44,5 @@
 * [[{exp:stash:parse}]]   
 * [[{exp:stash:cache}]]   
 * [[{exp:stash:static}]]   
-* [[Shortcut tag syntax]]   
+* [[Short tag syntax]]   
 * [[Using Stash methods in your own add-ons]]
