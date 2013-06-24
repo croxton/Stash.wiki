@@ -157,7 +157,7 @@ Lists can be paginated in much the same way as [Channel Entries](http://ellislab
 
 ## Filtering lists
 
-### match/against
+### Match / against
 
 When setting or getting a list, captured rows can be filtered by a regular expression matched against a specific column value: 
 
