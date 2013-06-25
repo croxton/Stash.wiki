@@ -29,6 +29,7 @@ Executed in the loop that deletes each entry, after deletion.
 The groups defined by this plugin are ExpressionEngine Channels.
 
 ### Comments
+The Comments plugin is invoked when a new comment is added to an entry on the front-end of your site, or when an entry is edited or deleted in the control panel. 
 
 #### Hooks
 
@@ -45,12 +46,15 @@ Executed after a comment is updated in the control panel.
 The groups defined by this plugin are ExpressionEngine Channels.
 
 ### Member Model
+The Member Model plugin is invoked when a member is created, edited or deleted in the front or backend of the website. In theory, providing you are using ExpressionEngine 2.6.0 or later, all third-party add-ons that manage member registration and profiles should be supported by this plugin.
 
 #### Hooks
 
 [**member_create_end**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/global/member_model/index.html#member-create-end) (requires EE 2.6.0+)    
-
 Executed after member creation.
+
+[**member_update_end**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/global/member_model/index.html#member-update-end)
+
 
 
 
