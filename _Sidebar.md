@@ -15,7 +15,7 @@
 * [[Techniques]] 
 
 **Using Mustash**    
-* [[Mustash]]
+* [Mustash - overview](Mustash)
 * [[Managing variables]]
 * [[Managing bundles]]
 * [[Cache-breaking rules]]
