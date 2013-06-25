@@ -10,7 +10,7 @@ Start a rule by selecting the 'hook' you want to use as the trigger event. You m
 
 Expressionengine hooks are triggered by specific events in ExpressionEngine: for example, after publishing, editing or deleting an entry. 
 
-Many third party add-ons provide their own hooks, and you can also create custom hooks for use with the Mustash API. 
+Many third party add-ons provide their own hooks, and you can also create custom hooks for use with the [[Mustash API]]. 
 
 When your hook is triggered ALL variables in the current site will be cleared, UNLESS you use the following fields to limit the action of each rule:
 
