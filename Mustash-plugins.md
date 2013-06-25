@@ -9,23 +9,23 @@ The Channel Entries plugin is invoked when publishing or editing Channel entries
 [**entry_submission_end**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/api/channel_entries/index.html#entry-submission-end)    
 This hook is triggered after an entry is submitted.
 
-##### [update_multi_entries_loop](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/cp/content_edit/index.html#update-multi-entries-loop)
+[**update_multi_entries_loop**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/cp/content_edit/index.html#update-multi-entries-loop)    
 This hook is executed when entries are updated using the multi-entry editor.
 
-##### [delete_entries_loop](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/api/channel_entries/#delete-entries-loop)
-Executed in the loop that deletes each entry, after deletion.
+[**delete_entries_loop**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/api/channel_entries/#delete-entries-loop)    
+Executed in the loop that deletes each entry, after deletion. 
 
 ### Comments
 
 #### Hooks
 
-##### [insert_comment_end](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/module/comment/index.html#insert-comment-end)
+[**insert_comment_end**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/module/comment/index.html#insert-comment-end)    
 Executed after a new comment has been submitted.
 
-##### [delete_comment_additional](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/module/comment/index.html#delete-comment-additional)
+[**delete_comment_additional**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/module/comment/index.html#delete-comment-additional)    
 Executed after a comment is deleted in the control panel.
 
-##### [update_comment_additional](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/module/comment/index.html#update-comment-additional)
+[**update_comment_additional**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/module/comment/index.html#update-comment-additional)    
 Executed after a comment is updated in the control panel.
 
 
