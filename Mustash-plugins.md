@@ -21,6 +21,9 @@ This hook is executed when entries are updated using the multi-entry editor.
 [**delete_entries_loop**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/api/channel_entries/#delete-entries-loop)    
 Executed in the loop that deletes each entry, after deletion. 
 
+#### Groups
+The groups defined by this plugin are ExpressionEngine Channels.
+
 ### Comments
 
 #### Hooks
