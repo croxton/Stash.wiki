@@ -33,7 +33,7 @@ Choose a scope to limit your rule to variables within that scope only.
 The pattern field allows you to enter a string or regular expression to match variable names. 
 Some hooks allow you to use {markers} in the pattern.
 
-Example patterns
+##### Example patterns
 
     my_variable
     my_context:my_variable
