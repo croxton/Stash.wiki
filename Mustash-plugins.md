@@ -10,7 +10,7 @@ Individual plugins can be activated on the Settings screen of the Mustash contro
 
 ![](https://raw.github.com/wiki/croxton/Stash/images/settings.png)
 
-## Core
+## Core plugins
 
 ### Channel Entries
 The Channel Entries plugin is invoked when publishing or editing Channel entries in the control panel.
@@ -68,7 +68,7 @@ The API plugin is invoked by an action URL. The URL must pass a hook as a parame
 ###Hooks
 Custom hooks can be defined on Settings screen in the **API custom hooks** field.
 
-## Third party
+## Third party plugins
 
 ### Low Reorder
 The Low Reorder plugin is invoked when a list of sortable entires is re-ordered.
