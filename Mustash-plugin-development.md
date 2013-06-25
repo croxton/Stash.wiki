@@ -1,7 +1,6 @@
-Mustash plugins are classes that extend the Mustash_plugin class. Plugin class names must start with `Stash_` and end with `_pi`, and the file named accordingly.
+Mustash plugins are classes that extend the Mustash_plugin class. Plugin class names must start with `Stash_` and end with `_pi`, and the file should be named accordingly.
 
 Plugin files should be placed in ./system/expressionengine/third_party/mustash/plugins/  
-
 
 ### Required properties
 
