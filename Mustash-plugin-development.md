@@ -6,13 +6,13 @@ Plugin files should be placed in ./system/expressionengine/third_party/mustash/p
 ### Required properties
 
 #### $name
-The name of the plugin.
+(string) The name of the plugin.
 
 #### $version
-The plugin version.
+(string) The plugin version.
 
 #### $hooks
-An array of hooks that the plugin acts on, and, optionally, the markers available to each hook. Can be either an indexed array or, if there are markers, an associative array:
+(array) An array of hooks that the plugin acts on, and, optionally, the markers available to each hook. Can be either an indexed array or, if there are markers, an associative array:
 
     protected $hooks = array(
         'hook_1' => array(
@@ -33,15 +33,26 @@ An array of hooks that the plugin acts on, and, optionally, the markers availabl
 
 #### get_groups()
 
-An array of groups for the object that the plugin is modelling. Return an empty array if the plugin does not provide groups.
+An array of groups associated with the object that the plugin is modelling. Return an empty array if the plugin does not operate on groups.
 
 #### hooks
 
 Each hook defined in the $hooks array must have an associated method implementing that hook.
 
-### Utility methods
+### Inherited methods
 
-#### $this->flush_cache( (string) $hook, (int) $group_id, (array) $markers);
+#### $this->flush_cache($hook, $group_id, $markers);
+
+This method triggers any rules associated with the plugin hook (identified by $hook), which are assigned to the passed group ID ($group_id), and parses any markers in the pattern defined for each rule.
+
+##### $hook
+(string) The hook that was triggered.
+
+##### $group_id
+(integer) The parent group ID of the content that was edited. Pass `FALSE` or `0` if the group is ot known or not relevant.
+
+##### $markers
+(array) An associative array of markers and their values.
 
 ### Sample plugin
 
