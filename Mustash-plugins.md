@@ -37,8 +37,14 @@ Executed after a comment is deleted in the control panel.
 [**update_comment_additional**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/module/comment/index.html#update-comment-additional)    
 Executed after a comment is updated in the control panel.
 
+#### Groups
+The groups defined by this plugin are ExpressionEngine Channels.
 
 ### Member Model
+
+
+#### Groups
+The groups defined by this plugin are ExpressionEngine Member Groups.
 
 ## API
 Rather than a content-editing event, the API plugin is invoked by an action URL. The URL must pass a hook as a parameter, and the hook must be associated with one or more rules for it to be triggered.
