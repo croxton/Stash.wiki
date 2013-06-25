@@ -6,5 +6,8 @@ Stash has three default bundles which are non-editable, these are identified wit
 
 ### Creating / editing a bundle
 
-Create your own bundles to help you organise your variables and provide a target for your cache-breaking rules.
+Create your own bundles to help you organise your variables and provide a target for your cache-breaking rules. Use a unique name that you can reference in your template code.
+
+![](https://raw.github.com/wiki/croxton/Stash/images/add_bundle.png)
+
 
