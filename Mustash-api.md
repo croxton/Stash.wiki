@@ -1,5 +1,7 @@
 The Mustash API allows you to trigger predefined cache breaking rules via a URL endpoint.
 
+### Creating and using API hooks
+
 On the settings screen, create one or more API hooks, and enter an API key. Make a note of the API URL displayed on the settings screen.
 
 ![](https://raw.github.com/wiki/croxton/Stash/images/api_settings.png)
