@@ -11,16 +11,17 @@
 * [[Bundles]]   
 * [[Embeds]]   
 * [[Caching]]  
-* [[Mustash]]
-    * [[Managing variables]]
-    * [[Managing bundles]]
-    * [[Cache-breaking rules]]
-    * [[Mustash plugins]]
-    * [[Mustash plugin development]]
-    * [[Mustash API]]
 * [[Terminology]] 
 * [[Techniques]] 
- 
+
+**[[Mustash]]**
+* [[Managing variables]]
+* [[Managing bundles]]
+* [[Cache-breaking rules]]
+* [[Mustash plugins]]
+* [[Mustash plugin development]]
+* [[Mustash API]]    
+
 **Template design patterns**
 * [[Template Partials]]
 * [[MVVM (Model-View-ViewModel)]]  
