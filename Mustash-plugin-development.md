@@ -1,3 +1,7 @@
+Mustash plugins are classes that extend the Mustash_plugin class. Plugin classes must start with `Stash_` and end with `_pi`, and the file named accordingly.
+
+Pkugins should be placed in ./system/expressionengine/third_party/mustash/plugins/  
+
 ### Sample plugin
 
 	<?php  if ( ! defined('BASEPATH')) exit('No direct script access allowed');
