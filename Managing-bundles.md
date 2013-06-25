@@ -1,4 +1,4 @@
-The bundles screen allows you to search, filter, create, edit and delete Stash [bundles](Terminology#bundle) (variable categories), and clear cached all variables assigned to a specific bundle.
+The bundles screen allows you to search, filter, create, edit and delete Stash [bundles](Terminology#bundle) (variable categories), and clear all variables assigned to a specific bundle.
 
 ![](https://raw.github.com/wiki/croxton/Stash/images/bundles.png)
 
