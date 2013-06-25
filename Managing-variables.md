@@ -4,9 +4,10 @@ The variables screen allows you to search, filter, edit and delete cached Stash 
 
 ### Filter / Search
 
-Narrow your search by [bundle](Terminology#bundle) or [scope](Terminology#scope), or start typing part of a variable name to instantly filter the variables displayed. To clear one or more specific variables, check the checkboxes to the right of each row and press the delete button.
+Narrow your search by [bundle](Terminology#bundle) or [scope](Terminology#scope), and/or start typing part of a variable name to instantly filter the variables displayed. To clear one or more specific variables, check the checkboxes to the right of each row and press the delete button.
 
 
 ### Clear cache
+All variables in the current site can be cleared in one go, or you can choose to limit the clear to site-scoped or user-scoped variables only.
 
 ![](https://raw.github.com/wiki/croxton/Stash/images/clear_cache.png)
