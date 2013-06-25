@@ -53,10 +53,10 @@ The Member Model plugin is invoked when a member is created, edited or deleted i
 [**member_create_end**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/global/member_model/index.html#member-create-end) (requires EE 2.6.0+)    
 Executed after member creation.
 
-[**member_update_end**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/global/member_model/index.html#member-update-end) (requires EE 2.6.0+) 
+[**member_update_end**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/global/member_model/index.html#member-update-end) (requires EE 2.6.0+)     
 Executed after a member profile is updated.
 
-[**member_delete**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/global/member_model/index.html#member-delete) (requires EE 2.4.0+) 
+[**member_delete**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/global/member_model/index.html#member-delete) (requires EE 2.4.0+)     
 Executed after a member is deleted.
 
 #### Groups
