@@ -48,7 +48,7 @@ The groups defined by this plugin are ExpressionEngine Channels.
 
 #### Hooks
 
-[**member_create_end**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/global/member_model/index.html#member-create-end) (requires Ee 2.6.0+)    
+[**member_create_end**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/global/member_model/index.html#member-create-end) (requires EE 2.6.0+)    
 
 Executed after member creation.
 
