@@ -4,7 +4,7 @@ Cache-breaking rules can be used to clear specific variables, or groups of varia
 
 ## Creating rules
 
-Start your rule by selecting the hook you want to use as the trigger event. You may use the same hook multiple times for different rules.
+Start a rule by selecting the 'hook' you want to use as the trigger event. You may use the same hook multiple times for different rules. 
 
 #### Hooks
 
