@@ -1,12 +1,23 @@
+Mustash plugins allow cache-breaking rules to be triggered after creating or editing specific content.
+
 ## Core
 
-### API
-
 ### Channel Entries
+The Channel Entries plugin is invoked when publishing or adding Channel entries in the control panel.
+
+###Hooks
+#### [entry_submission_end](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/api/channel_entries/index.html#entry-submission-end)
+This hook is triggered after an entry is submitted.
 
 ### Comments
 
 ### Member Model
+
+## API
+Rather than a content-editing event, the API plugin is invoked by an action URL. The URL must pass a hook as a parameter, and the hook must be associated with one or more rules for it to be triggered.
+
+###Hooks
+Custom hooks can be defined in Settings screen
 
 ## Third party
 
