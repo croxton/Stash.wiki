@@ -22,7 +22,7 @@ Choose a group to limit your rule to items that you edit within that group only.
 
 #### Bundle
 
-Choose a bundle name to limit your rule to variables assigned to that bundle only.
+Choose a [bundle](terminology#bundle) name to limit your rule to variables assigned to that bundle only.
 
 #### Scope
 
