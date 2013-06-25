@@ -1,4 +1,6 @@
-Mustash plugins allow pre-defined cache-breaking rules to be triggered by events in ExpressionEngine, for example immediately after creating or editing a specific item of content. Each plugin is responsible for a discrete content module and will expose hooks provided by that module. These hooks can then be attached to rules using the rules interface. Some plugins, such as the Channel Entries plugin, define groups that can optionally be used to narrow the action of a rule to content edited within a specific group.
+Mustash plugins allow pre-defined cache-breaking rules to be triggered by events in ExpressionEngine, for example immediately after creating or editing a specific item of content. Each plugin is responsible for a discrete content module and will expose hooks provided by that module. These hooks can then be attached to rules using the rules interface. 
+
+Some plugins define groups that can optionally be used to narrow the action of a rule to content edited within a specific group. In the case of Channel Entries for example, the defined groups are a list of Channels.
 
 ## Activating plugins
 
