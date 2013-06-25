@@ -62,10 +62,10 @@ Executed after a member is deleted.
 #### Groups
 The groups defined by this plugin are Member Groups which have control panel access.
 
-## API
+### API
 The API plugin is invoked by an action URL. The URL must pass a hook as a parameter, and the hook must be associated with one or more rules for it to be triggered.
 
-###Hooks
+####Hooks
 Custom hooks can be defined on Settings screen in the **API custom hooks** field.
 
 ## Third party plugins
