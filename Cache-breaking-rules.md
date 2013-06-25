@@ -26,7 +26,7 @@ Choose a [bundle](terminology#bundle) name to limit your rule to variables assig
 
 #### Scope
 
-Choose a scope to limit your rule to variables within that scope only.
+Choose a [scope](terminology#scope) to limit your rule to variables within that scope only.
 
 #### Pattern
 
