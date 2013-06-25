@@ -14,8 +14,8 @@
 * [[Terminology]] 
 * [[Techniques]] 
 
-**Mustash**    
-* What is [[Mustash]]?
+**Using Mustash**    
+* [[Mustash]]
 * [[Managing variables]]
 * [[Managing bundles]]
 * [[Cache-breaking rules]]
