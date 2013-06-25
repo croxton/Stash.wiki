@@ -14,6 +14,15 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[Terminology]]  
 [[Techniques]]  
 
+### Using Mustash  
+[[Mustash]] - overview
+[[Managing variables]]
+[[Managing bundles]]
+[[Cache-breaking rules]]
+[[Mustash plugins]]
+[[Mustash plugin development]]
+[[Mustash API]]  
+
 ### Template design patterns    
 [[Template Partials]]      
 [[MVVM (Model-View-ViewModel)]]      
