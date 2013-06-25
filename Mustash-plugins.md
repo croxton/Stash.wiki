@@ -44,7 +44,7 @@ The groups defined by this plugin are ExpressionEngine Channels.
 
 
 #### Groups
-The groups defined by this plugin are ExpressionEngine Member Groups.
+The groups defined by this plugin are ExpressionEngine Member Groups which have control panel access.
 
 ## API
 Rather than a content-editing event, the API plugin is invoked by an action URL. The URL must pass a hook as a parameter, and the hook must be associated with one or more rules for it to be triggered.
