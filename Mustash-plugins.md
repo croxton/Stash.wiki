@@ -2,7 +2,7 @@ Mustash plugins allow pre-defined cache-breaking rules to be triggered by events
 
 Each plugin is responsible for a discrete content module and will expose hooks provided by that module. These hooks can then be attached to rules using the rules interface. 
 
-Some plugins define groups that can optionally be used to narrow the action of a rule to content edited within a specific group. In the case of the Channel Entries plugin for example, the defined groups are a list of Channels.
+Some plugins define groups that can optionally be used to narrow the action of a rule to content edited within a specific group. In the case of the Channel Entries plugin for example, the groups listed are Channels.
 
 ## Activating plugins
 
