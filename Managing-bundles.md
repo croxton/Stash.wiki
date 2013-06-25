@@ -2,4 +2,5 @@ The bundles screen allows you to search, filter, create, edit and delete Stash b
 
 ![](https://raw.github.com/wiki/croxton/Stash/images/bundles.png)
 
-Stash has three default bundles which are non-editable, these appear with a lock icon.
+Stash has three default bundles which are non-editable, these are identified with a lock icon.
+
