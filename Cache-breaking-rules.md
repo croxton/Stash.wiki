@@ -31,7 +31,7 @@ Choose a scope to limit your rule to variables within that scope only.
 #### Pattern
 
 The pattern field allows you to enter a string or regular expression to match variable names. 
-Some hooks allow you to use {markers} in the pattern.
+Some hooks allow you to use `{markers}` in the pattern.
 
 ##### Example patterns
 
