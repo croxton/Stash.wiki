@@ -6,7 +6,7 @@ Some plugins define groups that can optionally be used to narrow the action of a
 
 ## Activating plugins
 
-Individual plugins can be activated by in the Settings screen of the Mustash control panel.
+Individual plugins can be activated on the Settings screen of the Mustash control panel. Tick the plugins you wish to activate and save. Please only activate third party plugins if you have the associated module installed.
 
 ![](https://raw.github.com/wiki/croxton/Stash/images/settings.png)
 
