@@ -59,10 +59,8 @@ Executed after a member profile is updated.
 [**member_delete**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/global/member_model/index.html#member-delete) (requires EE 2.4.0+) 
 Executed after a member is deleted.
 
-
-
 #### Groups
-The groups defined by this plugin are ExpressionEngine Member Groups which have control panel access.
+The groups defined by this plugin are Member Groups which have control panel access.
 
 ## API
 Rather than a content-editing event, the API plugin is invoked by an action URL. The URL must pass a hook as a parameter, and the hook must be associated with one or more rules for it to be triggered.
