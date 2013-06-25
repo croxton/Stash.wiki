@@ -98,9 +98,7 @@ This method triggers any rules associated with the plugin hook (identified by $h
 		 */
 		protected $hooks = array(
 			'hook_1' => array(
-				'marker_1',
-				'marker_2',
-				'marker_3',
+				'marker_1'
 			)
 		);
 
@@ -146,9 +144,7 @@ This method triggers any rules associated with the plugin hook (identified by $h
 		{
 			// prep marker data
 			$markers = array(
-				'marker_1' 	=> $group_id,
-				'marker_2'	=> '',
-				'marker_3'	=> '', 
+				'marker_1' => $group_id
 			);
 
 			// flush cache
