@@ -10,7 +10,6 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[Bundles]]   
 [[Embeds]]  
 [[Caching]]    
-[[Mustash]]   
 [[Terminology]]  
 [[Techniques]]  
 
