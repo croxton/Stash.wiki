@@ -1,5 +1,11 @@
 Mustash plugins allow pre-defined cache-breaking rules to be triggered by events in ExpressionEngine, for example immediately after creating or editing a specific item of content. 
 
+## Activating plugins
+
+Individual plugins can be activated by in the Settings screen of the Mustash control panel.
+
+![](https://raw.github.com/wiki/croxton/Stash/images/settings.png)
+
 ## Core
 
 ### Channel Entries
