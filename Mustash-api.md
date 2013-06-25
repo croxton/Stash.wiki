@@ -10,6 +10,6 @@ Create one or more cache-breaking rules for the hook(s) that you just created:
 
 ![](https://raw.github.com/wiki/croxton/Stash/images/api_rules.png)
 
-To trigger rules attached to your custom hook, pass the hook name as an argument to the API URL
+To trigger rules attached to your custom hook, pass the hook name as an argument to the API URL:
     
           http://www.my_website.com/?ACT=123&key=123&hook=my_hook
