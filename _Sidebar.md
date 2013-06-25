@@ -14,7 +14,7 @@
 * [[Terminology]] 
 * [[Techniques]] 
 
-**Mustash**    
+**Using Mustash**    
 * [[Mustash]]
 * [[Managing variables]]
 * [[Managing bundles]]
