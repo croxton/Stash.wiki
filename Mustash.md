@@ -11,7 +11,7 @@ Mustash is a commercial ExpressionEngine control panel module for managing cache
 * Web API with custom hooks
 * Configurable access permissions
 
-## Using Mustash
+### Using Mustash
 
 [[Managing variables]]    
 [[Managing bundles]]    
