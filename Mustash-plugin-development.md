@@ -34,7 +34,7 @@ Plugin files should be placed in ./system/expressionengine/third_party/mustash/p
 
 An array of groups associated with the object that the plugin is modelling. Return an empty array if the plugin does not operate on groups.
 
-#### hooks
+#### hook_1, hook_2 etc
 
 Each hook defined in the $hooks array must have an associated method implementing that hook.
 
