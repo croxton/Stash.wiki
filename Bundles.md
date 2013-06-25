@@ -1,5 +1,7 @@
 Bundles are categories for variables. There are three default bundles: _default_, _template_ and _static_, and you are able to create your own simply by specifying a name with the `bundle=""` parameter when creating variables, lists and embeds. 
 
+If you are using the [Multiple Site Manager]( http://ellislab.com/expressionengine/user-guide/cp/sites/), be aware that Bundles are shared across sites. Variables assigned to bundles are however site-specific.
+
 If you are using Mustash, you can create and [manage your bundles](Managing-bundles) in the Control Panel.
 
 ###Built-in bundles
