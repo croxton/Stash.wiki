@@ -6,5 +6,5 @@ The Mustash API allows you to trigger predefined cache breaking rules via a URL 
 
 3. To trigger rules attached to your custom hook, pass the hook as an argument to the API URL
     
-    http://www.my_website.com/?ACT=123&key=123&hook=my_hook
+          http://www.my_website.com/?ACT=123&key=123&hook=my_hook
 
