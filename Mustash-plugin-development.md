@@ -48,7 +48,7 @@ This method triggers any rules associated with the plugin hook (identified by $h
 (string) The hook that was triggered.
 
 ##### $group_id
-(integer) The parent group ID of the content that was edited. Pass `FALSE` or `0` if the group is ot known or not relevant.
+(integer) The parent group ID of the content that was edited. Pass `FALSE` or `0` if the group is unknown or not relevant.
 
 ##### $markers
 (array) An associative array of markers and their values.
