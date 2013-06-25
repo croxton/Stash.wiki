@@ -4,7 +4,7 @@ Each plugin is responsible for a discrete content module and will expose hooks p
 
 Some plugins define groups that can optionally be used to narrow the action of a rule to content edited within a specific group. In the case of the Channel Entries plugin for example, the groups listed are Channels.
 
-## Activating plugins
+### Activating plugins
 
 Individual plugins can be activated on the Settings screen of the Mustash control panel. Tick the plugins you wish to activate and save. Please only activate third party plugins if you have the associated module installed.
 
