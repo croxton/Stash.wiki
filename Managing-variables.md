@@ -4,7 +4,7 @@ The variables screen allows you to search, filter, edit and delete cached Stash 
 
 ### Filter / Search
 
-Narrow your search by [bundle](Terminology#bundle) or [scope](Terminology#scope), and/or start typing part of a variable name to instantly filter the variables displayed. To clear one or more specific variables, check the checkboxes to the right of each row and press the delete button.
+Narrow your search by [bundle](Terminology#bundle) or [scope](Terminology#scope), and/or start typing part of a variable name to instantly filter the variables displayed. To clear one or more specific variables, check the checkboxes to the right of each row and hit the 'delete selected' button.
 
 ### Editing variables
 
