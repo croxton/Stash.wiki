@@ -32,7 +32,7 @@ Plugin files should be placed in ./system/expressionengine/third_party/mustash/p
 
 #### get_groups()
 
-Should return an array column of group ids => group names associated with the object that the plugin is modelling. Return an empty array if the plugin does not operate on groups.
+Should return an array column of group id => group name associated with the object that the plugin is modelling. Return an empty array if the plugin does not operate on groups.
 
 #### hook_1, hook_2 etc
 
