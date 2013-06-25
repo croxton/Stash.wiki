@@ -10,7 +10,7 @@ Follow these steps to setup static caching:
 
 5. If you are using [[Mustash]], visit the 'Stash cache rewrite rules' page in Settings to view an auto-generated htaccess file that you can copy and paste into your public webroot. Alternatively, edit the .htaccess file below with the path and url to your static cache directory, and save it in your public webroot. Replace '[site_id]' with the id of your site. If you are using MSM, create an .htaccess file for each site and save it in the site's directory.
 
-htaccess file
+### htaccess file
 
     <IfModule mod_rewrite.c>
      
