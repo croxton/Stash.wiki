@@ -8,7 +8,7 @@ Narrow your search by [bundle](Terminology#bundle) or [scope](Terminology#scope)
 
 ### Editing variables
 
-Click on a variable name to edit the content of the variable. If you are editing a variable with an associated static file cache, the file will also be updated.
+Click on a variable name to edit the content of the variable. If you are editing a variable with an associated static file cache (i.e. a variable assigned to the static bundle), the file will also be updated.
 
 ![](https://raw.github.com/wiki/croxton/Stash/images/edit_variable.png)
 
