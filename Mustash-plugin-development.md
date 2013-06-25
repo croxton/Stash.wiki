@@ -1,5 +1,4 @@
 
-
 	<?php  if ( ! defined('BASEPATH')) exit('No direct script access allowed');
 
 	/**
@@ -84,7 +83,7 @@
 		 * Hook: hook_1
 		 *
 		 * @access	public
-		 * @param	$group_id the group ID
+		 * @param	integer $group_id the group ID
 		 * @return	void
 		 */
 		public function hook_1($group_id)
