@@ -71,7 +71,28 @@ Custom hooks can be defined on Settings screen in the **API custom hooks** field
 ## Third party
 
 ### Low Reorder
+The Low Reorder plugin is invoked when a list of sortable entires is re-ordered.
+
+#### Hooks
+
+[**low_reorder_post_sort**](http://gotolow.com/addons/low-reorder/docs/hooks#low_reorder_post_sort)    
+Executed after a list of sortable entries has been saved.
+
+#### Groups
+The groups defined by this plugin are ExpressionEngine Channels.
 
 ### Low Variables
 
+[**low_variables_post_save**](http://gotolow.com/addons/low-variables/docs/hooks#low_variables_post_save)    
+Executed after a variable has been saved.
+
+[**low_variables_delete**](http://gotolow.com/addons/low-variables/docs/hooks#low_variables_delete)    
+Executed when a variable is deleted.
+
+#### Groups
+The groups defined by this plugin are Low Variable groups.
+
 ### Structure
+
+[**structure_reorder_end**](http://buildwithstructure.com/documentation) (requires Structure 3.3.9 or later)    
+Executed when the Structure tree is reordered. 
