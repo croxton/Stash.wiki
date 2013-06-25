@@ -32,7 +32,7 @@ Plugin files should be placed in ./system/expressionengine/third_party/mustash/p
 
 #### get_groups()
 
-An array of groups associated with the object that the plugin is modelling. Return an empty array if the plugin does not operate on groups.
+Should return an array column of group ids => group names associated with the object that the plugin is modelling. Return an empty array if the plugin does not operate on groups.
 
 #### hook_1, hook_2 etc
 
@@ -45,13 +45,13 @@ Each hook defined in the $hooks array must have an associated method implementin
 This method triggers any rules associated with the plugin hook (identified by $hook), which are assigned to the passed group ID ($group_id), and parses any markers in the pattern defined for each rule.
 
 ##### $hook
-(string) The hook that was triggered.
+(string) The hook that was triggered - required.
 
 ##### $group_id
-(integer) The parent group ID of the content that was edited. Pass `FALSE` or `0` if the group is unknown or not relevant.
+(integer) The parent group ID of the content that was edited. Pass `FALSE` or `0` if the group is unknown or not relevant - optional.
 
 ##### $markers
-(array) An associative array of markers and their values.
+(array) An associative array of markers and their values - optional.
 
 ### Sample plugin
 
