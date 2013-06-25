@@ -3,7 +3,7 @@ Mustash plugins allow cache-breaking rules to be triggered after creating or edi
 ## Core
 
 ### Channel Entries
-The Channel Entries plugin is invoked when publishing or adding Channel entries in the control panel.
+The Channel Entries plugin is invoked when publishing or editing Channel entries in the control panel.
 
 ###Hooks
 #### [entry_submission_end](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/api/channel_entries/index.html#entry-submission-end)
