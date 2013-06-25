@@ -1,4 +1,4 @@
-Mustash plugins allow cache-breaking rules to be triggered after creating or editing specific content.
+Mustash plugins allow pre-defined cache-breaking rules to be triggered by events in ExpressionEngine, for example immediately after creating or editing a specific item of content. 
 
 ## Core
 
