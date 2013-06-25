@@ -9,6 +9,12 @@ The Channel Entries plugin is invoked when publishing or editing Channel entries
 ##### [entry_submission_end](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/api/channel_entries/index.html#entry-submission-end)
 This hook is triggered after an entry is submitted.
 
+##### [update_multi_entries_loop](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/cp/content_edit/index.html#update-multi-entries-loop)
+This hook is executed when entries are updated using the multi-entry editor.
+
+##### [delete_entries_loop](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/api/channel_entries/#delete-entries-loop)
+Executed in the loop that deletes each entry, after deletion.
+
 ### Comments
 
 ### Member Model
