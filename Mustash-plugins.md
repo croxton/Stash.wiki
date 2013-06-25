@@ -17,6 +17,18 @@ Executed in the loop that deletes each entry, after deletion.
 
 ### Comments
 
+#### Hooks
+
+##### [insert_comment_end](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/module/comment/index.html#insert-comment-end)
+Executed after a new comment has been submitted.
+
+##### [delete_comment_additional](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/module/comment/index.html#delete-comment-additional)
+Executed after a comment is deleted in the control panel.
+
+##### [update_comment_additional](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/module/comment/index.html#update-comment-additional)
+Executed after a comment is updated in the control panel.
+
+
 ### Member Model
 
 ## API
