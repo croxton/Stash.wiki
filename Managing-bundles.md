@@ -8,7 +8,7 @@ Stash has three default bundles which are non-editable, these are identified wit
 
 Create your own bundles to help organise your variables and provide a target for cache-breaking rules. Use a unique name for custom bundles that you can reference in your template tags with the `bundle="my_bundle"` parameter.
 
-Note that bundles are NOT site-specific, so if you are using the [Multiple Site Manager]( http://ellislab.com/expressionengine/user-guide/cp/sites/) your bundles will be available to every site. Variables assigned to bundles ARE site-specific, and when you clear variables in a bundle they are cleared for the current site only.
-
 ![](https://raw.github.com/wiki/croxton/Stash/images/add_bundle.png)
 
+### MSM
+Bundles are NOT site-specific, so if you are using the [Multiple Site Manager]( http://ellislab.com/expressionengine/user-guide/cp/sites/) your bundles will be available to every site. Variables assigned to bundles ARE site-specific, and when you clear variables in a bundle they are cleared for the current site only.
