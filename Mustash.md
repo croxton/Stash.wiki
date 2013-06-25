@@ -1,4 +1,4 @@
-Mustash is a commercial ExpressionEngine control panel module for managing cached [Stash](https://github.com/croxton/Stash) variables, bundles and cache-breaking rules.
+Mustash is an ExpressionEngine control panel module for managing cached [Stash](https://github.com/croxton/Stash) variables, bundles and cache-breaking rules.
 
 ![](https://raw.github.com/wiki/croxton/Stash/images/variables.png)
 
