@@ -2,6 +2,47 @@ Mustash plugins are classes that extend the Mustash_plugin class. Plugin class n
 
 Plugin files should be placed in ./system/expressionengine/third_party/mustash/plugins/  
 
+
+### Required properties
+
+#### $name
+The name of the plugin.
+
+#### $version
+The plugin version.
+
+#### $hooks
+An array of hooks that the plugin acts on, and, optionally, the markers available to each hook. Can be either an indexed array or, if there are markers, an associative array:
+
+    protected $hooks = array(
+        'hook_1' => array(
+            'marker_1',
+            'marker_2',
+            'marker_3',
+        ),
+        'hook_2' => array(
+            'marker_1',
+            'marker_2',
+            'marker_3',
+        ),
+    );
+
+    protected $hooks = array('hook_1', 'hook_2', 'hook_3');
+
+### Required methods
+
+#### get_groups()
+
+An array of groups for the object that the plugin is modelling. Return an empty array if the plugin does not provide groups.
+
+#### hooks
+
+Each hook defined in the $hooks array must have an associated method implementing that hook.
+
+### Utility methods
+
+#### $this->flush_cache( (string) $hook, (int) $group_id, (array) $markers);
+
 ### Sample plugin
 
 	<?php  if ( ! defined('BASEPATH')) exit('No direct script access allowed');
