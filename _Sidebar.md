@@ -12,10 +12,12 @@
 * [[Embeds]]   
 * [[Caching]]  
 * [[Mustash]]
+    * [[Managing variables]]
+    * [[Managing bundles]]
     * [[Cache-breaking rules]]
-    * [[Mustash API]]
     * [[Mustash plugins]]
     * [[Mustash plugin development]]
+    * [[Mustash API]]
 * [[Terminology]] 
 * [[Techniques]] 
  
