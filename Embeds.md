@@ -128,7 +128,6 @@ Read the template file and cache it to the database. When output to the template
 #### parse_stage="both"
 Parse the template before caching AND after it is retrieved. This can be very useful when enclosing regions of your template with `{stash:nocache}{/stash:nocache}`. On SET the template code inside {stash:nocache} will not be parsed, but everything else will. On GET it will be parsed. This provides a way to partially cache some of your template code while leaving other areas dynamic.
 
-
 ### Full page caching
 
     {stash:embed
@@ -138,4 +137,15 @@ Parse the template before caching AND after it is retrieved. This can be very us
         parse_stage="both"
         stash:_statuses="open"
         stash:_channel="blog"
+    }
+
+### Full page static caching
+
+    {stash:embed
+        context="@URI"
+        name="page_vm"
+        file_name="viewmodels:page"
+        stash:_statuses="open"
+        stash:_channel="blog"
+        process="static"
     }
