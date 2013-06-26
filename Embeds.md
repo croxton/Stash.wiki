@@ -49,14 +49,13 @@ If you want to create different cached instances of the _same_ template file, us
 	{stash:embed name"my_var1" file_name="foo:bar" stash:my_var="value 1"}
 	{stash:embed name"my_var2" file_name="foo:bar" stash:my_var="value 2"}
 
-#### @ pointers
 
-##### @URI
+#### The @URI pointer
 The @URI pointer is a special context referencing the current page URI. It's very handy when you are caching an embed where the final rendered output has a different value depending on the URL.
 
 	{stash:embed name"my_var" context="@URI" file_name="foo:bar"}
 
-##### @
+#### The @ pointer
 
 The @ pointer references the current static context. In this example we're using it to embed a right-aligned or left-aligned layout template depending on the language code in `{segment_1}`.
 
