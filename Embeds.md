@@ -65,6 +65,10 @@ Variables can be passed as parameters to the embed in the form `stash:my_var="va
 
 	{stash:embed:foo:bar stash:my_var1="value" stash:my_var2="value"}
 
+### Placeholder variables in the embed template
+
+Native stash variables can be accessed in the form `{stash:my_var}`. EE Snippets and snippets created by Stash can be accessed in the form `{my_var}`.
+
 ### Independent instances of the same template file
 
 If you want to create different cached instances of the _same_ template file, use the `file_name` parameter to specify the file location:
