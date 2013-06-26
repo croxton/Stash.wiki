@@ -95,6 +95,19 @@ Once you have included an embed somewhere in your page, you can retrieve it's co
 	{stash:embed name="bar" process="end" priority="1"}
 	{exp:stash:get name="bar" process="end" priority="2"}
 
+
+#### `process="start"`
+Embed the template before any other variables and tags in your template are parsed (similar to an EE snippet).
+
+#### `process="inline"`
+Embed the template in the natural parse order of the template.
+
+#### `process="end"`
+Embed the template at the end of template parsing after other tags and variables have been parsed (like a standard EE embed).
+
+#### `process="static"`
+Cache the template as a static file. Later on we'll discuss this option in detail.
+
 ### Parse stage
 
 By default, Stash embeds are rendered on retrieval. That means the cached instance of the embed saved in the database contains your un-parsed template code; this is very similar to how ExpressionEngine embeds work. 
