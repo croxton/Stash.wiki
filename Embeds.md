@@ -13,9 +13,6 @@ Stash embeds can optionally be cached to a static file, for when performance is 
 	
 	{!-- ...or using the short syntax --}
 	{stash:embed:test}
-	
-	{!-- ...or using the short syntax --}
-	{stash:embed:test}
 
 	{!-- Other file types can be embedded by appending the extension to the name --}
 	{stash:embed name="test.js"}
