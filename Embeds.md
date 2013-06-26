@@ -54,7 +54,7 @@ The @URI pointer is a special context referencing the current page URI.
 
 ### Embeds are just Stash variables
 
-Once you have included an embed somewhere in your page, you can retrieve it's content without additional overhead just as you would any other Stash variable - providing the embed is included earlier in the parse order. The point at which the embed is included int he host template is defined by the `process` parameter:
+Once you have included an embed somewhere in your page, you can retrieve it's content without additional overhead just as you would any other Stash variable - providing the embed is included earlier in the parse order. The point at which the embed is included in the host template is defined by the `process` parameter:
 
 	{stash:embed name="bar" process="inline"}
 	{exp:stash:get name="bar"}
