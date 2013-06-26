@@ -11,7 +11,7 @@ Stash embeds can optionally be cached to a static file, for when performance is 
 	{!-- Stash template file at /path/to/stash_templates/test.html --}
 	{stash:embed name="test"}
 	
-	{!-- ...or using the shortcut syntax --}
+	{!-- ...or using the short syntax --}
 	{stash:embed:test}
 	
 	{!-- Stash template file at /path/to/stash_templates/foo/bar.html --}
