@@ -36,24 +36,6 @@ You can optionally define a namespace for your embed, which should have a corres
 	{!-- ...or using the shortcut syntax --}
 	{stash:embed:foo:bar}
 
-### Passing variables to the embed
-
-Variables can be passed as parameters to the embed in the form `stash:my_var="value"`. These can be accessed in the template itself in the form `{stash:my_var}`.
-
-	{stash:embed:foo:bar stash:my_var1="value" stash:my_var2="value"}
-
-### Independent instances of the same template file
-
-If you want to create different cached instances of the _same_ template file, use the `file_name` parameter to specify the filename:
-
-	{stash:embed name"my_var1" file_name="foo:bar" stash:my_var="value 1"}
-	{stash:embed name"my_var2" file_name="foo:bar" stash:my_var="value 2"}
-
-
-#### The @URI pointer
-The @URI pointer is a special context referencing the current page URI. It's very handy when you are caching an embed where the final rendered output has a different value depending on the URL.
-
-	{stash:embed name"my_var" context="@URI" file_name="foo:bar"}
 
 #### The @ pointer
 
@@ -77,6 +59,27 @@ The @ pointer references the current static context. In this example we're using
           {exp:stash:set name="content"}بلدي محتوى لغة معينة{/exp:stash:set}
        {/case}
     {/exp:switchee} 
+
+### Passing variables to the embed
+
+Variables can be passed as parameters to the embed in the form `stash:my_var="value"`. These can be accessed in the template itself in the form `{stash:my_var}`.
+
+	{stash:embed:foo:bar stash:my_var1="value" stash:my_var2="value"}
+
+### Independent instances of the same template file
+
+If you want to create different cached instances of the _same_ template file, use the `file_name` parameter to specify the filename:
+
+	{stash:embed name"my_var1" file_name="foo:bar" stash:my_var="value 1"}
+	{stash:embed name"my_var2" file_name="foo:bar" stash:my_var="value 2"}
+
+
+#### The @URI pointer
+The @URI pointer is a special context referencing the current page URI. It's very handy when you are caching an embed where the final rendered output has a different value depending on the URL.
+
+	{stash:embed name"my_var" context="@URI" file_name="foo:bar"}
+
+
 
 ### Embeds are just Stash variables
 
