@@ -39,7 +39,7 @@ You can optionally define a namespace for your embed, which should have a corres
 
 #### The @ pointer
 
-The @ pointer references the current static context. In this example we're using it to embed a right-aligned or left-aligned layout template depending on the language code in `{segment_1}`.
+The @ pointer references the current static context. In this example we're using it to embed either a right-aligned or left-aligned layout template depending on the language code in `{segment_1}`.
 
     {stash:embed name="my_layout" context="@"}
 
