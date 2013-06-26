@@ -65,9 +65,9 @@ Variables can be passed as parameters to the embed in the form `stash:my_var="va
 
 	{stash:embed:foo:bar stash:my_var1="value" stash:my_var2="value"}
 
-### Using variables in the embedded template
+### Variables in the embedded template
 
-Native stash variables and variables passed to the embed as parameters can be accessed in the form `{stash:my_var}`. EE snippets and snippet variables created by Stash (with `type="snippet"`) can be accessed in the form `{my_var}`.
+Native stash variables and variables passed to the embed as parameters can be accessed in the form `{stash:my_var}`. EE snippets and snippet variables created by Stash (with `type="snippet"`) can be accessed in the form `{my_var}`. Both can be [evaluated in conditionals](variables#conditionals).
 
 ### Independent instances of the same template file
 
