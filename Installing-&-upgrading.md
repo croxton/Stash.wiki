@@ -18,7 +18,9 @@
         $assign_to_config['stash_limit_bots'] = TRUE; // stop database writes by bots to reduce load on busy sites
         $assign_to_config['stash_bots'] = array('bot', 'crawl', 'spider', 'archive', 'search', 'java', 'yahoo', 'teoma');
 
-(of course if you're using a custom config bootstrap file, add the config items there instead)
+       (of course if you're using a custom config bootstrap file, add the config items there instead)
+
+6. If you want to use static file caching with Stash, follow the [[static cache setup]] guide.
 
 ### Upgrading Stash
 
