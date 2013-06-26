@@ -14,11 +14,36 @@ Stash embeds can optionally be cached to a static file, for when performance is 
 	{!-- ...or using the short syntax --}
 	{stash:embed:test}
 	
+	{!-- ...or using the short syntax --}
+	{stash:embed:test}
+
+	{!-- Other file types can be embedded by appending the extension to the name --}
+	{stash:embed name="test.js"}
+
+### Context
+
+You can optionally define a namespace for your embed, which should have a corresponding subfolder in the Stash template folder:
+
 	{!-- Stash template file at /path/to/stash_templates/foo/bar.html --}
-	{stash:embed name="foo:bar" process="start" stash:my_var="value"}
+	{stash:embed name="foo:bar"}
 	
 	{!-- could also be written as... --}
-	{stash:embed context="foo" name="bar" process="start" stash:my_var="value"}
+	{stash:embed context="foo" name="bar"}
 	
 	{!-- ...or using the shortcut syntax --}
-	{stash:embed:foo:bar process="start" stash:my_var="value"}
+	{stash:embed:foo:bar}
+
+### Passing variables to the embed
+
+Variables can be passed as parameters to the embed in the form `stash:var="value"`
+
+	{stash:embed:foo:bar stash:my_var="value"}
+
+### Independent instances of the same template file
+
+If you want to create different cached instances of the _same_ template file, you can use the `file_name` parameter to specify the filename:
+
+	{stash:embed name"my_var1" file_name="foo:bar" stash:my_var="value 1"}
+	{stash:embed name"my_var2" file_name="foo:bar" stash:my_var="value 2"}
+
+
