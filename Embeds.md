@@ -132,10 +132,10 @@ Parse the template before caching AND after it is retrieved. This can be very us
 ### Full page caching
 
     {stash:embed
-	context="@URI"
-	name="page_vm"
-	file_name="viewmodels:page"
-	parse_stage="both"
-	stash:_statuses="open"
-	stash:_channel="blog"
+        context="@URI"
+        name="page_vm"
+        file_name="viewmodels:page"
+        parse_stage="both"
+        stash:_statuses="open"
+        stash:_channel="blog"
     }
