@@ -52,7 +52,7 @@ If you want to create different cached instances of the _same_ template file, us
 #### The @URI pointer
 The @URI pointer is a special context referencing the current page URI. It's very handy when you are caching an embed where the final rendered output has a different value depending on the URL.
 
-	{stash:embed name"my_var2" context="@URI" file_name="foo:bar"}
+	{stash:embed name"my_var" context="@URI" file_name="foo:bar"}
 
 
 ### Embeds are just Stash variables
