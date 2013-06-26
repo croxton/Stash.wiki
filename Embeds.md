@@ -70,10 +70,15 @@ Variables can be passed as parameters to the embed in the form `stash:my_var="va
 
 ### Independent instances of the same template file
 
-If you want to create different cached instances of the _same_ template file, use the `file_name` parameter to specify the filename:
+If you want to create different cached instances of the _same_ template file, use the `file_name` parameter to specify the file location:
 
 	{stash:embed name"my_var1" file_name="foo:bar" stash:my_var="value 1"}
 	{stash:embed name"my_var2" file_name="foo:bar" stash:my_var="value 2"}
+
+When using the `fiel_name` parameter to reference embeds, you can nest your stash template directories:
+
+	{!-- Stash template file at /path/to/stash_templates/foo/bar/another/level.html --}
+	{stash:embed name"my_var1" file_name="foo:bar:another:level" stash:my_var="value 1"}
 
 
 #### The @URI pointer
