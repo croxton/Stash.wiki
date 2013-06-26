@@ -131,13 +131,86 @@ Parse the template before caching AND after it is retrieved. This can be very us
 ### Full page caching with embeds
 
 #### Cache to database
-
+    
+    {!-- EE template at blog/index.html --}
     {stash:embed
         context="@URI"
-        name="page_vm"
-        file_name="viewmodels:page"
+        name="blog"
+        file_name="viewmodels:page_vm"
         parse_stage="both"
+        stash:_channel="blog"
+        stash:_layout="page"
     }
+
+    {!-- Stash template at viewmodels/page_vm.html --}
+    {stash:embed context="layouts" name="{stash:_layout}"}
+
+    {exp:switchee variable="{segment_2}" parse="inward"}
+
+        {!-- list entries --}       
+        {case value=""}
+
+            {exp:stash:set name="pg_title"}List of Blog entries{/exp:stash:set}
+
+            {exp:stash:set name="pg_content" parse_tags="yes"}
+                <ul>
+                {exp:channel:entries 
+                    channel="{stash:_channel}"
+                    status="open"
+                }
+                    <li><a href="{url_title}">{title}</a></li>
+                {/exp:channel:entries}
+                </ul>
+                {/exp:stash:set}
+        {/case}
+
+        {!-- single entry --}
+        {case default="yes"}
+            {exp:channel:entries 
+                channel="{stash:_channel}"
+                status="open" 
+                limit="1" 
+                require_entry="yes"
+            }
+                {if no_results}
+                    {redirect="site/404"}
+                {/if}
+
+                {!-- set fields --}
+                {exp:stash:set type="snippet"}
+                    {stash:pg_title}{title}{/stash:pg_title}
+                    {stash:pg_content}{cf_content}{/stash:pg_content}
+                {/exp:stash:set}
+
+            {/exp:channel:entries}
+        {/case}
+    {/exp:switchee}
+
+   
+    {!-- Stash template at layouts/page.html --}
+    <!DOCTYPE html>
+    <html>
+        <head>
+            <title>{pg_title}</title>
+        </head>
+        <body>
+            <nav>
+                <ul>
+                {!-- don't cache navigation --}
+                {stash:nocache}
+                    {exp:taxonomy:nav tree_id="1"display_root="no"}
+                    <li><a href="{node_url}">{node_title}</a></li>
+                    {/exp:taxonomy:nav}
+                {/stash:nocache}
+                </ul>
+            </nav>
+
+            <div role="main">
+                {pg_content}
+            </div>
+
+        </body>
+    </html>
 
 #### Cache to static file
 
