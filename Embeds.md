@@ -214,7 +214,7 @@ The following is an example of pre-rendering a full page template but escaping t
         </body>
     </html>
 
-### Full page cache to static file
+### Static file caching
 
 Static caching can be enabled by passing the `process="static"` parameter to the embed. Note that all template code will be rendered and cached, we cannot keep regions dynamic.
 
