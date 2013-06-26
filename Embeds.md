@@ -2,6 +2,6 @@ Stash embeds are template files that can be included at different points in the 
 
 They can be nested, but unlike standard ExpressionEngine embeds you can use pre-parsing to create a single compiled cache of the assembled and rendered templates - which gives you the benefits of encapsulation without the overhead.
 
-Non-caching regions of your template files can be demarcated with `{stash:nocache}{/stash:nocache}` tag pairs so that parts of the compiled template remain dynamic.
+Non-caching regions of your template code can be demarcated with `{stash:nocache}{/stash:nocache}` tag pairs so that parts of the compiled template remain dynamic.
 
 Stash embeds can optionally be cached to a static file, for when performance is critical.
