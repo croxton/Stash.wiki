@@ -135,8 +135,8 @@ Parse the template before caching AND after it is retrieved. This can be very us
         name="page_vm"
         file_name="viewmodels:page"
         parse_stage="both"
-        stash:_statuses="open"
-        stash:_channel="blog"
+        stash:statuses="open"
+        stash:channel="blog"
     }
 
 ### Full page static caching
@@ -145,7 +145,7 @@ Parse the template before caching AND after it is retrieved. This can be very us
         context="@URI"
         name="page_vm"
         file_name="viewmodels:page"
-        stash:_statuses="open"
-        stash:_channel="blog"
+        stash:statuses="open"
+        stash:channel="blog"
         process="static"
     }
