@@ -20,6 +20,9 @@ Stash embeds can optionally be cached to a static file, for when performance is 
 	{!-- Other file types can be embedded by appending the extension to the name --}
 	{stash:embed name="test.js"}
 
+	{!-- Stash variables will be parsed if passed in the name parameter --}
+	{stash:embed name="{stash:my_var}"}
+
 ### Context
 
 You can optionally define a namespace for your embed, which should have a corresponding subfolder in the Stash template folder:
@@ -35,7 +38,7 @@ You can optionally define a namespace for your embed, which should have a corres
 
 ### Passing variables to the embed
 
-Variables can be passed as parameters to the embed in the form `stash:var="value"`
+Variables can be passed as parameters to the embed in the form `stash:var="value"`. These can be accessed in the template itself in the form `{stash:var}`.
 
 	{stash:embed:foo:bar stash:my_var1="value" stash:my_var2="value"}
 
