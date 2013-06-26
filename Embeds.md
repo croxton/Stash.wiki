@@ -90,7 +90,7 @@ Embed the template before any other variables and tags in your template are pars
 #### process="inline"
 Embed the template in the natural parse order of the template.
 
-#### process="end"
+#### process="end" (default)
 Embed the template at the end of template parsing after other tags and variables have been parsed.
 
 #### process="static"
