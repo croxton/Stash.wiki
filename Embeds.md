@@ -82,7 +82,7 @@ The @URI pointer is a special context referencing the current page URI. It's ver
 	{stash:embed name"my_var" context="@URI" file_name="foo:bar"}
 
 ### Process
-The point at which the embed is included in the host template is defined by the `process` parameter:
+The point at which the embed is included in the host template is defined by the `process` parameter. By default, Stash embeds are processed at the end of template parsing:
 
 #### process="start"
 Embed the template before any other variables and tags in your template are parsed (similar to an EE snippet).
