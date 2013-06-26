@@ -6,7 +6,7 @@ Non-caching regions of your template code can be demarcated with `{stash:nocache
 
 Stash embeds can optionally be cached to a static file, for when performance is critical.
 
-## Basic syntax
+### Basic syntax
 
 	{!-- Stash template file at /path/to/stash_templates/test.html --}
 	{stash:embed name="test"}
