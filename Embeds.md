@@ -37,7 +37,7 @@ You can optionally define a namespace for your embed, which should have a corres
 
 Variables can be passed as parameters to the embed in the form `stash:var="value"`
 
-	{stash:embed:foo:bar stash:my_var="value"}
+	{stash:embed:foo:bar stash:my_var1="value" stash:my_var2="value"}
 
 ### Independent instances of the same template file
 
@@ -45,5 +45,4 @@ If you want to create different cached instances of the _same_ template file, yo
 
 	{stash:embed name"my_var1" file_name="foo:bar" stash:my_var="value 1"}
 	{stash:embed name"my_var2" file_name="foo:bar" stash:my_var="value 2"}
-
 
