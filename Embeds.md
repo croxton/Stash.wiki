@@ -50,3 +50,11 @@ If you want to create different cached instances of the _same_ template file, us
 The @URI pointer is a special context referencing the current page URI.
 
 	{stash:embed name"my_var2" context="@URI" file_name="foo:bar" stash:my_var="value 3"}
+
+
+### Embeds are Stash variables
+
+Once you have included an embed somewhere in your page, you can retrieve it's value without additional overhead just as you would any other Stash variable - providing the embed is included earlier in the parse order. The point at which the embed is included int he host template is defined by the `process` parameter:
+
+	{stash:embed name="bar" process="inline"}
+	{exp:stash:get name="bar"}
