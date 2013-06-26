@@ -131,8 +131,9 @@ Parse the template before caching AND after it is retrieved. This can be very us
 ### Full page caching with embeds
 
 #### Cache to database
-    
-    {!-- EE template at blog/index.html --}
+
+##### EE template at blog/index.html    
+
     {stash:embed
         context="@URI"
         name="blog"
@@ -142,7 +143,8 @@ Parse the template before caching AND after it is retrieved. This can be very us
         stash:_layout="page"
     }
 
-    {!-- Stash template at viewmodels/page_vm.html --}
+##### Stash template at viewmodels/page_vm.html
+
     {stash:embed context="layouts" name="{stash:_layout}"}
 
     {exp:switchee variable="{segment_2}" parse="inward"}
@@ -186,8 +188,8 @@ Parse the template before caching AND after it is retrieved. This can be very us
         {/case}
     {/exp:switchee}
 
-   
-    {!-- Stash template at layouts/page.html --}
+##### Stash template at layouts/page.html
+
     <!DOCTYPE html>
     <html>
         <head>
