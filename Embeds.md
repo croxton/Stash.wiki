@@ -61,13 +61,13 @@ Note that the embed is included above the conditional that determines the contex
 
 ### Passing variables to the embed
 
-Variables can be passed as parameters to the embed in the form `stash:my_var="value"`. These can be accessed in the template itself in the form `{stash:my_var}`.
+Variables can be passed as parameters to the embed in the form `stash:my_var="value"`. 
 
 	{stash:embed:foo:bar stash:my_var1="value" stash:my_var2="value"}
 
 ### Using variables in the embedded template
 
-Native stash variables can be accessed in the form `{stash:my_var}`. EE Snippets and snippets created by Stash can be accessed in the form `{my_var}`.
+Native stash variables and variables passed to the embed as parameters can be accessed in the form `{stash:my_var}`. EE snippets and snippet variables created by Stash (with `type="snippet"`) can be accessed in the form `{my_var}`.
 
 ### Independent instances of the same template file
 
