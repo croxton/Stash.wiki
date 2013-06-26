@@ -163,7 +163,7 @@ The following is an example of pre-rendering a full page template but escaping t
                     <li><a href="{url_title}">{title}</a></li>
                 {/exp:channel:entries}
                 </ul>
-                {/exp:stash:set}
+            {/exp:stash:set}
         {/case}
 
         {!-- single entry --}
