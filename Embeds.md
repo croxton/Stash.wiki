@@ -91,10 +91,10 @@ Embed the template before any other variables and tags in your template are pars
 Embed the template in the natural parse order of the template.
 
 #### process="end"
-Embed the template at the end of template parsing after other tags and variables have been parsed (like a standard EE embed).
+Embed the template at the end of template parsing after other tags and variables have been parsed.
 
 #### process="static"
-Cache the template as a static file. 
+Cache the template as a static file. Note that by their very nature static cached files cannot contain dynamic regions of template code.
 
 ### Embeds are just Stash variables
 
