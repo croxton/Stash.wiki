@@ -22,7 +22,7 @@ Use for pagination, search queries, or chunks of personalised content that you n
 #### scope="site"
 A 'site' variable is set only once until it expires, and is visible to ALL site visitors. Use for caching common parts of your template.
 
-##Context
+###Context
 Use contexts to namespace related variables and help organise and reuse your code. Contexts may be environmental (for example, the a URI segment or entry_id), arbitrary ('my_context'), or a **pointer**. 
 
 Pointers are _references_ to a pre-existing namespace:
