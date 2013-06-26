@@ -71,7 +71,7 @@ Once you have included an embed somewhere in your page, you can retrieve it's co
 
 By default, Stash embeds are rendered on retrieval. That means the cached instance of the embed saved in the database contains your un-parsed template code; this is very similar to how ExpressionEngine embeds work. 
 
-To pre-render you Stash embeds so that part or all of the template code is rendered on first view, set the `parse_stage` parameter:
+To pre-render you Stash embeds so that part or all of the template code is rendered before being saved the first time it is viewed, set the `parse_stage` parameter:
 
 #### `parse_stage="set"`
 Parse the template the first time it is read from the file, and cache the rendered result. Subsequent retrievals will return the cached template from the database and not the original template file (unless replace="yes" or stash_file_sync = true).
