@@ -84,16 +84,16 @@ The @URI pointer is a special context referencing the current page URI. It's ver
 ### Process
 The point at which the embed is included in the host template is defined by the `process` parameter:
 
-#### `process="start"`
+#### process="start"
 Embed the template before any other variables and tags in your template are parsed (similar to an EE snippet).
 
-#### `process="inline"`
+#### process="inline"
 Embed the template in the natural parse order of the template.
 
-#### `process="end"`
+#### process="end"
 Embed the template at the end of template parsing after other tags and variables have been parsed (like a standard EE embed).
 
-#### `process="static"`
+#### process="static"
 Cache the template as a static file. Later on we'll discuss this option in detail.
 
 ### Embeds are just Stash variables
