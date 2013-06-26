@@ -5,3 +5,19 @@ They can be nested, but unlike standard ExpressionEngine embeds you can use pre-
 Non-caching regions of your template code can be demarcated with `{stash:nocache}{/stash:nocache}` tag pairs so that parts of the compiled template remain dynamic.
 
 Stash embeds can optionally be cached to a static file, for when performance is critical.
+
+
+	{!-- Stash template file at /path/to/stash_templates/test.html --}
+	{stash:embed name="test"}
+	
+	{!-- ...or using the shortcut syntax --}
+	{stash:embed:test}
+	
+	{!-- Stash template file at /path/to/stash_templates/foo/bar.html --}
+	{stash:embed name="foo:bar" process="start" stash:my_var="value"}
+	
+	{!-- could also be written as... --}
+	{stash:embed context="foo" name="bar" process="start" stash:my_var="value"}
+	
+	{!-- ...or using the shortcut syntax --}
+	{stash:embed:foo:bar process="start" stash:my_var="value"}
