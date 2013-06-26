@@ -81,20 +81,8 @@ The @URI pointer is a special context referencing the current page URI. It's ver
 
 	{stash:embed name"my_var" context="@URI" file_name="foo:bar"}
 
-
-
-### Embeds are just Stash variables
-
-Once you have included an embed somewhere in your page, you can retrieve it's content without additional overhead just as you would any other Stash variable - providing the embed is included earlier in the parse order. The point at which the embed is included in the host template is defined by the `process` parameter:
-
-	{!-- include the embed inline, like a tag, so it can be retrieved by later tags... --}
-	{stash:embed name="bar" process="inline"}
-	{exp:stash:get name="bar"}
-
-	{!-- ...or tweak the priority value to precisely control the parse order --}
-	{stash:embed name="bar" process="end" priority="1"}
-	{exp:stash:get name="bar" process="end" priority="2"}
-
+### Process
+The point at which the embed is included in the host template is defined by the `process` parameter:
 
 #### `process="start"`
 Embed the template before any other variables and tags in your template are parsed (similar to an EE snippet).
@@ -107,6 +95,18 @@ Embed the template at the end of template parsing after other tags and variables
 
 #### `process="static"`
 Cache the template as a static file. Later on we'll discuss this option in detail.
+
+### Embeds are just Stash variables
+
+Once you have included an embed somewhere in your page, you can retrieve it's content without additional overhead just as you would any other Stash variable - providing the embed is included earlier in the parse order. 
+
+	{!-- include the embed inline, like a tag, so it can be retrieved by later tags... --}
+	{stash:embed name="bar" process="inline"}
+	{exp:stash:get name="bar"}
+
+	{!-- ...or tweak the priority value to precisely control the parse order --}
+	{stash:embed name="bar" process="end" priority="1"}
+	{exp:stash:get name="bar" process="end" priority="2"}
 
 ### Parse stage
 
