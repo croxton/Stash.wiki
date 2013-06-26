@@ -1,4 +1,4 @@
-## Installing Stash
+### Installing Stash
 
 1. Copy the stash folder to ./system/expressionengine/third_party/
 2. In the CP, navigate to Add-ons > Modules and click the 'Install' link for the Stash module and the Stash extension
@@ -20,7 +20,7 @@
 
 (of course if you're using a custom config bootstrap file, add the config items there instead)
 
-## Upgrading Stash
+### Upgrading Stash
 
 1. Copy the stash folder to ./system/expressionengine/third_party/
 2. In the CP, navigate to Add-ons > Modules and click the 'Run module upgrades' link
