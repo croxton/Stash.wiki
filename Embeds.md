@@ -94,7 +94,7 @@ Embed the template in the natural parse order of the template.
 Embed the template at the end of template parsing after other tags and variables have been parsed.
 
 #### process="static"
-Before ExpressionEngine is even initialised, we check to see if a static cache file exists for the requested URL. If it does it is displayed. If it doesn't, EE is loaded and the template parsed at the end of template processing and saved as a static file. 'process="static"' is therefore only suitable for full-page caching (where the `{stash:embed}` is the only tag), and you cannot escape dynamic regions of template code.
+Before ExpressionEngine is even initialised, we check to see if a static cache file exists for the requested URL. If it does it is displayed. If it doesn't, EE is loaded and the template parsed at the end of template processing and saved as a static file. This option is therefore only suitable for full-page caching (where the `{stash:embed}` is the only tag in the host template), and where you do not need to escape dynamic regions of template code.
 
 ### Embeds are just Stash variables
 
