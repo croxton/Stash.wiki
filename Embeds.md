@@ -60,6 +60,8 @@ The @ pointer references the current static context. In this example we're using
        {/case}
     {/exp:switchee} 
 
+Note that the embed is included above the conditional that determines the context. That's possible because by default embeds are parsed at the end of template parsing (`process="end"`).
+
 ### Passing variables to the embed
 
 Variables can be passed as parameters to the embed in the form `stash:my_var="value"`. These can be accessed in the template itself in the form `{stash:my_var}`.
