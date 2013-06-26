@@ -73,11 +73,11 @@ By default, Stash embeds are rendered on retrieval. That means the cached instan
 
 To pre-render your Stash embeds so that part or all of the template code is rendered before being saved the first time it is viewed, set the `parse_stage` parameter:
 
-#### `parse_stage="set"`
+#### parse_stage="set"
 Parse the template the first time it is read from the file, and cache the rendered result. Subsequent retrievals will return the cached template from the database and not the original template file (unless replace="yes" or stash_file_sync = true).
 
-#### `parse_stage="get"`
+#### parse_stage="get"
 Read the template file and cache it to the database. When output to the template on the first and subsequent retrievals the template will be parsed. This is similar to how EE templates work.
 
-#### `parse_stage="both"`
+#### parse_stage="both"
 Parse the template before caching AND after it is retrieved. This can be very useful when enclosing regions of your template with `{stash:nocache}{/stash:nocache}`. On SET the template code inside {stash:nocache} will not be parsed, but everything else will. On GET it will be parsed. This provides a way to partially cache some of your template code while leaving other areas dynamic.
