@@ -1,5 +1,6 @@
 Lists are single or multidimensional arrays of key/value pairs. Lists can be sorted, randomized, paginated, split into fractions, cached and filtered in various useful ways.
-## One dimensional lists
+
+### One dimensional lists
 
 A single row of key/value pairs. 
 
@@ -15,11 +16,11 @@ A single row of key/value pairs.
         {item_copy}
     {/exp:stash:get_list}
 
-## Two-dimensional lists
+### Two-dimensional lists
 
 Multiple rows of key/value pairs. Like Channel Entries, common iteration variables such as `{count}`, `{switch="one|two|three"}` and `{total_results}` are available when retrieving lists.
 
-### Method 1: Using append / prepend
+#### Method 1: Using append / prepend
 
 We can capture a list by appending a row with each loop of the tag pair:
 
@@ -31,7 +32,7 @@ We can capture a list by appending a row with each loop of the tag pair:
         {/exp:stash:append_list}
     {/exp:channel:entries}  
 
-### Method 2: wrapping around a looping tag pair
+#### Method 2: wrapping around a looping tag pair
 Alternatively, we can capture the list by wrapping around `{exp:stash:set_list}` around the the looping tag and parsing. Stash will detect that there are multiple rows in the output of the parsed tag(s) it encloses and capture them as a multidimensional list:
 
     {!-- this will capture multiple rows automatically --}
@@ -52,7 +53,7 @@ Alternatively, we can capture the list by wrapping around `{exp:stash:set_list}`
         </div>
     {/exp:stash:get_list}
 
-## Three (and more) dimensional lists
+### Three (and more) dimensional lists
 
 Nested lists can be used to capture content from nested looping tags such as Playa and Matrix. We do this by passing a variable uniquely identifying the outer list as a context for the inner list, creating a parent-child relationship between the lists. On retrieval, prefixes can be used to preserve common iteration variables within the nested lists:
 
@@ -86,7 +87,7 @@ Nested lists can be used to capture content from nested looping tags such as Pla
     {/exp:stash:get_list}
 
 
-##Pagination
+###Pagination
 
 Lists can be paginated in much the same way as [Channel Entries](http://ellislab.com/expressionengine/user-guide/modules/channel/pagination_page.html). Prefixes can be used to namespace common iteration values, which can be handy if you are retrieving your list inside another tag:
 
@@ -155,9 +156,9 @@ Lists can be paginated in much the same way as [Channel Entries](http://ellislab
 	{/exp:stash:get_list}
 
 
-## Filtering lists
+### Filtering lists
 
-### Match / against
+#### Match / against
 
 When setting or getting a list, captured rows can be filtered by a regular expression matched against a specific column value: 
 
@@ -177,4 +178,4 @@ When setting or getting a list, captured rows can be filtered by a regular expre
         {/exp:forum:topic_titles}
     {/exp:stash:set_list}   
 
-## Sorting		
+### Sorting		
