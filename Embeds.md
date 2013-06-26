@@ -38,7 +38,7 @@ You can optionally define a namespace for your embed, which should have a corres
 
 ### Passing variables to the embed
 
-Variables can be passed as parameters to the embed in the form `stash:var="value"`. These can be accessed in the template itself in the form `{stash:var}`.
+Variables can be passed as parameters to the embed in the form `stash:my_var="value"`. These can be accessed in the template itself in the form `{stash:my_var}`.
 
 	{stash:embed:foo:bar stash:my_var1="value" stash:my_var2="value"}
 
