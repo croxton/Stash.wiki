@@ -145,6 +145,5 @@ Parse the template before caching AND after it is retrieved. This can be very us
         context="@URI"
         name="page_vm"
         file_name="viewmodels:page"
-        parse_stage="set"
         process="static"
     }
