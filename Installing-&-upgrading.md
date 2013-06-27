@@ -26,4 +26,4 @@
 
 1. Copy the stash folder to ./system/expressionengine/third_party/
 2. In the CP, navigate to Add-ons > Modules and click the 'Run module upgrades' link
-3. Check that you have all the settings listed above in your index.php file (or config bootstrap)
+3. Check that you have all the config settings listed above in your index.php file (or config bootstrap)
