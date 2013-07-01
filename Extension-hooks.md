@@ -9,7 +9,7 @@ Stash defines the following extensions hooks for use in your extensions, or in [
         {
             $this->EE->extensions->call('stash_delete', array(
                 'key_name'      => $key_name, 
-                'key_label'     => key_label, 
+                'key_label'     => $key_label, 
                 'bundle_id'     => $bundle_id, 
                 'session_id'    => $session_id, 
                 'site_id'       => $site_id
