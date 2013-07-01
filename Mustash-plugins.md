@@ -103,7 +103,7 @@ The experimental Varnish plugin is triggered by the `stash_delete` hook, and so 
 
 It will attempt to purge urls in a Varnish cache when corresponding Stash cached items (saved with the `@URI` context pointer) are cleared. Therefore, you **must** be using Stash full-page caching in some form for it to work.
 
-You must create at least one Varnish rule for the Varnish plugin to be triggered.
+You must create at least one Varnish rule for the Varnish plugin to be triggered. If you want other plugins to trigger Varnish, you obviously need to create rules for them as well.
 
 To setup Varnish with ExpressionEngine, follow [this guide](http://www.kevincupp.com/2011/05/22/marking-ee-sites-fly-with-varnish.html). 
 
