@@ -108,5 +108,5 @@ To setup Varnish with ExpressionEngine, follow [this guide](http://www.kevincupp
 
 #### Hooks
 
-**stash_delete**    
+[**stash_delete**](Extension-hooks#stash_delete)     
 Executed when variables are deleted, whether manually within the Mustash interface or when variables are cleared by cache-breaking rules. 
