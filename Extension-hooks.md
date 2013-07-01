@@ -2,6 +2,8 @@ Stash defines the following extensions hooks for use in your extensions, or in [
 
 ### stash_delete
 
+Executed when one or more variables are deleted.
+
 #### Arguments
 **$data** (array) — an associative array defining a Stash variable.
 
