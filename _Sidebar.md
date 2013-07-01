@@ -10,7 +10,8 @@
 * [[Lists]]  
 * [[Bundles]]   
 * [[Embeds]]   
-* [[Caching]]  
+* [[Caching]] 
+* [[Extension hooks]]     
 * [[Terminology]] 
 * [[Techniques]] 
 
