@@ -9,7 +9,8 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[Lists]]  
 [[Bundles]]   
 [[Embeds]]  
-[[Caching]]    
+[[Caching]]  
+[[Extension hooks]]    
 [[Terminology]]  
 [[Techniques]]  
 
