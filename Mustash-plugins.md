@@ -96,3 +96,17 @@ The groups defined by this plugin are Low Variable groups.
 
 [**structure_reorder_end**](http://buildwithstructure.com/documentation) (requires Structure 3.3.9 or later)    
 Executed when the Structure tree is reordered. 
+
+
+### Varnish
+The experimental Varnish plugin is triggered by the `stash_delete` hook, and so it is called recursively when hooks associated with other plugins are triggered. That means it effectively _extends_ any rules defined for other active plugins. 
+
+It will attempt to purge urls in a Varnish cache when corresponding Stash cached items (saved with the `@URI` context pointer) are cleared. Therefore, you **must** be using Stash full-page caching in some form for it to work.
+
+To setup Varnish with ExpressionEngine, follows [this guide](http://www.kevincupp.com/2011/05/22/marking-ee-sites-fly-with-varnish.html): 
+
+
+#### Hooks
+
+**stash_delete**    
+Executed when variables are deleted, whether manually within the Mustash interface or when variables are cleared by cache-breaking rules. 
