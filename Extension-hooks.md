@@ -3,7 +3,7 @@ Stash defines the following extensions hooks for use in your extensions, or in [
 ### stash_delete($data)
 
 #### Arguments
-$data (array) — an associative array defining a Stash variable.
+**$data** (array) — an associative array defining a Stash variable.
 
         array(
             'key_name'      => $key_name, // string/boolean
@@ -12,6 +12,8 @@ $data (array) — an associative array defining a Stash variable.
             'session_id'    => $session_id, // integer
             'site_id'       => $site_id // integer
         )
+
+How the extension is called in Stash:
 
         // -------------------------------------
         // 'stash_delete' hook
