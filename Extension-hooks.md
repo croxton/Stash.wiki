@@ -9,7 +9,7 @@ Stash defines the following extensions hooks for use in your extensions, or in [
             'key_name'      => $key_name, // string/boolean
             'key_label'     => $key_label, // string/boolean
             'bundle_id'     => $bundle_id, // integer
-            'session_id'    => $session_id, // integer
+            'session_id'    => $session_id, // string
             'site_id'       => $site_id // integer
         )
 
