@@ -1,6 +1,6 @@
 Stash defines the following extensions hooks for use in your extensions, or in [[Mustash plugins]].
 
-### stash_delete($data)
+### stash_delete
 
 #### Arguments
 **$data** (array) — an associative array defining a Stash variable.
