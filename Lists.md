@@ -61,7 +61,7 @@ Nested lists can be used to capture content from nested looping tags such as Pla
         {exp:channel:entries channel="clients" limit="5"}
 
             {stash:item_title}{title}{/stash:item_title}
-            {stash:item_entry_id}{title}{/stash:item_entry_id}
+            {stash:item_entry_id}{entry_id}{/stash:item_entry_id}
 
             {exp:stash:set_list:nested name="related_entries" context="{entry_id}" parse_tags="yes"}
                 {!-- this could be a Matrix or Playa tag pair --}
@@ -73,7 +73,7 @@ Nested lists can be used to capture content from nested looping tags such as Pla
         {/exp:channel:entries}  
     {/exp:stash:set_list}
 
-    {exp:stash:get name="my_list"}
+    {exp:stash:get_list name="my_list"}
         <div class="{switch='row|rowAlt'}">
             <h1>{item_title} (item {count} of {absolute_count})</h1>
 
