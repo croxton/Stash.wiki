@@ -1,4 +1,4 @@
-Bundles are categories for variables. There are three default bundles: _default_, _template_ and _static_, and you are able to create your own simply by specifying a name with the `bundle=""` parameter when creating variables, lists and embeds. 
+Bundles are categories for variables. There are three default bundles: _default_, _template_ and _static_, and you are able to create your own by specifying a name with the `bundle=""` parameter when using the `{exp:stash:bundle}` tag. 
 
 If you are using the [Multiple Site Manager]( http://ellislab.com/expressionengine/user-guide/cp/sites/), be aware that Bundles are 'global' objects and the same bundles can be referenced across sites. Variables assigned to bundles are site-specific.
 
