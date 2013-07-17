@@ -43,7 +43,7 @@ Should return an array of group ids and group names associated with the object t
 
 #### hook_1, hook_2 etc
 
-Each hook defined in the $hooks array must have an associated method implementing that hook.
+With the exception of `@all`, each hook defined in the $hooks array must have an associated method implementing that hook.
 
 ### Inherited methods
 
