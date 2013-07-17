@@ -2,7 +2,7 @@ Retrieve a variable value. If the variable has no value, the enclosed tagdata is
 
 	{exp:stash:block name="my_var"}Fallback value{/exp:stash:block}
 
-	{!-- Blocks can also be nested --}
+	{!-- Blocks can also be nested, by appending a unique 4th tagpart to nested tags --}
 	{exp:stash:block name="page_content"}
     	<div class="content">
         	<div class="body" role="main">
