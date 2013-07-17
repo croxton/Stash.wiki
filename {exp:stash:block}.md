@@ -12,7 +12,7 @@ Retrieve a variable value. If the variable has no value, the enclosed tagdata is
             	{/exp:stash:block:nested}
         	</div>
         	<div class="sidebar">
-            		{exp:stash:sidebar}
+                    {exp:stash:sidebar}
         	</div>
     	</div>
 	{/exp:stash:block}
