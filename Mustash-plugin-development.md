@@ -11,9 +11,16 @@ Plugin files should be placed in ./system/expressionengine/third_party/mustash/p
 (string) The plugin version.
 
 #### $hooks
-(array) An array of hooks that the plugin acts on, and, optionally, the markers available to each hook. Can be either an indexed array or, if there are markers, an multidimensional array:
+(array) An array of hooks that the plugin acts on, and, optionally, the markers available to each hook. Can be either an indexed array or, if there are markers, a multidimensional array. 
+
+The `@all` hook can be used to create a reference to all hooks defined for the plugin. Rules attached to the `@all` hook will be triggered by any of the other hook events. 
 
     protected $hooks = array(
+        '@all' => array(
+            'marker_1',
+            'marker_2',
+            'marker_3',
+        ),
         'hook_1' => array(
             'marker_1',
             'marker_2',
