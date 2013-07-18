@@ -47,6 +47,8 @@ Executed after a comment is updated in the control panel.
 #### Groups
 The groups defined by this plugin are ExpressionEngine Channels.
 
+***
+
 ### Member Model
 The Member Model plugin is invoked when a member is created, edited or deleted in the front or backend of the website. In theory, providing you are using ExpressionEngine 2.6.0 or later, third-party add-ons that manage member registration / profiles should be supported by this plugin.
 
@@ -63,6 +65,8 @@ Executed after a member is deleted.
 
 #### Groups
 The groups defined by this plugin are Member Groups which have control panel access.
+
+***
 
 ### API
 The API plugin is invoked by an action URL. The URL must pass a hook as a parameter, and the hook must be associated with one or more rules for it to be triggered.
