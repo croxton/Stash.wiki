@@ -53,7 +53,7 @@ The groups defined by this plugin are ExpressionEngine Channels.
 
 #### Hooks
 [**forum_submit_post_end**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/module/forum/index.html#forum-submit-post-end)       
-Executed after a new post if submitted to a forum topic.
+Executed after a new post is submitted to a forum topic.
 
 #### Groups
 A list of all forums ordered by forum category.
