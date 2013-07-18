@@ -37,9 +37,9 @@ The `@all` hook can be used to create a reference to all hooks defined for the p
 
 ### Required methods
 
-#### get_groups()
+#### set_groups()
 
-Should return an array of group ids and group names associated with the object that the plugin is modelling. Return an empty array if the plugin does not operate on groups.
+Should return an array of group ids and group names associated with the object that the plugin is modelling. Always return an empty array if the plugin does not operate on groups.
 
 #### hook_1, hook_2 etc
 
