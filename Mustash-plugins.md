@@ -49,6 +49,17 @@ The groups defined by this plugin are ExpressionEngine Channels.
 
 ***
 
+### Forum
+
+#### Hooks
+[**forum_submit_post_end**](http://ellislab.com/expressionengine/user-guide/development/extension_hooks/module/forum/index.html#forum-submit-post-end)       
+Executed after a new post if submitted to a forum topic.
+
+#### Groups
+A list of all forums ordered by forum category.
+
+***
+
 ### Member Model
 The Member Model plugin is invoked when a member is created, edited or deleted in the front or backend of the website. In theory, providing you are using ExpressionEngine 2.6.0 or later, third-party add-ons that manage member registration / profiles should be supported by this plugin.
 
