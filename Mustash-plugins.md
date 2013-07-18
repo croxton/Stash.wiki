@@ -160,7 +160,7 @@ Executed when the Structure tree is reordered.
 ***
 
 ### Varnish
-The experimental Varnish plugin is triggered by the `stash_delete` hook, and so it is called recursively when hooks associated with other plugins are triggered. That means it effectively _extends_ any rules defined for other active plugins, allowing granular control of varnish cache purging.
+The experimental Varnish plugin is triggered by the `stash_delete` hook, and so it is called recursively when hooks associated with other plugins are triggered. That means it effectively _extends_ any rules defined for other active plugins, allowing extremely granular control of varnish cache purging.
 
 It will attempt to purge urls in a Varnish cache when corresponding Stash cached items (saved with the `@URI` context pointer) are cleared. Therefore, you **must** be using Stash full-page caching in some form for it to work.
 
