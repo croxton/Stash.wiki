@@ -28,6 +28,8 @@ Executed in the loop that deletes each entry, after deletion.
 #### Groups
 The groups defined by this plugin are ExpressionEngine Channels.
 
+***
+
 ### Comments
 The Comments plugin is invoked when a new comment is added to an entry on the front-end of your site, or when an entry is edited or deleted in the control panel. 
 
