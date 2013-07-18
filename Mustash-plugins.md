@@ -154,6 +154,8 @@ The groups defined by this plugin are Taxonomy trees.
 
 ### Structure
 
+#### Hooks
+
 [**structure_reorder_end**](http://buildwithstructure.com/documentation) (requires Structure 3.3.9 or later)    
 Executed when the Structure tree is reordered. 
 
