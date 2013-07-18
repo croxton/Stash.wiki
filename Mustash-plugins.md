@@ -83,6 +83,8 @@ The groups defined by this plugin are ExpressionEngine Channels.
 
 ### Low Variables
 
+#### Hooks
+
 [**low_variables_post_save**](http://gotolow.com/addons/low-variables/docs/hooks#low_variables_post_save)    
 Executed after a variable has been saved.
 
@@ -91,6 +93,37 @@ Executed when a variable is deleted.
 
 #### Groups
 The groups defined by this plugin are Low Variable groups.
+
+
+
+
+### Navee
+
+#### Hooks
+
+**navee_clear_cache**
+Executed after a link is added, edited or deleted in a Navee navigation menu.
+
+This hook [doesn't exist yet](https://getsatisfaction.com/booyant/topics/please_add_an_extension_hook_for_clearcache), you need to add it yourself to the function _clearCache() in mcp.navee.php. 
+
+Just before the function returns TRUE add:
+
+         // ------------------------------------------- 
+        // 'navee_clear_cache' hook 
+        // - Do external cache-breaking 
+        // 
+        if ($this->EE->extensions->active_hook('navee_clear_cache')) 
+        { 
+            $this->EE->extensions->call('navee_clear_cache', $data); 
+        } 
+
+ 
+
+#### Groups
+The groups defined by this plugin are Navee menus
+
+
+
 
 ### Structure
 
