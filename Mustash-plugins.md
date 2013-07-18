@@ -87,6 +87,8 @@ Executed after a list of sortable entries has been saved.
 #### Groups
 The groups defined by this plugin are ExpressionEngine Channels.
 
+***
+
 ### Low Variables
 
 #### Hooks
@@ -100,8 +102,7 @@ Executed when a variable is deleted.
 #### Groups
 The groups defined by this plugin are Low Variable groups.
 
-
-
+***
 
 ### Navee
 
@@ -126,6 +127,8 @@ Just before the function returns TRUE add:
 #### Groups
 The groups defined by this plugin are Navee menus.
 
+***
+
 ### Taxonomy
 
 #### Hooks
@@ -136,11 +139,14 @@ Executed after a node is added, edited or deleted in a Taxonomy tree.
 #### Groups
 The groups defined by this plugin are Taxonomy trees.
 
+***
+
 ### Structure
 
 [**structure_reorder_end**](http://buildwithstructure.com/documentation) (requires Structure 3.3.9 or later)    
 Executed when the Structure tree is reordered. 
 
+***
 
 ### Varnish
 The experimental Varnish plugin is triggered by the `stash_delete` hook, and so it is called recursively when hooks associated with other plugins are triggered. That means it effectively _extends_ any rules defined for other active plugins.
@@ -150,7 +156,6 @@ It will attempt to purge urls in a Varnish cache when corresponding Stash cached
 You must create at least one Varnish rule for the Varnish plugin to be triggered. If you want other plugins and their hooks to trigger Varnish, you obviously need to create rules for them as well.
 
 To setup Varnish with ExpressionEngine, follow [this guide](http://www.kevincupp.com/2011/05/22/marking-ee-sites-fly-with-varnish.html). 
-
 
 #### Hooks
 
