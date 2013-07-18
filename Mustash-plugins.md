@@ -101,7 +101,7 @@ The groups defined by this plugin are Low Variable groups.
 
 #### Hooks
 
-**navee_clear_cache**
+**navee_clear_cache**    
 Executed after a link is added, edited or deleted in a Navee navigation menu.
 
 This hook [doesn't exist yet](https://getsatisfaction.com/booyant/topics/please_add_an_extension_hook_for_clearcache), you need to add it yourself to the function _clearCache() in mcp.navee.php. 
@@ -117,13 +117,18 @@ Just before the function returns TRUE add:
             $this->EE->extensions->call('navee_clear_cache', $data); 
         } 
 
- 
+#### Groups
+The groups defined by this plugin are Navee menus.
+
+### Taxonomy
+
+#### Hooks
+
+**taxonomy_updated** (requires Taxonomy 3.0.3+)      
+Executed after a node is added, edited or deleted in a Taxonomy tree.
 
 #### Groups
-The groups defined by this plugin are Navee menus
-
-
-
+The groups defined by this plugin are Taxonomy trees.
 
 ### Structure
 
