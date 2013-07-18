@@ -56,7 +56,7 @@ The groups defined by this plugin are ExpressionEngine Channels.
 Executed after a new post is submitted to a forum topic.
 
 #### Groups
-A list of all forums ordered by forum category.
+A list of all forums defined for the current site, ordered by forum category.
 
 ***
 
