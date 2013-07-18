@@ -120,12 +120,12 @@ This method triggers any rules associated with the plugin hook (identified by $h
 		}
 
 		/**
-		 * Get groups for this object
+		 * Set groups for this object
 		 *
-		 * @access	public
+		 * @access	protected
 		 * @return	array
 		 */
-		public function get_groups()
+		protected function set_groups()
 		{
 			return array(
 			 '1' => 'Group 1',
