@@ -30,7 +30,7 @@ The groups defined by this plugin are ExpressionEngine Channels.
 
 ***
 ### Categories
-The categories plugin is invoked when categories are edited using the category editor control panel module, and the category editor modal when editing an entry.
+The categories plugin is invoked when categories are edited using the category editor control panel module, or the category editor modal when editing an entry.
 
 Unfortunately the ExpressionEngine categories editor does not provide any built-in hooks for editing events, and so if you would like to use this plugin you will need to add the hooks manually following the instructions below.
 
@@ -63,6 +63,37 @@ Edit ./system/expressionengine/controllers/cp/admin_content.php and find the fun
         //
         // -------------------------------------------
 
+**category_delete**    
+This hook is triggered when a category is deleted.
+
+Edit ./system/expressionengine/controllers/cp/admin_content.php and find the function category_delete(). Just *before* the line `$this->lang->loadfile('admin_content');` add this code: 
+
+        // -------------------------------------------
+        //  'category_delete' hook
+        //   - Do extra processing before a category is deleted
+        //
+        if ($this->extensions->active_hook('category_delete'))
+        {
+            $this->extensions->call('category_delete', $cat_id);
+        }
+        //
+        // -------------------------------------------   
+
+**category_reorder_end**    
+This hook is triggered when a category is reordered.
+
+Edit ./system/expressionengine/controllers/cp/admin_content.php and find the function change_category_order(). At the bottom of the function just *before* `$this->session->set_flashdata('message_success', lang('preference_updated'));` add this code:
+
+        // -------------------------------------------
+        //  'category_reorder_end' hook
+        //   - Do extra when categories are re-ordered
+        //
+        if ($this->extensions->active_hook('category_reorder_end'))
+        {
+            $this->extensions->call('category_reorder_end', $cat_id, $parent_id, $group_id);
+        }
+        //
+        // -------------------------------------------
 
 ***
 
