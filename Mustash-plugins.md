@@ -29,6 +29,42 @@ Executed in the loop that deletes each entry, after deletion.
 The groups defined by this plugin are ExpressionEngine Channels.
 
 ***
+### Categories
+The categories plugin is invoked when categories are edited using the category editor control panel module, and the category editor modal when editing an entry.
+
+Unfortunately the ExpressionEngine categories editor does not provide any built-in hooks for editing events, and so if you would like to use this plugin you will need to add the hooks manually following the instructions below.
+
+#### Hooks
+
+**category_submission_end**    
+This hook is triggered when a new category is added or an existing category is edited.
+
+Edit ./system/expressionengine/controllers/cp/admin_content.php and find the function category_update(). At the bottom of the function just *before* `$this->session->set_flashdata('message_success', lang('preference_updated'));` add this code:
+
+        // -------------------------------------------
+        //  'category_submission_end' hook
+        //   - Do extra processing after a category is added or edited
+        //
+        if ($this->extensions->active_hook('category_submission_end'))
+        {
+			// category data
+			$data = array(
+				'cat_name'  		=> $this->input->post('cat_name'),
+				'cat_url_title'		=> $this->input->post('cat_url_title'),
+				'cat_description'	=> $this->input->post('cat_description'),
+				'cat_image' 		=> $this->input->post('cat_image'),
+				'parent_id' 		=> $this->input->post('parent_id'),
+				'group_id'			=> $group_id,
+				'site_id'			=> $this->input->post('site_id')
+			);
+
+            $this->extensions->call('category_submission_end', $cat_id, $data, $fields);
+        }
+        //
+        // -------------------------------------------
+
+
+***
 
 ### Comments
 The Comments plugin is invoked when a new comment is added to an entry on the front-end of your site, or when an entry is edited or deleted in the control panel. 
