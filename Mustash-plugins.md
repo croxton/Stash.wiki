@@ -197,7 +197,7 @@ This hook [doesn't exist yet](https://getsatisfaction.com/booyant/topics/please_
 
 Just before the function returns TRUE add:
 
-         // ------------------------------------------- 
+        // ------------------------------------------- 
         // 'navee_clear_cache' hook 
         // - Do external cache-breaking 
         // 
