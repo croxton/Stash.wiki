@@ -95,6 +95,9 @@ Edit ./system/expressionengine/controllers/cp/admin_content.php and find the fun
         //
         // -------------------------------------------
 
+#### Groups
+The groups defined by this plugin are ExpressionEngine Category Groups.
+
 ***
 
 ### Comments
