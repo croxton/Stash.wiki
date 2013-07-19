@@ -33,7 +33,7 @@ The groups defined by this plugin are ExpressionEngine Channels.
 ### Categories
 The categories plugin is invoked when categories are edited using the category editor control panel module, or the category editor modal when editing an entry.
 
-Unfortunately the ExpressionEngine categories editor does not provide any built-in hooks for editing events, and so if you would like to use this plugin you will need to add the hooks manually following the instructions below.
+Unfortunately the categories editor does not provide any built-in hooks for editing events, and so if you would like to use this plugin you will need to add the hooks manually following the instructions below.
 
 #### Hooks
 
