@@ -36,7 +36,7 @@ Unfortunately the ExpressionEngine categories editor does not provide any built-
 
 #### Hooks
 
-**category_submission_end**    
+[**category_submission_end**]    
 This hook is triggered when a new category is added or an existing category is edited.
 
 Edit ./system/expressionengine/controllers/cp/admin_content.php and find the function category_update(). At the bottom of the function just *before* `$this->session->set_flashdata('message_success', lang('preference_updated'));` add this code:
