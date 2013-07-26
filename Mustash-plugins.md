@@ -82,7 +82,7 @@ Edit ./system/expressionengine/controllers/cp/admin_content.php and find the fun
         //
         if ($this->extensions->active_hook('category_reorder'))
         {
-            $this->extensions->call('category_reorder_end', $cat_id);
+            $this->extensions->call('category_reorder', $cat_id);
         }
         //
         // -------------------------------------------
