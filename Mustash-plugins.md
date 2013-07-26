@@ -37,7 +37,7 @@ In versions of EE below 2.7, the categories editor does not provide any built-in
 
 #### Hooks
 
-**category_save**   
+**category_save** (requires EE 2.7.0+, or follow instructions below)     
 This hook is triggered when a new category is added or an existing category is edited.
 
 Edit ./system/expressionengine/controllers/cp/admin_content.php and find the function category_update(). At the bottom of the function just *before* `$this->session->set_flashdata('message_success', lang('preference_updated'));` add this code:
@@ -53,7 +53,7 @@ Edit ./system/expressionengine/controllers/cp/admin_content.php and find the fun
         //
         // -------------------------------------------
 
-**category_delete**    
+**category_delete** (requires EE 2.7.0+, or follow instructions below)        
 This hook is triggered when a category is deleted.
 
 Edit ./system/expressionengine/models/cp/category_model.php and find the function delete_category(). Just *before* the line `$this->db->where('cat_id', $cat_id);` add this code: 
@@ -71,7 +71,7 @@ Edit ./system/expressionengine/models/cp/category_model.php and find the functio
 
 In the same file, find the function delete_category_group(). Add the same code as above just *before* the line $this->db->delete('category_groups', array('group_id' => $group_id)); 
 
-**category_reorder**    
+**category_reorder** (requires EE 2.7.0+, or follow instructions below)        
 This hook is triggered when a category is reordered.
 
 Edit ./system/expressionengine/controllers/cp/admin_content.php and find the function change_category_order(). At the bottom of the function just *before* `$this->session->set_flashdata('message_success', lang('preference_updated'));` add this code:
