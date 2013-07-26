@@ -33,33 +33,22 @@ The groups defined by this plugin are ExpressionEngine Channels.
 ### Categories
 The categories plugin is invoked when categories are edited using the category editor control panel module, or the category editor modal when editing an entry.
 
-Unfortunately the categories editor does not provide any built-in hooks for editing events, and so if you would like to use this plugin you will need to add the hooks manually following the instructions below.
+In versions of EE below 2.7, the categories editor does not provide any built-in hooks for editing events, and so if you would like to use this plugin you will need to add the hooks manually following the instructions below:
 
 #### Hooks
 
-**category_submission_end**   
+**category_save**   
 This hook is triggered when a new category is added or an existing category is edited.
 
 Edit ./system/expressionengine/controllers/cp/admin_content.php and find the function category_update(). At the bottom of the function just *before* `$this->session->set_flashdata('message_success', lang('preference_updated'));` add this code:
 
         // -------------------------------------------
-        //  'category_submission_end' hook
+        //  'category_save' hook
         //   - Do extra processing after a category is added or edited
         //
-        if ($this->extensions->active_hook('category_submission_end'))
+        if ($this->extensions->active_hook('category_save'))
         {
-			// category data
-			$data = array(
-				'cat_name'  		=> $this->input->post('cat_name'),
-				'cat_url_title'		=> $this->input->post('cat_url_title'),
-				'cat_description'	=> $this->input->post('cat_description'),
-				'cat_image' 		=> $this->input->post('cat_image'),
-				'parent_id' 		=> $this->input->post('parent_id'),
-				'group_id'			=> $group_id,
-				'site_id'			=> $this->input->post('site_id')
-			);
-
-            $this->extensions->call('category_submission_end', $cat_id, $data, $fields);
+            $this->extensions->call('category_save', $cat_id, $category_data);
         }
         //
         // -------------------------------------------
@@ -67,7 +56,7 @@ Edit ./system/expressionengine/controllers/cp/admin_content.php and find the fun
 **category_delete**    
 This hook is triggered when a category is deleted.
 
-Edit ./system/expressionengine/controllers/cp/admin_content.php and find the function category_delete(). Just *before* the line `$this->lang->loadfile('admin_content');` add this code: 
+Edit ./system/expressionengine/models/cp/category_model.php and find the function delete_category(). Just *before* the line `$this->db->where('cat_id', $cat_id);` add this code: 
 
         // -------------------------------------------
         //  'category_delete' hook
@@ -75,26 +64,30 @@ Edit ./system/expressionengine/controllers/cp/admin_content.php and find the fun
         //
         if ($this->extensions->active_hook('category_delete'))
         {
-            $this->extensions->call('category_delete', $cat_id);
+            $this->extensions->call('category_delete', array($cat_id));
         }
         //
         // -------------------------------------------   
 
-**category_reorder_end**    
+In the same file, find the function delete_category_group(). Add the same code as above just *before* the line $this->db->delete('category_groups', array('group_id' => $group_id)); 
+
+**category_reorder**    
 This hook is triggered when a category is reordered.
 
 Edit ./system/expressionengine/controllers/cp/admin_content.php and find the function change_category_order(). At the bottom of the function just *before* `$this->session->set_flashdata('message_success', lang('preference_updated'));` add this code:
 
         // -------------------------------------------
-        //  'category_reorder_end' hook
+        //  'category_reorder' hook
         //   - Do extra processing when categories are re-ordered
         //
-        if ($this->extensions->active_hook('category_reorder_end'))
+        if ($this->extensions->active_hook('category_reorder'))
         {
-            $this->extensions->call('category_reorder_end', $cat_id, $parent_id, $group_id);
+            $this->extensions->call('category_reorder_end', $cat_id);
         }
         //
         // -------------------------------------------
+
+In the same file, find the function _reorder_cats_alphabetically(). Within the foreach() loop just before the closing brace, add the same code as above. 
 
 #### Groups
 The groups defined by this plugin are ExpressionEngine Category Groups.
