@@ -7,11 +7,11 @@ Executed when one or more variables are deleted.
 #### Arguments
 **$data** (array) — an associative array defining a Stash variable.
 
-        // -------------------------------------
-        // 'stash_delete' hook
-        // -------------------------------------
-        if ($this->EE->extensions->active_hook('stash_delete') === TRUE)
-        {
+	// -------------------------------------
+	// 'stash_delete' hook
+	// -------------------------------------
+	if ($this->EE->extensions->active_hook('stash_delete') === TRUE)
+	{
             $this->EE->extensions->call('stash_delete', array(
                 'key_name'      => $key_name, // string/boolean
                 'key_label'     => $key_label, // string/boolean
@@ -19,7 +19,7 @@ Executed when one or more variables are deleted.
                 'session_id'    => $session_id, // string, may be 'site', '_global', 'user' or a session ID
                 'site_id'       => $site_id // integer
             ));
-        }
+	}
 
 
 ### stash_load_template_class
@@ -33,4 +33,3 @@ Allows substituting one's own template parsing class.
 	{
 	    $this->EE->TMPL = $this->EE->extensions->call('stash_load_template_class');
 	} 
-
