@@ -20,3 +20,17 @@ Executed when one or more variables are deleted.
                 'site_id'       => $site_id // integer
             ));
         }
+
+
+### stash_load_template_class
+
+Allows substituting one's own template parsing class.
+
+	// -------------------------------------
+	// 'stash_load_template_class' hook
+	// -------------------------------------
+	if ($this->EE->extensions->active_hook('stash_load_template_class') === TRUE)
+	{
+	    $this->EE->TMPL = $this->EE->extensions->call('stash_load_template_class');
+	} 
+
