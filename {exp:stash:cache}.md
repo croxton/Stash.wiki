@@ -1,4 +1,4 @@
-Cache the rendered output of an entire page, or an arbitrary region of a template. This will create a variable cached in the database linked to the current page URI. Note that this tag will not cache standard embeds (use stash embeds instead).
+Cache the rendered output of an entire page, or an arbitrary region of a template. This will create a variable cached in the database _linked to the current page URI_. Note that this tag will not cache standard embeds (use stash embeds instead).
 
     {exp:stash:cache bundle="my_blog"}
 
