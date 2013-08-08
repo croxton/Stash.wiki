@@ -1,4 +1,4 @@
-Cache the rendered output of an entire page, or an arbitrary region of a template. This will create a variable cached in the database linked to the current page URI - therefore, use this tag for _page-specific data_ rather than caching items that are used on every page. 
+Cache the rendered output of an entire page, or an arbitrary region of a template. This will create a variable cached in the database linked to the current page URI - therefore, use this tag for _URI-specific data_ rather than caching items that are used on every page. 
 
 Note that this tag will not cache standard embeds (use stash embeds instead).
 
