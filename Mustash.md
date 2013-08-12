@@ -11,6 +11,12 @@ Mustash is an ExpressionEngine control panel module for managing cached [Stash](
 * Web API with custom hooks
 * Configurable access permissions
 
+### Installation
+1. Install and configure [Stash](https://github.com/croxton/Stash/wiki/Installing-%26-upgrading) (version 2.3.8 or later is required)
+2. Upload the system/expressionengine/third_party/mustash folder to ./system/expressionengine/third_party/
+3. Upload the themes/third_party/mustash folder to ./themes/third_party/
+4. In the CP, navigate to Add-ons > Modules and click the 'Install' link for the Mustash module
+
 ### Using Mustash
 
 [[Managing variables]]    
