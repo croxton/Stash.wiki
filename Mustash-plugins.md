@@ -183,21 +183,8 @@ The groups defined by this plugin are Low Variable groups.
 
 #### Hooks
 
-**navee_clear_cache**    
+**navee_clear_cache** (requires Navee 2.2.8+)    
 Executed after a link is added, edited or deleted in a Navee navigation menu.
-
-This hook [doesn't exist yet](https://getsatisfaction.com/booyant/topics/please_add_an_extension_hook_for_clearcache), you need to add it yourself to the function _clearCache() in mcp.navee.php. 
-
-Just before the function returns TRUE add:
-
-        // ------------------------------------------- 
-        // 'navee_clear_cache' hook 
-        // - Do external cache-breaking 
-        // 
-        if ($this->EE->extensions->active_hook('navee_clear_cache')) 
-        { 
-            $this->EE->extensions->call('navee_clear_cache', $data); 
-        } 
 
 #### Groups
 The groups defined by this plugin are Navee menus.
