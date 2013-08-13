@@ -33,3 +33,5 @@ On the settings screen of Mustash:
 * Enter the license number you received when you purchased Mustash.
 * Determine which member groups can access Mustash by checking the appropriate checkboxes.
 * Check the Mustash plugins that you wish to use in your rules. Only activate plugins for modules that you actually have installed!
+
+![](https://raw.github.com/wiki/croxton/Stash/images/settings.png)
