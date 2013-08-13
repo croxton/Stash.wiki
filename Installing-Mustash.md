@@ -1,6 +1,6 @@
 ###Check Requirements
 
-Mustash requires ExpressionEngine 2.4+. Some [plugin](:https://github.com/croxton/Stash/wiki/Mustash-plugins) hooks require newer versions of ExpressionEngine, so please check that the plugins you want to use are supported by your version of EE.
+Mustash requires ExpressionEngine 2.4+. Some [plugin hooks](Mustash-plugins) require newer versions of ExpressionEngine, so please check that the plugins you want to use are supported by your version of EE.
 
 ###Install Stash
 
