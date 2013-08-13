@@ -35,3 +35,8 @@ On the settings screen of Mustash:
 * Check the Mustash plugins that you wish to use in your rules. Only activate plugins for modules that you actually have installed!
 
 ![](https://raw.github.com/wiki/croxton/Stash/images/settings.png)
+
+
+###Optional: setup static caching
+
+[Setup static caching](Static-cache-setup)
