@@ -13,7 +13,7 @@ Mustash is an ExpressionEngine control panel module for managing cached [Stash](
 
 ### Installation
 
-[[Installing-Mustash]]
+[[Installing Mustash]]
 
 ### Using Mustash
 
