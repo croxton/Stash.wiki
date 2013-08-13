@@ -1,3 +1,7 @@
+###Check Requirements
+
+Mustash requires ExpressionEngine 2.4+. Some [plugin](:https://github.com/croxton/Stash/wiki/Mustash-plugins) hooks require newer versions of ExpressionEngine, so please check that the plugins you want to use are supported by your version of EE.
+
 ###Install Stash
 
 * Install and configure [Stash](https://github.com/croxton/Stash/wiki/Installing-%26-upgrading) (version 2.3.8 or later is required)
@@ -27,6 +31,5 @@ For more information on CodeIgniter's encryption key see: "[Setting your Key](ht
 On the settings screen of Mustash:
 
 * Enter the license number you received when you purchased Mustash.
-* Determine which member groups can access Mustash by checking the appropriate checkboxes
-* Check one or more of the Mustash plugins that you wish to use in your rules
-
+* Determine which member groups can access Mustash by checking the appropriate checkboxes.
+* Check the Mustash plugins that you wish to use in your rules. Only activate plugins for modules that you actually have installed!
