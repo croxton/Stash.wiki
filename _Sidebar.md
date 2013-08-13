@@ -15,7 +15,8 @@
 * [[Terminology]] 
 * [[Techniques]] 
 
-**Using Mustash**    
+**Using Mustash**
+* [[Installing Mustash]]    
 * [[Mustash]]
 * [[Managing variables]]
 * [[Managing bundles]]
