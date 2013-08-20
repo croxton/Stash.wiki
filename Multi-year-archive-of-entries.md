@@ -1,1 +1,0 @@
-https://gist.github.com/croxton/6219973
