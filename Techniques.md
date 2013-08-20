@@ -3,6 +3,5 @@ A collection of techniques for solving specific problems in ExpressionEngine.
 [[Listing entries per category]]  
 [[NOT matching a pattern when filtering a list]]  
 [[Capturing pagination]]  
-[[Mapping custom fields to a common nomenclature]]
-
-(Multi-year archive of entries)[https://gist.github.com/croxton/6219973]
+[[Mapping custom fields to a common nomenclature]]    
+[Multi-year archive of entries](https://gist.github.com/croxton/6219973])
