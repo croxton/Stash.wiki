@@ -1,3 +1,17 @@
+When you have multiple channels with different field groups, but several duplicate fields. For example:
+
+### Channels:
+* products_bikes
+* products_skateboards
+* products_trikes
+
+### Fields:
+* bikes_summary
+* skateboards_summary
+* trikes_summary
+
+Map the duplicate fields so that they can be referenced with a common name:
+
     {!-- make a list of your channel prefixes --}
     {exp:stash:set_list name="channels"}
         {stash:channel}products_bikes{/stash:channel}
