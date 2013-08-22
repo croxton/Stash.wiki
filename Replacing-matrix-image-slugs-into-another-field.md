@@ -30,7 +30,7 @@ Replace {image_n} tags in a content field when capturing multiple entries as a l
 When pagination is required:
 
     {exp:stash:set_list name="blog_list" parse_tags="yes" parse_depth="2"}
-        {exp:channel:entries channel="blog" dynamic="no" limit="2" paginate="bottom" disable="categories|member_data"}
+        {exp:channel:entries channel="blog" limit="5" paginate="bottom"}
 
             {stash:title}{title}{/stash:title}     
             {stash:entry_date}{entry_date format="%F %j%S %Y"}{/stash:entry_date}
