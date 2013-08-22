@@ -1,6 +1,6 @@
 Replace {image_n} tags in a content field when capturing multiple entries as a list:
 
-    {exp:stash:set_list name="bloglist" parse_tags="yes" parse_depth="2"}
+    {exp:stash:set_list name="blog_list" parse_tags="yes" parse_depth="2"}
         {exp:channel:entries channel="blog" limit="5"}
 
             {stash:item_title}{title}{/stash:item_title}
@@ -17,6 +17,11 @@ Replace {image_n} tags in a content field when capturing multiple entries as a l
 
         {/exp:channel:entries}  
     {/exp:stash:set_list}
+
+    {exp:stash:get_list name="blog_list"}
+        <h1>{title} - Posted on {entry_date}</h1>
+        {body}
+    {/exp:stash:get_list}
 
 
 When pagination is required:
@@ -55,10 +60,9 @@ When pagination is required:
     {/exp:stash:set_list} 
 
 
-    {exp:stash:get_list name="blog_list" parse_vars="yes"}
+    {exp:stash:get_list name="blog_list"}
         <h1>{title} - Posted on {entry_date}</h1>
         {body}
-        <br clear="all">
     {/exp:stash:get_list}
 
  
