@@ -6,11 +6,14 @@ Replace {image_n} tags in a content field when capturing multiple entries as a l
             {stash:item_title}{title}{/stash:item_title}
             {stash:entry_date}{entry_date format="%F %j%S %Y"}{/stash:entry_date}
 
+            {!-- Tag pair for Matrix field named 'blog_images' --}           
             {blog_images}
                 {exp:stash:set name="image_{row_count}" type="snippet"}
                     <img src="{image_file:url}">
                 {/exp:stash:set}
             {/blog_images}
+
+            {!-- Parse body field at this stage in order to separately capture all the Matrix field images per entry --}
             {exp:stash:parse parse_vars="yes"}
                 {stash:item_body}{blog_body}{/stash:item_body}
             {/exp:stash:parse}
