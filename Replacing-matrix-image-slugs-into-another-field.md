@@ -62,13 +62,11 @@ When pagination is required:
         {/exp:channel:entries}  
     {/exp:stash:set_list} 
 
-
     {exp:stash:get_list name="blog_list"}
         <h1>{title} - Posted on {entry_date}</h1>
         {body}
     {/exp:stash:get_list}
 
- 
     {exp:stash:get_list name="pagination"}
          Page {current_page} of {total_pages} | {if previous_page}<a href="{previous_page}">Prev</a> | {/if} {pages}{if next_page} | <a href="{next_page}">Next</a>{/if}
     {/exp:stash:get_list}
