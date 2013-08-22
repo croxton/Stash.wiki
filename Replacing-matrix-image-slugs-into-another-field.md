@@ -70,6 +70,6 @@ When pagination is required:
 
  
     {exp:stash:get_list name="pagination"}
-         Page {current_page} of {total_pages} | {if previous_page}<a href="{previous_page}">Prev</a> |        {/if} {pages}{if next_page} | <a href="{next_page}">Next</a>{/if}
+         Page {current_page} of {total_pages} | {if previous_page}<a href="{previous_page}">Prev</a> | {/if} {pages}{if next_page} | <a href="{next_page}">Next</a>{/if}
     {/exp:stash:get_list}
     
