@@ -19,9 +19,9 @@ In the CP, navigate to Add-ons > Modules and click the 'Install' link for the Mu
 
 ###Create an Encryption Key
 
-Use a password generator to generate a strong key composed of random characters. Open your webroot index.php file, find the "CUSTOM CONFIG VALUES" section and enter your key as follows:
+Use a password generator to generate a strong key composed of random characters. Open your config.php file, and enter your key as follows:
 
-    $assign_to_config['encryption_key'] = 'my key'; 
+    $config['encryption_key'] = 'my key'; 
 
 For more information on CodeIgniter's encryption key see: "[Setting your Key](http://codeigniter.com/user_guide/libraries/encryption.html)"
 
