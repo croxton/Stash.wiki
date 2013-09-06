@@ -19,7 +19,7 @@ In the CP, navigate to Add-ons > Modules and click the 'Install' link for the Mu
 
 ###Create an Encryption Key
 
-Use a password generator to generate a strong key composed of random characters. Open your config.php file, and enter your key as follows:
+Use a password generator to generate a strong key composed of random characters. Open your ./system/expressionengine/config/config.php file, and enter your key as follows:
 
     $config['encryption_key'] = 'my key'; 
 
