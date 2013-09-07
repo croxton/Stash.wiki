@@ -98,7 +98,7 @@ Loads the primary viewModel, compiles and caches the rendered templates as a var
                     channel="projects"
                     status="open" 
                     disable="member_data|pagination|categories"
-                    dynamic="off"
+                    dynamic="no"
                 }
                     {stash:project_title}{title}{/stash:project_title}
                     {stash:project_url_title}{url_title}{/stash:project_url_title}
