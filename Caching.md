@@ -31,8 +31,8 @@
          {exp:channel:entries channel="jobs" limit="5"}			
             {stash:job_title}{title}{/stash:pg_title}			
             {stash:job_url}{url_title}{/stash:job_url}	
-            {/exp:channel:entries}
-         {/exp:stash:set_list}
+         {/exp:channel:entries}
+      {/exp:stash:set_list}
 
       {!-- Make the above a snippet or low variable and re-use --}
       {snippet:stash_set_jobs_list}
