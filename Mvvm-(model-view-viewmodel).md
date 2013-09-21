@@ -3,3 +3,4 @@ MVVM is a pattern designed to separate out the presentation of your data (e.g. t
 ### Resources
 http://expressionengine.stackexchange.com/questions/1675/stash-embeds-trying-to-be-dry/1749#1749    
 https://gist.github.com/croxton/3973821
+http://pixelfear.com/blog/stash-workflow
