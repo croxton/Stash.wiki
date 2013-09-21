@@ -18,7 +18,7 @@
 
 **Use layers:** use fragment-caching inside page-caching to allow for progressive cache rebuilds and avoid 'stampedes'. 
 
-### Caching fragments
+### Fragment caching
 
       {!-- save a list of 5 latest jobs for an hour --}
       {exp:stash:set_list 	
@@ -36,3 +36,25 @@
 
       {!-- Make the above a snippet or low variable and re-use --}
       {snippet:stash_set_jobs_list}
+
+### Page caching
+
+      {!-- templates/default_site/blog/index.html --}
+      {exp:stash:cache bundle="blog"}
+
+         {stash:embed:layouts:standard}
+
+         {!-- capture channel data for a single entry --}  
+         {exp:channel:entries channel="blog" limit="1"}       
+            {exp:stash:set}        
+               {stash:pg_title}{title}{/stash:pg_title}       
+               {stash:pg_intro}{cf_blog_intro}{/stash:pg_intro}        
+               {stash:pg_body}{cf_blog_body}{/stash:pg_body}     
+            {/exp:stash:set} 
+         {/exp:channel:entries}
+         
+         {!-- this will be escaped --}   
+         {stash:nocache}     
+            Hi, {screen_name}   
+         {/stash:nocache}
+      {/exp:stash:cache}
