@@ -39,7 +39,7 @@
 
 ### Page caching
 
-#### {exp:stash:cache}
+#### With {exp:stash:cache}
       {!-- templates/default_site/blog/index.html --}
       {exp:stash:cache bundle="blog"}
 
@@ -60,7 +60,7 @@
          {/stash:nocache}
       {/exp:stash:cache}
 
-#### {stash:embed}
+#### Or with {stash:embed}
 
       {!-- templates/default_site/blog/index.html --}
       {stash:embed  
