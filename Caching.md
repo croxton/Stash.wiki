@@ -17,3 +17,22 @@
 **Group like items:** use context and/or bundles to create groups of related cached items, so that they can be targetted for cache-breaking.
 
 **Use layers:** use fragment-caching inside page-caching to allow for progressive cache rebuilds and avoid 'stampedes'. 
+
+### Caching fragments
+
+      {!-- save a list of 5 latest jobs for an hour --}
+      {exp:stash:set_list 	
+         name="jobs"	
+         parse_tags="yes"	
+         save="yes"	
+         scope="site"	
+         refresh="60"	
+         replace="no"}	
+         {exp:channel:entries channel="jobs" limit="5"}			
+            {stash:job_title}{title}{/stash:pg_title}			
+            {stash:job_url}{url_title}{/stash:job_url}	
+            {/exp:channel:entries}
+         {/exp:stash:set_list}
+
+      {!-- Make the above a snippet or low variable and re-use --}
+      {snippet:stash_set_jobs_list}
