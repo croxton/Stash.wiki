@@ -10,7 +10,7 @@
 
 ### Cache planning 
 
-**Build for URI addressability:** as far as possible plan you site so that all interaction states are represented by a unique URI.
+**Build for URI addressability:** as far as possible plan your site so that all interaction states are represented by a unique URI.
 
 **Stay DRY:** separate out commonly used global page fragments into snippets, Low Variables or Stash embeds. Cache structured data, not marked-up data, so you can re-use the data with different markups.
 
