@@ -40,7 +40,7 @@ When you need to persist form values across pages, the `{exp:stash:bundle}` tag 
     <input name="orderby" value="{@:orderby}">
 
     {!-- if we have captured an array of values in a variable we can use {if IN()} --}
-    {exp:stash:get_bundle name="search_form" context="{segment_3}"}
+    {exp:stash:get_bundle name="form" context="{segment_3}"}
     <select>
         {exp:getchannels site_id="1"}
             <option value="{category}" {if '{category}' IN ({@:category})} selected="selected"{/if}>{channel_title}</option>
