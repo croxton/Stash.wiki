@@ -43,7 +43,7 @@ When you need to persist form values across pages, the `{exp:stash:bundle}` tag 
     {exp:stash:get_bundle name="form" context="{segment_3}"}
     <select name="category">
         {exp:categories channel="entries" style="linear"}
-            <option value="{category}" {if '{category}' IN ({@:category})} selected="selected"{/if}>{channel_title}</option>
+            <option value="{category_id}" {if '{category_id}' IN ({@:category})} selected="selected"{/if}>{channel_title}</option>
         {/exp:categories}
     </select>
     {/exp:stash:get_bundle}
