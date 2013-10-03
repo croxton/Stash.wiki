@@ -1,4 +1,4 @@
-### What to cache
+### Do cache
 **Global fragments:** rendered partials, such as navigational elements, footers, sidebars and other	reusable, globally visible page elements (scope="site").
 
 **Addressable pages:** the unique output of individual pages in your site, where the URI alone is sufficient to generate all possible interaction states ("[URI addressability](http://www.w3.org/2001/tag/doc/whenToUseGet.html)").
