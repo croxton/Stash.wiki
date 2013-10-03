@@ -6,3 +6,4 @@ A collection of techniques for solving specific problems in ExpressionEngine.
 [[Mapping custom fields to a common nomenclature]]    
 [Multi-year archive of entries](https://gist.github.com/croxton/6219973)    
 [[Replacing matrix image slugs into another field]]
+[[Visited page history]]
