@@ -129,7 +129,7 @@ Read the template file and cache it to the database. When output to the template
 #### parse_stage="both"
 Parse the template before caching AND after it is retrieved. This can be very useful when enclosing regions of your template with `{stash:nocache}{/stash:nocache}`. On SET the template code inside {stash:nocache} will not be parsed, but everything else will. On GET it will be parsed. This provides a way to partially cache some of your template code while leaving other areas dynamic.
 
-### Partial caching
+### Caching embeds and escaping regions
 
 The following is an example of pre-rendering a full page template but escaping the navigation so it remains dynamic.
 
