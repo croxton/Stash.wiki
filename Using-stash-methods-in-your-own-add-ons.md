@@ -10,7 +10,7 @@
     // get a variable
     $var = Stash::get('my_var');
 
-    // get a variable passing the name, value, type and scope as arguments
+    // get a variable passing the name, type and scope as arguments
     $name  = 'my_var';
     $type  = 'snippet';
     $scope = 'user';
@@ -28,7 +28,7 @@
     // set a variable
     $var = Stash::set('my_var', 'value');
 
-    // set a variable passing the name, type and scope as arguments
+    // set a variable passing the name, value, type and scope as arguments
     $name  = 'my_var';
     $value = 'value';
     $type  = 'snippet';
