@@ -41,3 +41,7 @@
         'scope' => 'site'
     );
     $var = Stash::set($params, $value);
+
+## Parse a template
+
+    Stash::parse($params, $template);
