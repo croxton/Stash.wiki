@@ -38,7 +38,6 @@
     // set a variable, passing parameters as an array
     $params = array(
         'name'  => 'My_var',
-        'value' => 'value',
         'scope' => 'site'
     );
-    $var = Stash::set($params);
+    $var = Stash::set($params, $value);
