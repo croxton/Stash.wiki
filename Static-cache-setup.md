@@ -35,11 +35,11 @@ Follow these steps to setup static caching:
     RewriteCond $1 ^(index.php/)*(.*)(/*)$
 
     # Check if cached index.html exists
-    RewriteCond %{DOCUMENT_ROOT}/[static_cache_dir]/[site_id]/$2/index.html (.*\.(.*))$
+    RewriteCond %{DOCUMENT_ROOT}/static_cache/[site_id]/$2/index.html (.*\.(.*))$
     RewriteCond %1 -f
 
     # Rewrite to the cached page
-    RewriteRule ^(index.php/*)*(.*)(/*) /[static_cache_dir]/[site_id]/$2/index.%2 [L]
+    RewriteRule ^(index.php/*)*(.*)(/*) /static_cache/[site_id]/$2/index.%2 [L]
 
     # END STASH STATIC CACHE RULES
     #################################################################################
