@@ -19,21 +19,27 @@ Follow these steps to setup static caching:
     #################################################################################
     # START STASH STATIC CACHE
 
-    # Exclude POST requests
-    RewriteCond %{REQUEST_METHOD} !=POST
+    # Exclude image files
+    RewriteCond $1 !\.(gif|jpe?g|png|ico)$ [NC]
 
-    # Exclude CSS/ACT EE URLs
-    RewriteCond %{QUERY_STRING} !^(css|ACT|URL)
+    # We only want GET requests
+    RewriteCond %{REQUEST_METHOD} GET
+
+    # Exclude CSS/ACT EE URLs and 'preview'
+    RewriteCond %{QUERY_STRING} !^(css|ACT|URL|preview)
+
+    # Uncomment this if you want to disable static caching for logged-in users
+    #RewriteCond %{HTTP_COOKIE} !exp_sessionid [NC]
 
     # Remove index.php from conditions
     RewriteCond $1 ^(index.php/)*(.*)(/*)$
 
     # Check if cached index.html exists
-    RewriteCond /path/to/static_cache/[site_id]/$2/index.html (.*\.(.*))$
+    RewriteCond %{DOCUMENT_ROOT}/[site_id]/$2/index.html (.*\.(.*))$
     RewriteCond %1 -f
 
     # Rewrite to the cached page
-    RewriteRule ^(index.php/*)*(.*)(/*) http://www.my-site.com/static_cache/[site_id]/$2/index.%2 [L]
+    RewriteRule ^(index.php/*)*(.*)(/*) /static_cache/[site_id]/$2/index.%2 [L]
 
     # END STASH STATIC CACHE RULES
     #################################################################################
