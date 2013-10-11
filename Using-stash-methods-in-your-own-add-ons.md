@@ -45,3 +45,19 @@
 ## Parse a template
 
     Stash::parse($params, $template);
+
+## Unset / destroy
+
+    // unset a variable, passing the name, type and scope as arguments
+    Stash::destroy($name, $type, $scope);
+
+   // pass parameters as an array
+   Stash::destroy($params);
+
+## Retrieve a list 
+
+   // retrieve a list as an array, passing the name, type and scope as arguments
+   $list = Stash::rebuild_list($name, $type, $scope);
+
+   // retrieve a list as an array, passing parameters as an array
+   $list = Stash::rebuild_list($params);
