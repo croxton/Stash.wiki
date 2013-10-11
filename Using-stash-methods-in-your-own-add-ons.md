@@ -54,7 +54,7 @@
     // pass parameters as an array
     Stash::destroy($params);
 
-## Retrieve a list 
+## Get a list
 
     // retrieve a list as an array, passing the name, type and scope as arguments
     $list = Stash::rebuild_list($name, $type, $scope);
