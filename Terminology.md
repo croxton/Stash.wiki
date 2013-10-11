@@ -47,13 +47,17 @@ This is the default bundle for all variables captured by the `{exp:stash:static}
 
 ### Process
 
-#### process="static"
-
-#### process="start"
+#### process="start" (embeds only)
+Embed a template before any other variables and tags in your template are parsed.
 
 #### process="inline"
+Embed a template or get a variable/list in the natural parse order of the template (like a {exp:tag})
 
 #### process="end"
+Embed a template or or get a variable/list at the end of template parsing after other tags and variables have been parsed.
+
+#### process="static" (embeds only)
+Cache a template as a static file.
 
 ### Parse stage
 
