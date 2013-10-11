@@ -61,7 +61,7 @@ Embed a template or or get a variable/list at the end of template parsing after 
 #### process="static" (embeds only)
 Cache a template as a static file.
 
-###parse_stage
+###Parse stage
 
 When to parse the template: parse and cached, or cache then parsed on retrieval, or do both (default="get").
 
