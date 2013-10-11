@@ -59,10 +59,18 @@ Embed a template or or get a variable/list at the end of template parsing after 
 #### process="static" (embeds only)
 Cache a template as a static file.
 
-### Parse stage
+###parse_stage = [ set | get | both ]
 
-#### parse_stage="set"
+When to parse the template: parse and cached, or cache then parsed on retrieval, or do both (default="get").
 
-#### parse_stage="get"
+####parse_stage="set"
 
-#### parse_stage="both"
+Parse the template the first time it is read from the file, and cache the rendered result. Subsequent retrievals will return the cached template from the database and not the original template file (unless replace="yes" or stash_file_sync = true).
+
+####parse_stage="get"
+
+Read the template file and cache it to the database. When output to the template on the first and subsequent retrievals the template will be parsed. This is similar to how EE templates work.
+
+####parse_stage="both"
+
+Parse the template before caching AND after it is retrieved. This can be very useful when enclosing regions of your template with {stash:nocache}{/stash:nocache}. On SET the template code inside {stash:nocache} will not be parsed, but everything else will. On GET it will be parsed. This provides a way to partially cache some of your template code while leaving other areas dynamic.
