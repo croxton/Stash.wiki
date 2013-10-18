@@ -2,7 +2,7 @@ Follow these steps to setup static caching:
 
 1. Create a cache directory (e.g. 'static_cache') in your <strong>public webroot</strong> and CHMOD to 777 (or CHOWN to the user PHP runs as).</li>
 
-2. Set `stash_static_basepath` to the **full path** of your newly created cache directory in your config. Stash will read and write to this directory so be **very** careful to specify the correct path, especially if your PHP installation can write anywhere in your filesystem (e.g. MAMP).
+2. Set `stash_static_basepath` to the **full path** of your newly created cache directory in your config. Stash will read and write to this directory so **be very careful** to specify the correct path, especially if your PHP installation can write anywhere in your filesystem (e.g. MAMP).
 
 3. Set `stash_static_url` to the absolute or root-relative URL of the cache directory in your config.
 
