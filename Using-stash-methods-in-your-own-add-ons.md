@@ -26,21 +26,21 @@
 ## Setting variables
 
     // set a variable
-    $var = Stash::set('my_var', 'value');
+    Stash::set('my_var', 'value');
 
     // set a variable passing the name, value, type and scope as arguments
     $name  = 'my_var';
     $value = 'value';
     $type  = 'snippet';
     $scope = 'user';
-    $var = Stash::set($name, $value, $type, $scope);
+    Stash::set($name, $value, $type, $scope);
 
     // set a variable, passing parameters as the 1st arg, value as 2nd arg
     $params = array(
         'name'  => 'My_var',
         'scope' => 'site'
     );
-    $var = Stash::set($params, $value);
+    Stash::set($params, $value);
 
 ## Parse a template
 
