@@ -35,7 +35,7 @@
     $scope = 'user';
     $var = Stash::set($name, $value, $type, $scope);
 
-    // set a variable, passing parameters as an array as the 1st arg, value as 2nd arg
+    // set a variable, passing parameters as the 1st arg, value as 2nd arg
     $params = array(
         'name'  => 'My_var',
         'scope' => 'site'
