@@ -171,7 +171,7 @@ The `{paginate}{/paginate}` tag pair can optionally be prefixed, if using `prefi
             <li><a href="#" data-marker="{url_title}">{title}</a></li>
         {/exp:stash:get_list}
     </ul>
-    <ul class="modal-c">
+    <ul class="col-c">
         {exp:stash:get_list name="my_list" orderby="title" sort="asc" offset="2/3"}
             <li><a href="#" data-marker="{url_title}">{title}</a></li>
         {/exp:stash:get_list}
