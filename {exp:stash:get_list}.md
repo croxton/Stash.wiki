@@ -25,7 +25,7 @@ Shuffle one or more named columns of the list, e.g. `orderby="random:title,image
 The sort order, either ascending (asc) or descending (desc) (optional, default is "asc").
 
 ### sort_type = [ string | numeric | lowercase ]
-The data type of the column you are ordering by, either 'string' or 'numeric' (optional, default is "string").
+The data type of the column you are ordering by, either 'string',  'numeric' or 'lowercase' (optional, default is "string").
 
 #### Multiple orders and sorts
 
