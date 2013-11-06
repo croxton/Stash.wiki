@@ -48,7 +48,7 @@ Match a column in the list against a regular expression. Only rows in the list t
 ### against = [ list column ]
 Column to match against. If against is not specified or is not a valid list column, `match="#regex#"` will be applied to the whole string return by get_list.
 
-### unique = [ yes | no ]
+### unique = [ yes | no | list column ]
 Remove duplicate list rows (optional, default is 'no')
 
 ### process = [ inline | end ]
