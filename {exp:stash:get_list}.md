@@ -24,11 +24,19 @@ Shuffle one or more named columns of the list, e.g. `orderby="random:title,image
 ### sort = [ asc | desc ]
 The sort order, either ascending (asc) or descending (desc) (optional, default is "asc").
 
-### sort_type = [ string | integer ]
-The data type of the column you are ordering by, either 'string' or 'integer' (optional, default is "string").
+### sort_type = [ string | numeric | lowercase ]
+The data type of the column you are ordering by, either 'string' or 'numeric' (optional, default is "string").
+
+#### Multiple orders and sorts
+
+The `orderby=`, `sort=` and `sort_type=` parameters can accept multiple values using the pipe character. This allows you to have multiple levels of ordering and then specify the sort rules for those levels.
+
+For example, if you wish to order by screen_name alphabetically and then have the most recent entries first, you would use the following parameters:
+
+    orderby="screen_name|date" sort="asc|desc" sort_type="string|numeric"
 
 ### offset = [ _int_ | _fraction_ ]
-Offset from 0. Pass a fraction, e.g. `1/3`  to offset from a fraction of the absolute count 
+Offset from 0. Pass a fraction, e.g. `1/3` to offset from a fraction of the absolute count 
 (default is 0).
 
 ### limit = [ _int_ | _fraction_]
