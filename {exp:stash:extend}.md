@@ -6,7 +6,7 @@ Can be used as a single tag, passing parameters to the embed in the form `stash:
 
 Or as a tag pair, appending a 4th tagpart to the tag, variables can be passed to the injected embed via `{stash:var}...{/stash:var}` tag pairs:
 
-    {exp:stash:extend:block name="content"}
+    {exp:stash:extend:block name="content" with="views:my_embed"}
         {stash:my_var}value{/stash:my_var}
     {/exp:stash:extend:block}
 
