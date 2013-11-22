@@ -51,6 +51,7 @@
 * [[{exp:stash:flush_cache}]]   
 * [[{exp:stash:bundle}]]   
 * [[{stash:embed}]]   
+* [[{exp:stash:extend}]]  
 * [[{exp:stash:parse}]]   
 * [[{exp:stash:cache}]]   
 * [[{exp:stash:static}]]   
