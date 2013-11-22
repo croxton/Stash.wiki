@@ -22,3 +22,29 @@ The Stash embed you wish to inject into the variable or block.
 ### stash:my_variable="value"
 
 Pass variables to the injected Stash embed as parameters in the form `stash:my_variable="value"`
+
+
+## Example
+
+#### /stash_templates/views/wrapper.html (the wrapper view)
+
+    {exp:stash:block name="content"}
+        {!-- default content --}
+        <h1 class="entry-title">{stash:title}</h1>
+        {stash:body}
+    {/exp:stash:block}
+
+#### /stash_templates/views/_2col.html (a partial view)
+
+    <aside>
+        {stash:aside_title}
+    </aside>
+
+    <div class="bodycopy">
+        Body copy
+    </div>
+
+#### /templates/default_site/site/index.html (the viewModel)
+
+    {exp:stash:extend name="content" with="views:_2col" stash:aside_title="Sidebar"}
+  
