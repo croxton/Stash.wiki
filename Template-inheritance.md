@@ -88,7 +88,7 @@ Loads the primary viewModel, compiles and caches the rendered templates as a var
         {case value=""}
 
             {!-- load the project_list layout into the pg_content block --}
-            {exp:stash:set name="pg_content"}{exp:stash:embed:partials:project_list}{/exp:stash:set}
+            {exp:stash:extend name="pg_content" with="partials:project_list"}
 
             {exp:stash:set_list 
                 name="projects" 
@@ -110,7 +110,7 @@ Loads the primary viewModel, compiles and caches the rendered templates as a var
         {case default="yes"}
 
             {!-- load the project_detail layout into the pg_content block --}
-            {exp:stash:set name="pg_content"}{exp:stash:embed:partials:project_detail}{/exp:stash:set}
+            {exp:stash:extend name="pg_content" with="partials:project_detail"}
 
             {!-- get project data --}
             {exp:channel:entries 
