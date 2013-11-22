@@ -9,3 +9,13 @@ Or as a tag pair, appending a 4th tagpart to the tag:
     {exp:stash:extend:block name="content"}
         {stash:my_var}value{/stash:my_var}
     {/exp:stash:extend:block}
+
+
+## Parameters
+
+### with = [ _string_ ]
+The name of the native Stash variable or block that you want to extend
+
+### stash:my_variable="value"
+
+Pass variables to the injected Stash embed as parameters in the form `stash:my_variable="value"`
