@@ -17,7 +17,7 @@ Or alternatively as a tag pair, appending a 4th tagpart to the tag, variables ca
 The name of the native Stash variable or block that you want to extend.
 
 ### context = [ _string_ ]
-The context of the Stash variable you are extending.
+The context of the Stash variable or block you are extending.
 
 ### with = [ _string_ ]
 The Stash embed you wish to inject into the variable or block. 
