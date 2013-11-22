@@ -10,7 +10,7 @@
         $assign_to_config['stash_file_sync'] = TRUE; // set to FALSE for production
         $assign_to_config['stash_file_extensions'] = array('html', 'md', 'css', 'js', 'rss', 'xml');
         $assign_to_config['stash_static_basepath'] = '/path/to/static_cache/';
-        $assign_to_config['stash_static_url'] = 'http://my_website.com/static_cache/';
+        $assign_to_config['stash_static_url'] = '/static_cache/'; // should be a relative url
         $assign_to_config['stash_static_cache_enabled'] = FALSE; // set to TRUE to enable static caching
         $assign_to_config['stash_cookie'] = 'stashid'; // the stash cookie name
         $assign_to_config['stash_cookie_expire'] = 0; // seconds - 0 means expire at end of session
