@@ -13,8 +13,11 @@ Or as a tag pair, appending a 4th tagpart to the tag, variables can be passed to
 
 ## Parameters
 
-### with = [ _string_ ]
+### name = [ _string_ ]
 The name of the native Stash variable or block that you want to extend
+
+### with = [ _string_ ]
+The Stash embed you wish to inject into the variable or block. 
 
 ### stash:my_variable="value"
 
