@@ -50,6 +50,7 @@ Pass variables to the injected Stash embed as parameters in the form `stash:my_v
 #### /templates/default_site/site/index.html (the viewModel)
 
 Inject the `view:_2_col` template into the `content` block, replacing the default content and setting a value for the `aside_title` placeholder in the injected template:
-
+    
+    {stash:embed:views:wrapper}
     {exp:stash:extend name="content" with="views:_2col" stash:aside_title="Sidebar"}
   
