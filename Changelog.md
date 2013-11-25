@@ -3,4 +3,4 @@
 
 Features
 
-* Added `{exp:stash:extend}` tag for injecting stash embeds into variables abd blocks
+* Added `{exp:stash:extend}` tag for injecting stash embeds into variables abd blocks.
