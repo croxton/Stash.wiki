@@ -4,6 +4,7 @@
 
 * [[Installing & upgrading]]
 * [[Static cache setup]]    
+* [[Changelog]]
 
 **Using Stash**
 * [[Variables]]     
