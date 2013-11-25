@@ -1,4 +1,4 @@
-### 2.4.7
+## 2.4.7
 **Released on Nov 22, 2013**
 
 Features
