@@ -7,7 +7,7 @@
 
 ### ee() vs $this->EE
 
-When you use Stash methods in your own add-on you should call them _statically_. When you do so the scope of `$this` is in your **calling** class, hence if you declare an instance of EE as a property of your own class that's actually what Stash will use when it calls various ExpressionEngine class methods. Currently for backwards compatibility Stash accesses the EE object instance via `$this->EE`, therefore you should instantiate EE like this in your own class to avoid errors:
+When you use Stash methods in your own add-on you should call them _statically_. When you do so the scope of `$this` when referenced in the Stash object instance is **in the calling class**. Hence, if you declare an instance of EE as a property of your own class that's actually what Stash will use when it calls various ExpressionEngine class methods. Currently for backwards compatibility Stash accesses the EE object instance via `$this->EE`, therefore you should instantiate EE like this in your own class to avoid errors:
 
     $this->EE = get_instance();
 
