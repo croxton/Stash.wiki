@@ -12,6 +12,14 @@ Features
 
 * Added multi-sort capability to `{exp:stash:get_list}` (@gdmac)
 
+## 2.4.5
+**Released on Oct 24, 2013**
+
+Bug fixes
+
+* Fixed [#70](https://github.com/croxton/Stash/issues/70)
+* Add more robust NULL value handling to set/get/append/prepend lists
+
 ## 2.4.4
 **Released on Oct 18, 2013**
 
