@@ -12,7 +12,7 @@ Features
 
 * Added multi-sort capability to `{exp:stash:get_list}` (@gdmac)
 
-# 2.4.4
+## 2.4.4
 **Released on Oct 18, 2013**
 
 Features
@@ -23,7 +23,7 @@ Features
 
 * DevDemon Updater compatibility
 
-# 2.4.3
+## 2.4.3
 **Released on Oct 11, 2013**
 
 Bug fixes
