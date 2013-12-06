@@ -80,6 +80,18 @@ Read the template file and cache it to the database. When output to the template
 #### `parse_stage="both"`
 Parse the template before caching AND after it is retrieved. This can be very useful when enclosing regions of your template with `{stash:nocache}{/stash:nocache}`. On SET the template code inside {stash:nocache} will not be parsed, but everything else will. On GET it will be parsed. This provides a way to partially cache some of your template code while leaving other areas dynamic.
 
+### parse_tags = [ yes | no ]
+Do you want to parse any tags (modules or plugins) contained inside the stash tag pair (optional, default is 'yes')
+
+### parse_vars = [ yes | no ]
+Parse variables inside the template? (optional, default is 'yes', IF parse_tags is 'yes')
+
+### parse_conditionals = [ yes | no ]
+Parse if/else conditionals inside the variable? (optional, default is 'yes')
+
+### parse = [ yes | no ]
+Set the value of `parse_tags`, `parse_vars` and `parse_conditionals` with one parameter (optional, default is 'yes')
+
 ### parse_depth = [ _int_ ]
 How many passes of the template to make by the parser? (default is 4)
 
