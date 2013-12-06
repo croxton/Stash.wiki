@@ -4,3 +4,16 @@
 Features
 
 * Added `{exp:stash:extend}` tag for injecting stash embeds into variables and blocks.
+
+# 2.4.4
+**Released on Oct 18, 2013**
+
+Features
+
+* Added `parse="yes|no"` parameter for Stash embeds. This sets `parse_tags`, `parse_vars` and `parse_conditionals` in one go.
+
+* Added `{exp:stash:is_empty}`
+
+Bug fixes
+
+* 
