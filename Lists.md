@@ -47,7 +47,7 @@ Alternatively, we can capture the list by wrapping around `{exp:stash:set_list}`
     {!-- retrieve the list --}
     {exp:stash:get_list name="my_list"}
         <div class="{switch='row|rowAlt'}">
-            <h1>{item_title} (item {count} of {absolute_count})</h1>
+            <h1>{item_title} (item {count} of {absolute_results})</h1>
             {if item_summary}<p>{item_summary}</p>{/if}
             {item_copy}
         </div>
@@ -75,11 +75,11 @@ Nested lists can be used to capture content from nested looping tags such as Pla
 
     {exp:stash:get_list name="my_list"}
         <div class="{switch='row|rowAlt'}">
-            <h1>{item_title} (item {count} of {absolute_count})</h1>
+            <h1>{item_title} (item {count} of {absolute_results})</h1>
 
             {exp:stash:get_list:nested name="related_entries" context="{item_entry_id}" prefix="nested"}
                 <div class="{nested:switch='row|rowAlt'}">
-                    {related_title} (Related item {nested:count} of {nested:absolute_count})
+                    {related_title} (Related item {nested:count} of {nested:absolute_results})
                 </div>
             {/exp:stash:get_list:nested}
 
