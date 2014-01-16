@@ -10,7 +10,7 @@ Returns 1 or 0 depending on whether a variable is empty or not. Useful for condi
 		{my_variable}								
 	{/if}
 
-	{!-- Check *any* string or variable is not empty: --}
+	{!-- Check *any* string or variable is empty: --}
 	{if {exp:stash:is_empty:string}{my_string}{/exp:stash:is_empty:string}}
 		Yes! 'my_string' is empty
 	{/if}
