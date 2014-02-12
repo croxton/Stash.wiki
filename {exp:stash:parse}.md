@@ -33,9 +33,3 @@ Prefix for common tag variables such as `{if no_results}...{/if}` for use in any
 			{if my_prefix:no_results}no results{/if}
 		{/exp:channel:entries}
 	{/exp:stash:set}
-
-### prefix = [ _string_ ]
-Prefix to use in place of 'stash' in `{stash:nocache}` pairs, e.g. `{my_prefix:nocache}`.
-
-## Escaping content from parsing
-Surround content you *don't* want to be parsed with `{stash:nocache}...{/stash:nocache}`. Use the `prefix=""` parameter to namespace your escaped regions if your tag is nested within other Stash tags or Stash embeds.
