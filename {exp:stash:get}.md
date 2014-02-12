@@ -88,7 +88,7 @@ Let's say you have a search form and you need to register a form field value and
 	
 	{exp:stash:get name="my_form_field_name" type="snippet" dynamic="yes" save="yes" refresh="30"}
 	
-In an embedded template we have a {exp:channel:entries} tag producing a paginated listing of entries:
+In an embedded template we have a `{exp:channel:entries}` tag producing a paginated listing of entries:
 
 	{exp:channel:entries search:custom_field="{my_form_field_name}" disable="member_data|pagination|categories"}
 		...
