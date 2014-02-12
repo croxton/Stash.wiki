@@ -24,7 +24,7 @@ Features
 * {stash:nocache} now works *inside* snippets that are inside stash embeds, and this behaviour is recursive.
 
 Bug fixes
-* Fixed #80
+* Fixed [#80](https://github.com/croxton/Stash/issues/80)
 
 ## 2.4.7
 **Released on Nov 22, 2013**
