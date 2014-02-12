@@ -4,7 +4,7 @@
 Features
 
 * Added `unprefix=""` parameter that can be used to protect common variables like `no_results` and `count` used by tags wrapped by stash:set, stash:parse. 
-* The `prefix=""` parameter can now be used to specify an alternative string to 'stash' in `{stash:nocache}` tags, e.g. `{prefix:nocache}`, so that escaped regions can be namespaced to their parent tag. 
+* The `prefix=""` parameter can now be used to specify an alternative string to 'stash' in `{stash:nocache}` tags, e.g. `{my_prefix:nocache}`, so that escaped regions can be namespaced to their parent tag. 
 
 Bug fixes
 
