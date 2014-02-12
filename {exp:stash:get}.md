@@ -84,11 +84,12 @@ Return only part of the string designated by the first capture group in a regula
 	{exp:stash:get name="title"}
 	
 ### Advanced	
-	Let's say you have a search form and you need to register a form field value and persist it across page views:
+Let's say you have a search form and you need to register a form field value and persist it across page views:
 	
 	{exp:stash:get name="my_form_field_name" type="snippet" dynamic="yes" save="yes" refresh="30"}
 	
-	In an embedded template we have a {exp:channel:entries} tag producing a paginated listing of entries:
+In an embedded template we have a {exp:channel:entries} tag producing a paginated listing of entries:
+
 	{exp:channel:entries search:custom_field="{my_form_field_name}" disable="member_data|pagination|categories"}
 		...
 	{/exp:channel:entries}
