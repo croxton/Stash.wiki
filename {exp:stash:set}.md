@@ -46,6 +46,9 @@ Assign the variable to a named [Bundle](Terminology#bundle). If your bundle does
 Do you want to store the variable in the database so that it persists across page loads?
 Note that you should never save user data that is sensitive (optional, default is 'no')
 
+#### Escaping content from caching
+Surround content you *don't* want to cache with `{stash:nocache}...{/stash:nocache}`.
+
 ### refresh = [ _int_ ]
 The number of minutes to store the variable (optional, default is 1440 - or one day)
 
@@ -97,6 +100,9 @@ Prefix for common tag variables `{if no_results}...{/if}` for use in any *nested
 			{if my_prefix:no_results}no results{/if}
 		{/exp:channel:entries}
 	{/exp:stash:set}
+
+### prefix = [ _string_ ]
+Prefix to use in place of 'stash' in `{stash:nocache}` pairs.
 
 ## Examples
 
