@@ -11,7 +11,7 @@ Bug fixes
 * Improvements to `{stash:nocache}` handling, that arose from this thread: http://devot-ee.com/add-ons/support/stash/viewthread/12439
 
 Deprecated
-* `no_results_prefix` for stash:set
+* `no_results_prefix=""` for stash:set. Use `unprefix=""` instead.
 
 ## 2.4.8
 **Released on Jan 16, 2014**
