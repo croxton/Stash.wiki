@@ -57,3 +57,6 @@ Cache the tagdata without parsing it. When output to the template on the first a
 
 #### `parse_stage="both"`
 Parse the tagdata before caching AND after it is retrieved. This can be very useful when enclosing regions of your template with `{stash:nocache}{/stash:nocache}`. On SET the template code inside {stash:nocache} will not be parsed, but everything else will. On GET it will be parsed. This provides a way to partially cache some of your template code while leaving other areas dynamic. Note that this option is disabled when processing the cache as a static file (`process="static"`)
+
+### prefix = [ _string_ ]
+Prefix to use in place of 'stash' in `{stash:nocache}` pairs.
