@@ -1,3 +1,31 @@
+## 2.4.9
+**Released on Feb 12, 2014**
+
+Features
+
+* Added unprefix parameter that can be used to protect common variables like `no_results` and `count` used by tags wrapped by stash:set, stash:parse. 
+* Prefix parameter can now be used to specify an alternative string to 'stash' in `{stash:nocache}` tags, e.g. `{prefix:nocache}`, so that escaped regions can be namespaced to their parent tag. 
+
+Bug fixes
+
+* Improvements to {stash:nocache} handling, that arose from this thread: http://devot-ee.com/add-ons/support/stash/viewthread/12439
+
+Deprecated
+* no_results_prefix for stash:set
+
+## 2.4.8
+**Released on Jan 16, 2014**
+
+Features
+
+* List_count() now supports the same filtering parameters as get_list.
+* When using the `prefix="x"` parameter with get_list, only prefixed variables will now be parsed by default, unless `require_prefix="n"`
+* Removed dependency on iconv for transliteration of embed file names to ascii, because it is unreliable across environments; now filenames must be alphanumeric, - or _
+* {stash:nocache} now works *inside* snippets that are inside stash embeds, and this behaviour is recursive.
+
+Bug fixes
+* Fixed #80
+
 ## 2.4.7
 **Released on Nov 22, 2013**
 
