@@ -90,7 +90,7 @@ The value is appended to the existing variable. (optional, default is 'no'). Equ
 The value is prepended to the existing variable. (optional, default is 'no'). Equivalent to using [[{exp:stash:prepend}]]
 
 ### unprefix = [ _string_ ]
-Prefix for common tag variables `{if no_results}...{/if}` for use in any *nested* tags:
+Prefix for common tag variables such as `{if no_results}...{/if}` for use in any *nested* tags:
 
 	{exp:stash:set name="content" unprefix="my_prefix" parse_tags="yes" output="yes"}
 		{exp:channel:entries channel="blog" dynamic="no"}
