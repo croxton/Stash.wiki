@@ -99,7 +99,7 @@ Prefix for common tag variables `{if no_results}...{/if}` for use in any *nested
 	{/exp:stash:set}
 
 ### prefix = [ _string_ ]
-Prefix to use in place of 'stash' in `{stash:nocache}` pairs.
+Prefix to use in place of 'stash' in `{stash:nocache}` pairs, e.g. `{my_prefix:nocache}`.
 
 ## Escaping content from caching
 When parsing and saving, surround content you *don't* want to be cached with `{stash:nocache}...{/stash:nocache}`. Use the `prefix=""` parameter to namespace your escaped regions if your tag is nested within other Stash tags or Stash embeds.
