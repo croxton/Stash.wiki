@@ -89,10 +89,10 @@ The value is appended to the existing variable. (optional, default is 'no'). Equ
 ### prepend = [ yes | no ]
 The value is prepended to the existing variable. (optional, default is 'no'). Equivalent to using [[{exp:stash:prepend}]]
 
-### no_results_prefix = [ _string_ ]
-Prefix for `{if no_results}...{/if}` for use in any *nested* tags:
+### unprefix = [ _string_ ]
+Prefix for common tag variables `{if no_results}...{/if}` for use in any *nested* tags:
 
-	{exp:stash:set name="content" no_results_prefix="my_prefix" parse_tags="yes" output="yes"}
+	{exp:stash:set name="content" unprefix="my_prefix" parse_tags="yes" output="yes"}
 		{exp:channel:entries channel="blog" dynamic="no"}
 			{if my_prefix:no_results}no results{/if}
 		{/exp:channel:entries}
