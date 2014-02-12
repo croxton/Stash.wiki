@@ -24,3 +24,18 @@ Determines the order in which the enclosed tagadata is parsed when using process
 
 ### parse_depth = [ _int_ ]
 How many passes of the enclosed tagdata to make by the parser? (default is 3)
+
+### unprefix = [ _string_ ]
+Prefix for common tag variables such as `{if no_results}...{/if}` for use in any *nested* tags:
+
+	{exp:stash:parse unprefix="my_prefix"}
+		{exp:channel:entries channel="blog" dynamic="no"}
+			{if my_prefix:no_results}no results{/if}
+		{/exp:channel:entries}
+	{/exp:stash:set}
+
+### prefix = [ _string_ ]
+Prefix to use in place of 'stash' in `{stash:nocache}` pairs, e.g. `{my_prefix:nocache}`.
+
+## Escaping content from parsing
+Surround content you *don't* want to be parsed with `{stash:nocache}...{/stash:nocache}`. Use the `prefix=""` parameter to namespace your escaped regions if your tag is nested within other Stash tags or Stash embeds.
