@@ -1,3 +1,13 @@
+## 2.5.0
+**Released Feb 21, 2014**
+
+Features
+* Added `{exp:stash:join_lists}` tag for creating unions of two or more lists.
+* Added `compress` parameter for removing whitespace *between* html tags separated by linebreaks. Specifically for closing up space between `<li>` when using inline-block grids, but compressing html also yields a small performance benefit. Can be used by all set/get Stash tags.
+
+Bug fixes
+* Added `prefix` as a permitted parameter for exp:stash:cache and exp:stash:parse tags.
+
 ## 2.4.9
 **Released on Feb 12, 2014**
 
