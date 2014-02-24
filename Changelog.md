@@ -3,7 +3,7 @@
 
 Features
 * Added `{exp:stash:join_lists}` tag for creating unions of two or more lists.
-* Added `compress` parameter for removing whitespace *between* html tags separated by linebreaks. Specifically for closing up space between elements when using inline-block grids, but compressing html also yields a small performance benefit. Can be used by all set/get Stash tags.
+* Added `compress` parameter for removing whitespace *between* html tags separated by linebreaks. Specifically for closing up space between elements when using [inline-block grids](http://css-tricks.com/fighting-the-space-between-inline-block-elements/), but compressing html also yields a small performance benefit. Can be used by all set/get Stash tags.
 
 Bug fixes
 * Added `prefix` as a permitted parameter for exp:stash:cache and exp:stash:parse tags.
