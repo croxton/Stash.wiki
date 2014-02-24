@@ -6,7 +6,7 @@ Features
 * Added `compress` parameter for removing whitespace *between* html tags separated by linebreaks. Specifically for closing up space between elements when using [inline-block grids](http://css-tricks.com/fighting-the-space-between-inline-block-elements/), but compressing html also yields a small performance benefit. Can be used by all set/get Stash tags.
 
 Bug fixes
-* Added `prefix` as a permitted parameter for `{exp:stash:cache}` and `{exp:stash:parse tags}`.
+* Added `prefix` as a permitted parameter for `{exp:stash:cache}` and `{exp:stash:parse}` tags.
 
 ## 2.4.9
 **Released on Feb 12, 2014**
