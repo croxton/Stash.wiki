@@ -29,7 +29,7 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[MVVM (Model-View-ViewModel)]]      
 [[Template Inheritance]]    
 
-#### Tutorials
+### Tutorials
 [Expressionengine Stash tutorials](http://www.jamessmith.co.uk/articles/expressionengine-stash-tutorials)    
   
 ### Tag reference
