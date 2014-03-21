@@ -2,7 +2,7 @@
 **Released March 21, 2014**
 
 Features
-* ExpressionEngine 2.8 compatibility
+* ExpressionEngine 2.8.x compatibility
 * Added `{exp:stash:finish}` tag for cleaning up the final template output and optionally disabling `{stash:nocache}` escaping.
 * Static list column tracking: track used list column values across multiple `{exp:stash:get_list}` tags with `track="column1|column2"` and filter other lists dynamically by tracked column values with `in="column"` and `not_in="column"` parameters.
 * `Stash::get_list()` can now be called statically from your own add-ons.
