@@ -1,3 +1,17 @@
+## 2.5.1
+**Released March 21, 2014**
+
+Features
+* ExpressionEngine 2.8 compatibility
+* Added `{exp:stash:finish}` tag for cleaning up the final template output and optionally disabling `{stash:nocache}` escaping.
+* Static list column tracking: track used list column values across multiple `{exp:stash:get_list}` tags with `track="column1|column2` and filter other lists dynamically with `in="column"` and `not_in="column"` parameters.
+* `Stash::get_list()` can now be called statically from your own add-ons.
+* `Stash:: flatten_list()` for preparing an array for saving as a stash list variable.
+
+Bug fixes
+* Form Action ID placeholders (AID) are now parsed prior to static caching
+* `{stash:nocache}` pairs are now automatically namespaced to the parent Stash tag.
+
 ## 2.5.0
 **Released Feb 21, 2014**
 
