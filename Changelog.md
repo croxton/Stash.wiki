@@ -3,7 +3,7 @@
 
 Features
 * ExpressionEngine 2.8.x compatibility
-* Added `{exp:stash:finish}` tag for cleaning up the final template output and optionally disabling `{stash:nocache}` escaping.
+* Added `{exp:stash:finish}` tag for cleaning up the final template output and optionally disabling `{stash:nocache}` escaping. This can be useful if you want to re-use the same stash embeds or snippets in both cached and un-cached pages.
 * Static list column tracking: track used list column values across multiple `{exp:stash:get_list}` tags with `track="column1|column2"` and filter other lists dynamically by tracked column values with `in="column1"` and `not_in="column2"` parameters.
 * `Stash::get_list()` can now be called statically from your own add-ons.
 * `Stash::flatten_list()` is a new method for preparing an array for saving as a stash list variable.
