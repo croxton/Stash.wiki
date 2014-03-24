@@ -55,6 +55,8 @@ If you want to filter a list by multiple columns, create an extra index column t
 	   {title}<br>
 	{/exp:stash:get_list}
 
+When accessing a list with `{exp:stash:get_list}` you can also choose to *track* which items have already been used in your template, and exclude or include those items in other lists on the same page. Tracking is based on the column name, and works across any lists that share the same column names.
+
 	<h2>Bonus: tracking (requires Stash 2.5.1+)</h2>
 	<h3>5 most recent entries from channel "fruits" and category "apples" and color "green": tracking "id" column:</h3>
 	{exp:stash:get_list name="groceries" match="#^fruits/green/.*@apples@#" against="index" orderby="date" sort="desc" limit="5" track="id"}
