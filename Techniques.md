@@ -8,3 +8,4 @@ A collection of techniques for solving specific problems in ExpressionEngine.
 * [[Replacing matrix image slugs into another field]]    
 * [[Visited page history]]    
 * [[Saving user preferences with jQuery & Stash]]    
+* [[Filtering lists with match against]]
