@@ -1,3 +1,6 @@
+If you want to filter a list by multiple columns, create an extra index column to match against. In this example our list needs to be filtered by channel, by colour, and by one or more categories. Our index takes the form `channel/colour/@category_1@category_2@`
+
+   
 	{exp:stash:set_list name="groceries"}
 	   
 	   {stash:id}1{/stash:id}
