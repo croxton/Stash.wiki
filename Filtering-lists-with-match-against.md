@@ -66,4 +66,9 @@ When accessing a list with `{exp:stash:get_list}` you can also choose to *track*
 	<h3>5 most recent entries excluding items already in the tracked "id" column</h3>
 	{exp:stash:get_list name="groceries" orderby="date" sort="desc" limit="5" not_in="id"}
 	   {title}<br>
+	{/exp:stash:get_list}
+
+	<h3>Tracking even works with entirely separate lists, providing the same column name is used</h3>
+	{exp:stash:get_list name="shopping" orderby="date" sort="desc" limit="5" in="id"}
+	   {title}<br>
 	{/exp:stash:get_list} 
