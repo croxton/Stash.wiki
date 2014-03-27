@@ -44,7 +44,7 @@ The variable namespace, which must have a corresponding subfolder in the Stash t
 The file name (without the suffix) if different from the variable name, e.g. 'my_file' or 'my_context:my_file'.
 
 ### refresh = [ _int_ ]
-How long to cache the template output for in seconds (default='1440').
+How long to cache the template output for in minutes (default='1440').
 
 ### replace = [ yes | no ]
 Do you want the cache to be recreated if it already exists? (default='no')
