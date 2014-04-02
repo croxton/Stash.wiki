@@ -1,3 +1,9 @@
+## 2.5.2
+**Released April 2, 2014**
+
+Bug fixes
+* Fixed behaviour of the `require_prefix=""` parameter for `{exp:stash:get_list}`. Now correctly recognises 'no' as a valid value.
+
 ## 2.5.1
 **Released March 21, 2014**
 
