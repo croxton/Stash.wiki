@@ -1,3 +1,9 @@
+## 2.5.3
+**Released April 9, 2014**
+
+Bug fixes
+* Fixed a bug with EE 2.8.x when using the `parse_conditionals="yes"`parameter.
+
 ## 2.5.2
 **Released April 2, 2014**
 
