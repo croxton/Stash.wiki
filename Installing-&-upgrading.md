@@ -18,8 +18,8 @@
         $assign_to_config['stash_limit_bots'] = TRUE; // stop database writes by bots to reduce load on busy sites
         $assign_to_config['stash_bots'] = array('bot', 'crawl', 'spider', 'archive', 'search', 'java', 'yahoo', 'teoma');
         $assign_to_config['stash_prune_enabled'] = TRUE; // set FALSE if you trigger pruning with a CRON/scheduled task (via Mustash API)
-        $assign_to_config['stash_prune_probability'] = .4;  // % chance that a request initiates pruning
-        $assign_to_config['stash_regen_enabled'] = TRUE; // expiring cache items regenerate automatically 
+        $assign_to_config['stash_prune_probability'] = .4;  // % chance that a request initiates cache pruning
+        $assign_to_config['stash_regen_enabled'] = TRUE; // expiring cache items will regenerate automatically 
         $assign_to_config['stash_regen_probability'] = .8;  // % chance that a request initiates cache regeneration
         $assign_to_config['stash_invalidation_period']  = 0;  // duration of cache invalidation in seconds for variables deleted explicitly with Stash::destroy()
         $assign_to_config['stash_parse_if_in']  = FALSE;  // enable parsing of {if var IN (1|2|3)...{/if} style conditionals in Stash templates
@@ -33,3 +33,58 @@
 1. Copy the stash folder to ./system/expressionengine/third_party/
 2. In the CP, navigate to Add-ons > Modules and click the 'Run module upgrades' link
 3. Check that you have all the config settings listed above in your webroot index.php file (or config bootstrap, if you use one)
+
+
+### Configuring cache stampede mitigation
+
+Cache pruning is the process whereby variables that have expired (are "invalidated") are removed from the cache ("pruned"). Regeneration is the process whereby variables that are about to expire are regenerated. 
+
+Calculating the correct values for these processes is important to "even out" events that affect the cache so that they occur over an extended period of time and not all at once. This can help prevent cache stampedes. 
+
+#### Calculating cache pruning / cache regeneration values
+To calculate prune probability, first find out how many page views your site serves over a given interval.
+
+m = measured time period in seconds, e.g. 300
+i = desired interval between pruning in seconds, e.g. 15
+p = page views recorded in m seconds
+
+probability = ((m/i) / p) * 100
+
+Regeneration probability should usually be around 2 x prune probability to be effective, but can be reduced for sites with only a few templates / cached items
+
+Examples: page view measured over 5 mins, and we want to get a 15 second pruning interval:
+
+    ~50,000 page views (1000 concurrent users)
+    stash_prune_probability: 0.04
+    stash_invalidation_period: 3600
+
+    ~25,000 page views (500 concurrent users)
+    stash_prune_probability: 0.08
+    stash_invalidation_period: 1800
+
+    ~5000 page views (100 concurrent users) 
+    stash_prune_probability: 0.4
+    stash_invalidation_period: 600
+
+    ~2,500 page views (50 concurrent users)
+    stash_prune_probability: 0.8
+    stash_invalidation_period: 420
+
+    ~1,250 page views (25 concurrent users)
+    stash_prune_probability: 1.6
+    stash_invalidation_period: 300
+
+    ~500 page views (10 concurrent users) 
+    stash_prune_probability: 4
+    stash_invalidation_period: 200
+
+    ~250 page views (5 concurrent users) 
+    stash_prune_probability: 8
+    stash_invalidation_period: 150
+
+#### Pruning using a CRON job
+Mustash users can setup a CRON or scheduled task to prune the cache and set `stash_prune_enabled = FALSE;` and `stash_regen_enabled = FALSE;`
+
+Your crontab line would look something like this, to trigger the pruning script every minute:
+
+        */1 * * * * wget 'http://my_website.com/?ACT=123&key=456&prune=1'
