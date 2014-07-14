@@ -42,7 +42,7 @@ Cache pruning is the process whereby variables that have expired (are "invalidat
 Calculating the correct values for these processes is important to "even out" events that affect the cache so that they occur over an extended period of time and not all at once. This can help prevent cache stampedes. 
 
 #### Calculating cache pruning / cache regeneration values
-To calculate prune probability, first find out how many page views your site serves over a given interval.
+To calculate prune probability, first find out how many page your site serves over a given interval.
 
     m = measured time period in seconds, e.g. 300
     i = desired interval between pruning in seconds, e.g. 15
