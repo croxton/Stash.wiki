@@ -1,3 +1,11 @@
+## 2.5.4
+**Released July 14, 2014**
+
+Features
+* ExpressionEngine 2.9 compatibility
+* New configuration values for cache-stampede mitigation (see [Installing & upgrading])
+* New configuration value to enable 
+ 
 ## 2.5.3
 **Released April 9, 2014**
 
