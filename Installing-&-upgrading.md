@@ -22,6 +22,7 @@
         $assign_to_config['stash_regen_enabled'] = TRUE; // expiring cache items regenerate automatically 
         $assign_to_config['stash_regen_probability'] = .8;  // % chance that a request initiates cache regeneration
         $assign_to_config['stash_invalidation_period']  = 0;  // duration of cache invalidation in seconds for variables deleted explicitly with Stash::destroy()
+        $assign_to_config['stash_parse_if_in']  = FALSE;  // enable parsing of {if var IN (1|2|3)...{/if} style conditionals in Stash templates
 
        (of course if you're using a custom config bootstrap file, add the config items there instead)
 
