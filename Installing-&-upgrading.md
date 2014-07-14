@@ -88,7 +88,7 @@ Mustash users can setup a CRON or scheduled task to prune the cache and set `sta
 
 Your crontab line would look something like this, to trigger the pruning script every minute:
 
-     */1 * * * * wget 'http://my_website.com/?ACT=123&key=456&prune=1'
+    */1 * * * * wget 'http://my_website.com/?ACT=123&key=456&prune=1'
 
 #### stash_invalidation_period
 The `stash_invalidation_period` determines the time period over which a group of variables cleared together will be invalidated. Generally this should be 0 unless you make use of custom extensions that call the Stash::destroy() function to clear your cache.
