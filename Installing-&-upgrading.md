@@ -44,11 +44,11 @@ Calculating the correct values for these processes is important to "even out" ev
 #### Calculating cache pruning / cache regeneration values
 To calculate prune probability, first find out how many page views your site serves over a given interval.
 
-m = measured time period in seconds, e.g. 300
-i = desired interval between pruning in seconds, e.g. 15
-p = page views recorded in m seconds
+    m = measured time period in seconds, e.g. 300
+    i = desired interval between pruning in seconds, e.g. 15
+    p = page views recorded in m seconds
 
-probability = ((m/i) / p) * 100
+    probability = ((m/i) / p) * 100
 
 Regeneration probability should usually be around 2 x prune probability to be effective, but can be reduced for sites with only a few templates / cached items
 
