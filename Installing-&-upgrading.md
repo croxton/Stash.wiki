@@ -52,8 +52,6 @@ To calculate prune probability, first find out how many page views your site ser
 
 Regeneration probability should usually be around 2 x prune probability to be effective, but can be reduced for sites with only a few templates / cached items.
 
-The stash invalidation period determines the time period over which a group of variables cleared together will be invalidated. Generally this should be 0 unless you make use of custom extensions that call the Stash::destroy() function to clear your cache.
-
 Examples: page view measured over 5 mins, and we want to get a 15 second pruning interval:
 
     ~50,000 page views (1000 concurrent users)
@@ -90,3 +88,6 @@ Mustash users can setup a CRON or scheduled task to prune the cache and set `sta
 Your crontab line would look something like this, to trigger the pruning script every minute:
 
         */1 * * * * wget 'http://my_website.com/?ACT=123&key=456&prune=1'
+
+#### stash_invalidation_period
+The `stash_invalidation_period` determines the time period over which a group of variables cleared together will be invalidated. Generally this should be 0 unless you make use of custom extensions that call the Stash::destroy() function to clear your cache.
