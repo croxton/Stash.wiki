@@ -50,44 +50,39 @@ To calculate prune probability, first find out how many page views your site ser
 
     probability = ((m/i) / p) * 100
 
-Regeneration probability should usually be around 2 x prune probability to be effective, but can be reduced for sites with only a few templates / cached items
+Regeneration probability should usually be around 2 x prune probability to be effective, but can be reduced for sites with only a few templates / cached items.
+
+The stash invalidation period determines the time period over which a group of variables cleared together will be invalidated. Generally this should be 0 unless you make use of custom extensions that call the Stash::destroy() function to clear your cache.
 
 Examples: page view measured over 5 mins, and we want to get a 15 second pruning interval:
 
     ~50,000 page views (1000 concurrent users)
     stash_prune_probability: 0.04
     stash_regen_probability: 0.08
-    stash_invalidation_period: 3600
 
     ~25,000 page views (500 concurrent users)
     stash_prune_probability: 0.08
     stash_regen_probability: 0.16
-    stash_invalidation_period: 1800
 
     ~5000 page views (100 concurrent users) 
     stash_prune_probability: 0.4
     stash_regen_probability: 0.8
-    stash_invalidation_period: 600
 
     ~2,500 page views (50 concurrent users)
     stash_prune_probability: 0.8
     stash_regen_probability: 1.6
-    stash_invalidation_period: 420
 
     ~1,250 page views (25 concurrent users)
     stash_prune_probability: 1.6
     stash_regen_probability: 3.2
-    stash_invalidation_period: 300
 
     ~500 page views (10 concurrent users) 
     stash_prune_probability: 4
     stash_regen_probability: 8
-    stash_invalidation_period: 200
 
     ~250 page views (5 concurrent users) 
     stash_prune_probability: 8
     stash_regen_probability: 16
-    stash_invalidation_period: 150
 
 #### Pruning using a CRON job
 Mustash users can setup a CRON or scheduled task to prune the cache and set `stash_prune_enabled = FALSE;` and `stash_regen_enabled = FALSE;`
