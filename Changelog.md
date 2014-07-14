@@ -6,7 +6,7 @@ Features
 * New configuration options to fine-tune cache pruning / regeneration according to your website traffic (see [[Installing & upgrading]])
 * New configuration option to enable `{if my_var IN(1|2|3)}...{/if}` style conditionals in Stash embeds
 * All inserts and updates to saved Stash variables in a given template are now queued and processed as a batch to reduce database queries
-* Query strings are now captured by tags that use the @URI pointer (e.g.`{exp:stash:cache}`)
+* Query strings are now captured by tags that use the @URI pointer (e.g.`{exp:stash:cache}`). As a consequence, full-page Stash caching is now compatible with [Better Workflow](http://betterworkflow.electricputty.co.uk/) previews.
  
 ## 2.5.3
 **Released April 9, 2014**
