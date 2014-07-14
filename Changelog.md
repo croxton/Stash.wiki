@@ -3,7 +3,7 @@
 
 Features
 * ExpressionEngine 2.9 compatibility
-* New configuration values for cache-stampede mitigation (see [Installing & upgrading])
+* New configuration values for cache-stampede mitigation (see [[Installing & upgrading]])
 * New configuration value to enable 
  
 ## 2.5.3
