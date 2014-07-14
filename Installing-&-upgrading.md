@@ -38,7 +38,7 @@
 
 ***
 
-### Configuring cache stampede mitigation
+### Cache pruning
 
 Cache pruning is the process whereby variables that have expired (are "invalidated") are removed from the cache ("pruned"). Regeneration is the process whereby variables that are about to expire are regenerated from the original template tags.
 
