@@ -84,7 +84,7 @@ Examples: page view measured over 5 mins, and we want to get a 15 second pruning
 
 #### Pruning using a CRON job
 
-Mustash users can setup a CRON or scheduled task to prune the cache and set `stash_prune_enabled = FALSE;`
+[Mustash](https://github.com/croxton/Stash/wiki/Mustash) users can setup a CRON or scheduled task to prune the cache periodically, and set `stash_prune_enabled = FALSE;`
 
 Your crontab line would look something like this, to trigger the pruning script every minute:
 
