@@ -17,6 +17,11 @@
         $assign_to_config['stash_default_scope'] = 'local'; // default variable scope if not specified
         $assign_to_config['stash_limit_bots'] = TRUE; // stop database writes by bots to reduce load on busy sites
         $assign_to_config['stash_bots'] = array('bot', 'crawl', 'spider', 'archive', 'search', 'java', 'yahoo', 'teoma');
+        $assign_to_config['stash_prune_enabled'] = TRUE; // set FALSE if you trigger pruning with a CRON/scheduled task (via Mustash API)
+        $assign_to_config['stash_prune_probability'] = .4;  // % chance that a request initiates pruning
+        $assign_to_config['stash_regen_enabled'] = TRUE; // expiring cache items regenerate automatically 
+        $assign_to_config['stash_regen_probability'] = .8;  // % chance that a request initiates cache regeneration
+        $assign_to_config['stash_invalidation_period']  = 0;  // duration of cache invalidation in seconds for variables deleted explicitly with Stash::destroy()
 
        (of course if you're using a custom config bootstrap file, add the config items there instead)
 
