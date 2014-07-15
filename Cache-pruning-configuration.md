@@ -1,6 +1,6 @@
 _Cache pruning_ is the process whereby variables that have expired are removed from the cache ("pruned"). _Regeneration_ is the process whereby variables that have expired are regenerated from the original template tags.
 
-Calculating the correct values for these processes is important to "even out" events that affect the cache so that they occur over an extended period of time instead of all at once. This can be crucial in preventing [cache stampedes](http://en.wikipedia.org/wiki/Cache_stampede). 
+Stash provides a number of configuration options that affect these processes. Calculating the correct values for these is important to "even out" events that affect the cache so that they occur over an extended period of time instead of all at once. This can be crucial in preventing [cache stampedes](http://en.wikipedia.org/wiki/Cache_stampede). 
 
 #### Calculating cache pruning / cache regeneration values
 To calculate prune probability, first find out how many pages your site serves over a given interval. It's important to look at the peak traffic times for your site, not simply the average. [Google Analytics](http://www.google.com/analytics/) is a good place to start for this data.
