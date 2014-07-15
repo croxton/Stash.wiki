@@ -1,6 +1,6 @@
 The Mustash Varnish plugin can be activated on the Settings screen. The plugin is triggered whenever Stash deletes an item from it's cache; for example, when a cache breaking rule is triggered by an entry edit. If the item cleared is a page URL (such as a full-page cache), Mustash will send a special header to Varnish that will cause the corresponding Varnish cache item to be _banned_ from it's cache. 
 
-The plugin requires Varnish to be installed on your server, and that some special rules are added to the Varnish VCL file (usually located at `/etc/varnish/default.vcl`) to intercept the requests from Mustash (EE_PURGE and EE_PURGE_URL). Below is an example of the VCL configuration for a cPanel server running the Unixy Varnish plugin, which is one of the easiest ways to get Varnish up and running.
+The plugin requires Varnish to be installed on your server, and that some special rules are added to the Varnish VCL file (usually located at `/etc/varnish/default.vcl`) to intercept the custom headers from Mustash (`EE_PURGE` and `EE_PURGE_URL`). Below is an example of the VCL configuration for a cPanel server running the Unixy Varnish plugin, which is one of the easiest ways to get Varnish up and running.
 
 ### Installing Varnish on a cPanel server
 
