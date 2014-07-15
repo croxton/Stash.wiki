@@ -23,6 +23,7 @@
 * [[Managing bundles]]
 * [[Cache-breaking rules]]
 * [[Mustash plugins]]
+* [[Mustash Varnish plugin]]
 * [[Mustash plugin development]]
 * [[Mustash API]]    
 
