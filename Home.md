@@ -22,7 +22,7 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[Managing bundles]]    
 [[Cache-breaking rules]]    
 [[Mustash plugins]]   
-[[Mustash Varnish plugin]] 
+[[Mustash Varnish plugin]]     
 [[Mustash plugin development]]    
 [[Mustash API]]      
 
