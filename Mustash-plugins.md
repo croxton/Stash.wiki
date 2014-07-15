@@ -213,13 +213,13 @@ Executed when the Structure tree is reordered.
 ***
 
 ### Varnish
-The experimental Varnish plugin is triggered by the `stash_delete` hook, and so it is called recursively when hooks associated with other plugins are triggered. That means it effectively _extends_ any rules defined for other active plugins, thus allowing granular control of varnish cache purging.
+The Varnish plugin is triggered by the `stash_delete` hook, and so it is called recursively when hooks associated with other plugins are triggered. That means it effectively _extends_ any rules defined for other active plugins, thus allowing granular control of varnish cache purging.
 
 It will attempt to purge urls in a Varnish cache when corresponding Stash cached items (saved with the `@URI` context pointer) are cleared. Therefore, you **must** be using Stash full-page caching in some form for it to work.
 
 You must create at least one Varnish rule for the Varnish plugin to be triggered. If you want other plugins and their hooks to trigger Varnish cache purging, you need to create rules for them as well.
 
-To setup Varnish with ExpressionEngine, follow [this guide](http://www.kevincupp.com/2011/05/22/marking-ee-sites-fly-with-varnish.html). 
+For more information on setting up Varnish with Mustash, follow [this guide](https://github.com/croxton/Stash/wiki/Mustash-Varnish-plugin).
 
 #### Hooks
 
