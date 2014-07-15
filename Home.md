@@ -3,6 +3,7 @@ This guide is intended to make you immediately productive with Stash, and help y
 ### Getting started
 [[Installing & upgrading]]  
 [[Static cache setup]]  
+[[Cache pruning configuration]]    
 [[Changelog]]
 
 ### Using Stash
@@ -20,7 +21,8 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[Managing variables]]    
 [[Managing bundles]]    
 [[Cache-breaking rules]]    
-[[Mustash plugins]]    
+[[Mustash plugins]]   
+[[Mustash Varnish plugin]] 
 [[Mustash plugin development]]    
 [[Mustash API]]      
 
