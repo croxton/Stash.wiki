@@ -93,7 +93,7 @@ Your crontab line would look something like this, to trigger the pruning script 
 
     */1 * * * * wget 'http://my_website.com/?ACT=123&key=456&prune=1'
 
-#### Calculating  the stash_invalidation_period ("soft delete" period)
+#### Calculating  the stash_invalidation_period ("soft deletes")
 The `stash_invalidation_period` determines the specific time period over which a target group variables are removed from the cache. The variables are given staggered expiry times which are distributed within the invalidation period, with the time offset corresponding approximately to their initial creation date (which has the effect that older variables expire and rebuild earlier, thus maintaining the same order in which the variables were first created).
 
 If you make use of static caching, then this value should usually be 0, as static html files must be deleted immediately regardless of the value of `stash_invalidation_period`. Otherwise, busy sites will benefit from setting this value to at least 6x your pruning interval (e.g. if we prune every 15 seconds, then set a value of 90 seconds).
