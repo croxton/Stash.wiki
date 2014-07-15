@@ -58,4 +58,4 @@ The `stash_invalidation_period` determines the specific time period over which a
 
 The `stash_invalidation_period` applies to variables deleted with the `{exp:stash:delete}` tag, variables targeted by cache-breaking rules in Mustash and variables deleted using the `Stash::destroy()` method in other custom extensions.
 
-If you make use of static caching, then this value should usually be 0, as static html files must be deleted immediately regardless of the value of `stash_invalidation_period`. Otherwise, busy sites will benefit from setting this value to at least 6x the pruning interval (e.g. if you are working to a prune interval of every 15 seconds, then set `stash_invalidation_period` to 90 seconds).
+If you make use of static caching, then this value should usually be 0, as static html files must be deleted immediately regardless of the value of `stash_invalidation_period`. Otherwise, busy sites will benefit from setting this value to at least 6x the pruning interval. For example, if you are working to a prune interval of 15 seconds, then set `stash_invalidation_period` to 90 seconds).
