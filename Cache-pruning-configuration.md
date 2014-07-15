@@ -9,7 +9,7 @@ To calculate prune probability, first find out how many pages your site serves o
     i = desired interval between pruning in seconds, e.g. 15
     p = page views recorded in m seconds
 
-    probability = ((m/i) / p) * 100
+    stash_prune_probability = ((m/i) / p) * 100
 
 Regeneration probability should usually be around 2 x prune probability to be effective, but can be reduced for sites with only a few templates / cached items.
 
