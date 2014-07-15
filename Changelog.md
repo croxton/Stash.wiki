@@ -1,3 +1,8 @@
+## 2.5.5
+**Released July 15, 2014**
+
+* Fixed a bug where a single cached item could not be invalidated when using the `stash_invalidation_period` config option.
+
 ## 2.5.4
 **Released July 14, 2014**
 
