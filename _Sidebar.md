@@ -2,7 +2,8 @@
 
 **Getting started**
 * [[Installing & upgrading]]
-* [[Static cache setup]]    
+* [[Static cache setup]]  
+* [[Cache pruning configuration]]     
 * [[Changelog]]
 
 **Using Stash**
