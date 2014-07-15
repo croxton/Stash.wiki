@@ -1,4 +1,4 @@
-Cache pruning is the process whereby variables that have expired are removed from the cache ("pruned"). Regeneration is the process whereby variables that are about to expire are regenerated from the original template tags.
+_Cache pruning_ is the process whereby variables that have expired are removed from the cache ("pruned"). _Regeneration_ is the process whereby variables that are about to expire are regenerated from the original template tags.
 
 Calculating the correct values for these processes is important to "even out" events that affect the cache so that they occur over an extended period of time and not all at once. This can help prevent [cache stampedes](http://en.wikipedia.org/wiki/Cache_stampede). 
 
