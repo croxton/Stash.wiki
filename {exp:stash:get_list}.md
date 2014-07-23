@@ -127,18 +127,18 @@ The `{paginate}{/paginate}` tag pair can optionally be prefixed, if using `prefi
 			<tbody>
 		{/if}
 				<tr class="{my_prefix:switch='|rowAlt'}">
-					<td class="left first"><a href="{topic_url}"><strong>{topic_title}</strong></a></td>
-					<td><a href="{last_author_url}">{last_author_name}</a></td>
+					<td class="left first"><a href="{my_prefix:topic_url}"><strong>{my_prefix:topic_title}</strong></a></td>
+					<td><a href="{last_author_url}">{my_prefix:last_author_name}</a></td>
 					<td>{last_post_date}</td>
 				</tr>
 		{if my_prefix:count == my_prefix:total_results}
 			</tbody>
 		</table>
-		<p><a href="/forum/viewforum/{stash:forum}">View all topics in this forum &raquo;</a></p>
+		<p><a href="/forum/viewforum">View all topics in this forum &raquo;</a></p>
 		{/if}
 		
 		{if my_prefix:no_results}
-		<p>No forum topics yet. <a href="/forum/newtopic/{stash:forum}">Start a discussion &raquo;</a></p>
+		<p>No forum topics yet. <a href="/forum/newtopic">Start a discussion &raquo;</a></p>
 		{/if}
 		
 		{my_prefix:paginate}
