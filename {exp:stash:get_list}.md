@@ -82,7 +82,10 @@ Override the normal paginati on link locations and point instead to the explicit
 A parameter containing the page offset value. If set to a value, query-string style pagination links are created (e.g, ?page=P10) instead of the default segment style links (/P10); this can be useful when working with Structure / Page module uris. 
 
 ### prefix = [ _string_ ]
-Prefix for common iteration variables such as `{count}`, `{total:results}`, `{switch}` and `{if no_results}`. Useful when outputting a list inside another tag.
+Prefix for list variables and common iteration variables such as `{count}`, `{total:results}`, `{switch}` and `{if no_results}`. Useful when outputting a list inside another tag.
+
+### require_prefix = [ yes | no ]
+When using the `prefix=""` parameter, only list variables that use the prefix will be parsed unless you set `require_prefix="no"`. (optional, default is 'yes')
 
 ## Single variables
 
