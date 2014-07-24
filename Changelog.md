@@ -1,3 +1,10 @@
+## 2.5.6
+**Released July 24, 2014**
+
+* Adds `{exp:stash:split_list}` tag for splitting lists by regular expressions.
+* Removes variable regeneration logic - this will be moved to a Mustash plugin.
+* Adds `overwrite="yes|no"` parameter to `{exp:stash:set_list}`, which can be used when over-writing an existing list. Setting this parameter to `yes` will tell Stash to check that the new list has a non-empty value before trying to overwrite the old list of the same name.
+
 ## 2.5.5
 **Released July 15, 2014**
 
