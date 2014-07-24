@@ -1,4 +1,4 @@
-_Cache pruning_ is the process whereby variables that have expired are removed from the cache.
+**_Cache pruning_ is the process whereby variables that have expired are removed from the cache.**
 
 Stash provides a number of configuration options that affect pruning. Calculating the correct values for these is important to "even out" events that affect the cache so that they occur over an extended period of time instead of all at once. This can be crucial in preventing [cache stampedes](http://en.wikipedia.org/wiki/Cache_stampede). 
 
