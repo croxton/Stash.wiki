@@ -2,7 +2,7 @@ _Cache pruning_ is the process whereby variables that have expired are removed f
 
 Stash provides a number of configuration options that affect pruning. Calculating the correct values for these is important to "even out" events that affect the cache so that they occur over an extended period of time instead of all at once. This can be crucial in preventing [cache stampedes](http://en.wikipedia.org/wiki/Cache_stampede). 
 
-#### Prune probability
+#### `stash_prune_probability`
 
 By default Stash uses a "poor man's cron" to trigger cache pruning periodically. As users browse your website and request pages, Stash effectively rolls a dice to see whether a particular request should trigger pruning. How likely that pruning is triggered by a request is determined by the `stash_prune_probability` value.
 
