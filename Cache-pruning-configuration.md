@@ -41,11 +41,15 @@ Page views measured over 5 mins, and we want a 15 second pruning interval:
 
 #### Pruning using a CRON job
 
-[Mustash](https://github.com/croxton/Stash/wiki/Mustash) users can setup a CRON or scheduled task to prune the cache periodically, and set `stash_prune_enabled = FALSE;`
+[Mustash](https://github.com/croxton/Stash/wiki/Mustash) users can setup a CRON or scheduled task to prune the cache periodically
 
 Your crontab line would look something like this, to trigger the pruning script every minute:
 
     */1 * * * * wget 'http://my_website.com/?ACT=123&key=456&prune=1'
+
+When using an external CRON, be sure to disable Stash's default "poor man's cron":
+
+    $assign_to_config['stash_prune_enabled'] = FALSE;
 
 #### `stash_invalidation_period`
 The `stash_invalidation_period` determines the specific time period over which a selection of variables are pruned from the cache, when cache-breaking is triggered. Instead of being deleted immediately, the selected variables are given staggered expiry times which are distributed within the invalidation period, with the time offset corresponding approximately to each variable's initial creation date; this has the effect that older variables expire and rebuild earlier, maintaining the same order in which the variables were first created.
