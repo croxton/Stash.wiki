@@ -47,7 +47,7 @@ Your crontab line would look something like this, to trigger the pruning script 
 
     */1 * * * * wget 'http://my_website.com/?ACT=123&key=456&prune=1'
 
-#### Cache invalidation
+#### `stash_invalidation_period`
 The `stash_invalidation_period` determines the specific time period over which a selection of variables are pruned from the cache, when cache-breaking is triggered. Instead of being deleted immediately, the selected variables are given staggered expiry times which are distributed within the invalidation period, with the time offset corresponding approximately to each variable's initial creation date; this has the effect that older variables expire and rebuild earlier, maintaining the same order in which the variables were first created.
 
 The `stash_invalidation_period` applies to variables deleted with the `{exp:stash:delete}` tag, variables targeted by cache-breaking rules in Mustash and variables deleted using the `Stash::destroy()` method in other custom extensions. 
