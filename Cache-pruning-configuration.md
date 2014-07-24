@@ -41,6 +41,8 @@ Page views measured over 5 mins, and we want a 15 second pruning interval:
     ~250 page views (5 concurrent users) 
     stash_prune_probability: 8
 
+***
+
 #### Pruning using a CRON job
 
 [Mustash](https://github.com/croxton/Stash/wiki/Mustash) users can setup a CRON or scheduled task to prune the cache periodically
