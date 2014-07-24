@@ -2,7 +2,7 @@ _Cache pruning_ is the process whereby variables that have expired are removed f
 
 Stash provides a number of configuration options that affect pruning. Calculating the correct values for these is important to "even out" events that affect the cache so that they occur over an extended period of time instead of all at once. This can be crucial in preventing [cache stampedes](http://en.wikipedia.org/wiki/Cache_stampede). 
 
-#### Calculating cache pruning values
+#### Calculating cache pruning probability
 To calculate prune probability, first find out how many pages your site serves over a given interval. Look at the peak traffic times for your site, not simply the average. [Google Analytics](http://www.google.com/analytics/) is a good place to start for this data.
 
     m = measured time period in seconds, e.g. 300
