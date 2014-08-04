@@ -10,7 +10,7 @@ By default Stash uses a "poor man's cron" to trigger cache pruning periodically.
 
 To calculate prune probability, first find out how many pages your site serves over a given interval. Look at the peak traffic times for your site, not simply the average. [Google Analytics](http://www.google.com/analytics/) is a good place to start for this data. 
 
-Now decide how often pruning should be triggered. Somewhere between 15 and 60 seconds is usually sufficient.
+Now decide how often pruning should be triggered. Somewhere between 15 and 120 seconds is usually sufficient.
 
 Then use this formula to calculate the probability:
 
