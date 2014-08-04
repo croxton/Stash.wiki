@@ -18,7 +18,7 @@
         $assign_to_config['stash_limit_bots'] = TRUE; // stop database writes by bots to reduce load on busy sites
         $assign_to_config['stash_bots'] = array('bot', 'crawl', 'spider', 'archive', 'search', 'java', 'yahoo', 'teoma');
         $assign_to_config['stash_prune_enabled'] = TRUE; // set FALSE if you trigger pruning with a CRON/scheduled task (via Mustash API)
-        $assign_to_config['stash_prune_probability'] = .4;  // % chance that a request initiates cache pruning
+        $assign_to_config['stash_prune_probability'] = 4;  // % chance that a request initiates cache pruning
         $assign_to_config['stash_invalidation_period']  = 0;  // duration of cache invalidation in seconds
         $assign_to_config['stash_parse_if_in']  = FALSE;  // enable parsing of {if var IN (1|2|3)...{/if} style conditionals in Stash templates
         # $assign_to_config['stash_var_prefix'] = 'preview-'; // apply a prefix to all saved variables, useful for entry previews
