@@ -4,7 +4,7 @@ Stash provides a number of configuration options that affect pruning. Calculatin
 
 ***
 
-#### `stash_prune_probability`
+#### stash_prune_probability
 
 By default Stash uses a "poor man's cron" to trigger cache pruning periodically. As users browse your website and request pages, Stash effectively rolls a dice to see whether a particular request should trigger pruning. How likely that pruning is triggered by a request is determined by the `stash_prune_probability` value.
 
@@ -57,7 +57,7 @@ When using an external CRON, be sure to disable Stash's default "poor man's cron
 
 ***
 
-#### `stash_invalidation_period`
+#### stash_invalidation_period
 The `stash_invalidation_period` determines the specific time period over which a selection of variables are pruned from the cache, when cache-breaking is triggered. Instead of being deleted immediately, the selected variables are given staggered expiry times which are distributed within the invalidation period, with the time offset corresponding approximately to each variable's initial creation date; this has the effect that older variables expire and rebuild earlier, maintaining the same order in which the variables were first created.
 
 The `stash_invalidation_period` applies to variables deleted with the `{exp:stash:delete}` tag, variables targeted by cache-breaking rules in Mustash and variables deleted using the `Stash::destroy()` method in other custom extensions. 
