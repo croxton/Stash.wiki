@@ -65,4 +65,6 @@ The `stash_invalidation_period` applies to variables deleted with the `{exp:stas
 Setting `stash_invalidation_period` to 0 disables invalidation, and variables will be deleted immediately.
 
 #### Calculating `stash_invalidation_period`
-If you make use of static caching, this value should usually be 0, as static html files must be deleted immediately regardless of the value of `stash_invalidation_period`. Otherwise, busy sites will benefit from setting this value to at least 6x the pruning interval. For example, if you are working to a prune interval of 15 seconds, then set `stash_invalidation_period` to 90 seconds.
+If you make use of static caching, this value should usually be 0, as static html files must be deleted immediately regardless of the value of `stash_invalidation_period`. And/or, if your content editors like to see their changes reflected immediately, you will need to set the value to 0.
+
+Otherwise, busy sites will benefit from setting this value to at around 6x the pruning interval. For example, if you are working to a prune interval of 15 seconds, then set `stash_invalidation_period` to 90 seconds.
