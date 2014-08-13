@@ -20,7 +20,7 @@ Parse the enclosed tagdata in the natural parse order of the template
 Parse the enclosed tagdata at the end of template parsing after other tags and variables have been parsed
 
 ### priority = [ _int_ ]
-Determines the order in which the enclosed tagadata is parsed when using process="end". Lower numbers are parsed first (default="1")
+Determines the order in which the enclosed tagdata is parsed when using process="end". Lower numbers are parsed first (default="1")
 
 ### parse_depth = [ _int_ ]
 How many passes of the enclosed tagdata to make by the parser? (default is 3)
