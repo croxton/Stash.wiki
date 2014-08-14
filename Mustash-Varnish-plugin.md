@@ -1,4 +1,4 @@
-The Mustash Varnish plugin can be activated on the Settings screen. Once activated, go to the cache-breaking rules screen and add a blank rule for each of the two hooks it exposes: `stash_delete` and `stash_flush_cache`.
+The Mustash Varnish plugin can be activated on the Settings screen. Once activated, go to the cache-breaking rules screen and add a rule for each of the two hooks it exposes: `stash_delete` and `stash_flush_cache`. There is no need to narrow the rule by scope or bundle, so leave these blank.
 
 The `stash_delete` hook is triggered whenever individual Stash variables are deleted, either manually through the Mustash interface, when variables are deleted by cache-breaking rules attached to editing events, when expired variables are pruned, or with the `{exp:stash:destroy}` tag. If the variable cleared is a page URL (such as a full-page cache), Mustash will send a special header to Varnish that will cause the corresponding Varnish cache item to be _banned_ from it's cache.
 
