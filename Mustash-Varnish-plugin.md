@@ -25,9 +25,9 @@ Now you need to customize `/etc/varnish/default.vcl`. The code below is adapted 
 
 Refer to Kevin's article if you want to make further changes to the vcl config such as enabling Edge Side Includes.
 
-[Note: If you have set a custom `cookie_prefix` in your site config, change `exp_sessionid` to `your_prefix_sessionid` in the code below]
-
 Restart Varnish (from WHM control panel) after editing `default.vcl`.
+
+[Note: If you have set a custom `cookie_prefix` in your site config, change `exp_sessionid` to `your_prefix_sessionid` in the code below]
 
 	###################################################
 	# Copyright (c) UNIXY  -  http://www.unixy.net    #
