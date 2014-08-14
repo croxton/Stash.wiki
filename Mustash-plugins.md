@@ -225,3 +225,6 @@ For more information on setting up Varnish with Mustash, follow [this guide](htt
 
 [**stash_delete**](Extension-hooks#stash_delete)     
 Executed when variables are deleted, whether manually within the Mustash interface or when variables are cleared by cache-breaking rules. 
+
+[**stash_flush_cache**](Extension-hooks#stash_flush_cache)     
+Executed when the entire cache for a site is cleared, whether manually using the Mustash interface or with the  `{exp:stash:flush_cache}` template tag. 
