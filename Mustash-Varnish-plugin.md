@@ -23,7 +23,7 @@ On the advanced configuration page:
 
 Now you need to customize `/etc/varnish/default.vcl`. The code below is adapted from Unixy's config and [this article](http://ellislab.com/blog/entry/making-sites-fly-with-varnish) by Kevin Cupp. It enables the Mustash Varnish plugin or Kevin's Purge extension to purge the Varnish cache when cache-breaking rules are triggered. With Mustash, Varnish cache-breaking is granular: when Stash full page caches are cleared in the CP or cache-breaking is triggered by rules, the corresponding Varnish cache object will be cleared.
 
-Refer to the article if you want to make further changes to the vcl config such as enabling Edge Side Includes.
+Refer to Kevin's article if you want to make further changes to the vcl config such as enabling Edge Side Includes.
 
 Note: If you have set a custom `cookie_prefix` in your site config, change `exp_sessionid` to `your_prefix_sessionid`.
 
