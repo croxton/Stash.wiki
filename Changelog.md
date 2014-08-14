@@ -1,3 +1,11 @@
+## 2.5.7
+**Released August 14, 2014**
+
+Features
+* Cache pruning now triggers the `stash_delete` hook. As a consequence, corresponding cache items in the static cache and/or Varnish cache can now be invalidated ("soft deleted") over a prolonged time period, rather being deleted immediately.
+
+* Added the `stash_flush_cache` hook, triggered when the entire cache for a given site is cleared.
+
 ## 2.5.6
 **Released July 24, 2014**
 
