@@ -2,7 +2,7 @@ The Mustash Varnish plugin can be activated on the Settings screen. Once activat
 
 The `stash_delete` hook is triggered whenever individual Stash variables are deleted, either manually through the Mustash interface, when variables are deleted by cache-breaking rules attached to editing events, when expired variables are pruned, or with the `{exp:stash:destroy}` tag. If the variable cleared is a page URL (such as a full-page cache), Mustash will send a special header to Varnish that will cause the corresponding Varnish cache item to be _banned_ from it's cache.
 
-The `stash_flush_cache` hook is triggered when the entire cache is deleted, either from the 'Clear cached variables' screen in Mustash or with the `{exp:stash:flush_cache}` tag. In this case Mustash will send a special header to Varnish to purge the cache for the entire domain.
+The `stash_flush_cache` hook is triggered when the entire cache is deleted, either from the 'Clear cached variables' screen in Mustash or with the `{exp:stash:flush_cache}` tag. In this case Mustash will send a different header to Varnish to ban the cache for the entire domain.
 
 The plugin requires Varnish to be installed on your server, and that some special rules are added to the Varnish VCL file (usually located at `/etc/varnish/default.vcl`) to intercept the two custom headers from Mustash (`EE_PURGE` and `EE_PURGE_URL`). Below is an example of the VCL configuration for a cPanel server running the Unixy Varnish plugin, which is one of the easiest ways to get Varnish up and running.
 
