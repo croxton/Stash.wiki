@@ -18,7 +18,7 @@ When you're done login to WHM and find the new Varnish control panel.
 On the advanced configuration page:
 
 * Set Cache time to Live to 300 seconds (go higher if you dare or have heavy traffic).
-* Set Memory Cache to 250M (can go up to 2G, depends on how big site is and how much is cached).
+* Set Memory Cache to 250M (can go up to 2G, depends on how big site is and how much memory you have available).
 * Add these URLs using the 'URL opt-out' field: `admin\.php` and `ACT=`. (Add any other URLs you want to exclude from caching, e.g. 'system' if you still have that in your webroot).
 
 Now you need to customize `/etc/varnish/default.vcl`. The code below is adapted from Unixy's config and [this article](http://ellislab.com/blog/entry/making-sites-fly-with-varnish) by Kevin Cupp. It enables the Mustash Varnish plugin or Kevin's Purge extension to purge the Varnish cache when cache-breaking rules are triggered. With Mustash, Varnish cache-breaking is granular: when Stash full page caches are cleared in the CP or cache-breaking is triggered by rules, the corresponding Varnish cache object will be cleared.
