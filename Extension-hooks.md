@@ -21,6 +21,20 @@ Executed when one or more variables are deleted.
             ));
 	}
 
+### stash_flush_cache
+
+Executed when the entire cache for a site is cleared.
+
+#### Arguments
+**$site_id** (integer) — the id of the site that has been cleared.
+
+	// -------------------------------------
+	// 'stash_flush_cache' hook
+	// -------------------------------------
+	if ($this->EE->extensions->active_hook('stash_flush_cache') === TRUE)
+            {
+                $this->EE->extensions->call('stash_flush_cache', $site_id);
+            }
 
 ### stash_load_template_class
 
