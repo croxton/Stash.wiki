@@ -50,6 +50,7 @@
 * [[{exp:stash:append_list}]]   
 * [[{exp:stash:prepend_list}]]  
 * [[{exp:stash:split_list}]]  
+* [[{exp:stash:join_lists}]]  
 * [[{exp:stash:list_count}]]   
 * [[{exp:stash:unset}]]   
 * [[{exp:stash:flush_cache}]]   
