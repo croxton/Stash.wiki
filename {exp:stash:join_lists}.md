@@ -6,7 +6,7 @@ Join lists that share the same columns. Lists are _appended_ to each other in th
 The name of the combined list.
 
 ### lists = [ list1,list2,list3[,...] ]
-A comma-delimited list of the lists you want to join together. The joined lists should share the same column names. 
+A comma-delimited list of the lists you want to join together. The joined lists should share at least some of the same column names. Subsequent sorting/filtering operations on the combined list will only work reliably on the column names shared between the original lists.
 
 ## Example
 
