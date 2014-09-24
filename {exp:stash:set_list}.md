@@ -28,8 +28,8 @@ Prefix for `{if no_results}`, e.g. `{if my_prefix:no_results}`
 	                {stash:item_title}{title}{/stash:item_title}
 	                {stash:item_summary}{summary}{/stash:item_summary}
 	                {stash:item_copy}{copy}{/stash:item_copy}
-		{/exp:channel:entries}
- 	{/exp:stash:set_list}
+	        {/exp:channel:entries}
+	{/exp:stash:set_list}
 	
 #### Capturing and caching Playa / Matrix tag pairs
 	{exp:channel:entries channel="blog" entry_id="123"}
