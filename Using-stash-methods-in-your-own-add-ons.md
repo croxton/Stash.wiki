@@ -67,3 +67,30 @@ When you use Stash methods in your own add-on you should call them _statically_.
 
     // retrieve a list as an array, passing parameters as an array
     $list = Stash::rebuild_list($params);
+
+## Set a list
+
+	// format your list as a multidimensional array of arrays
+	$list = array(
+		array(
+			'title' => 'Apple',
+			'color' => 'green',
+			'type'	=> 'fruit'
+		),
+		array(
+			'title' => 'Banana',
+			'color' => 'yellow',
+			'type'	=> 'fruit'
+		),
+		array(
+			'title' => 'Broccoli',
+			'color' => 'green',
+			'type'	=> 'vegetable'
+		),
+	);
+
+	// 'flatten' your list into a specially formatted string that can be used by Stash
+	$list = Stash::flatten_list($list);
+
+	// set as a variable
+	Stash::set('my_list', $list);
