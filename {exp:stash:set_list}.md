@@ -2,9 +2,9 @@ Set an array of key/value pairs, defined by stash variable pairs `{stash:my_key}
 Automatically detects and captures multiple rows of variables pairs, so can be used to capture data from tags and tag pairs that loop.
 
 	{exp:stash:set_list name="my_list"}
-            {stash:item_title}My title{/stash:item_title}
-            {stash:item_summary}Summary text{/stash:item_summary}
-            {stash:item_copy}Bodycopy goes here{/stash:item_copy}
+          {stash:item_title}My title{/stash:item_title}
+          {stash:item_summary}Summary text{/stash:item_summary}
+          {stash:item_copy}Bodycopy goes here{/stash:item_copy}
 	{/exp:stash:set_list}
 
 ## Parameters
