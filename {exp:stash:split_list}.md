@@ -18,7 +18,7 @@ The list column to match against.
 
 	{exp:stash:split_list 
 		name="featured_items"
-                list="items"
-                match="#^featured$#"
-                against="category"
+		list="items"
+		match="#^featured$#"
+		against="category"
 	}
