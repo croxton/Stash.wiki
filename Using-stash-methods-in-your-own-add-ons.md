@@ -48,7 +48,7 @@ When you use Stash methods in your own add-on you should call them _statically_.
     );
     Stash::set($params, $value);
 
-## Parse a template or string
+## Parse a template
 
     Stash::parse($params, $template);
 
