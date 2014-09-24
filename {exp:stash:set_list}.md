@@ -5,7 +5,7 @@ Automatically detects and captures multiple rows of variables pairs, so can be u
             {stash:item_title}My title{/stash:item_title}
             {stash:item_summary}Summary text{/stash:item_summary}
             {stash:item_copy}Bodycopy goes here{/stash:item_copy}
-         {/exp:stash:set_list}
+	{/exp:stash:set_list}
 
 ## Parameters
 Accepts the same parameters as [[{exp:stash:set}]], with the following changes / additions:
