@@ -13,4 +13,4 @@ A comma-delimited list of the lists you want to join together. The joined lists 
 	{exp:stash:join_lists 
 		name="my_combined_list"
 		lists="list_1,list_2,list3"
-        }
+	}
