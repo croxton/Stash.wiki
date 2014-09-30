@@ -1,3 +1,13 @@
+## 2.5.8
+**Released September 30, 2014**
+
+Bug fixes
+* Fixed a bug where comments were not being removed prior to parsing in regions wrapped by `{exp:stash:cache}`
+
+* Fixed a bug where the `$user_vars` array was not declared (#116)
+* Fixed a bug where parsing of if/else conditionals in EE 2.9 caused a PHP notice error (#117)
+* Fixed a bug where if/else conditionals were being parsed prematurely in EE 2.9 (#118)
+
 ## 2.5.7
 **Released August 14, 2014**
 
