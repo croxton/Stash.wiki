@@ -9,7 +9,7 @@ The name of the new list
 The name of the original list
 
 ### match = [ _#regex#_ ]
-Match a column in the list against a regular expression. Only rows in the list that match will be appended to the list. 
+Match a column in the list against a regular expression. Only rows in the list that match will be appended to the new list. 
 
 ### against = [ list column ]
 The list column to match against.
