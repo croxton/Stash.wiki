@@ -20,12 +20,18 @@ Follow these steps to setup static caching:
     # START STASH STATIC CACHE
 
     # Exclude image files
-    RewriteCond $1 !\.(gif|jpe?g|png|ico)$ [NC]
+    RewriteCond $1 !\.(gif|jpe?g|png|css|js|ico)$ [NC]
 
     # We only want GET requests
-    RewriteCond %{REQUEST_METHOD} GET
+    RewriteCond %{REQUEST_METHOD} ^GET
 
-    # Exclude CSS/ACT EE URLs and 'preview'
+    # Exclude ACT
+    RewriteCond %{HTTP:ACT} !=^$
+
+    # Exclude AJAX
+    RewriteCond %{HTTP:X-Requested-With} !=XMLHttpRequest
+
+    # Exclude when css, ACT, URL or 'preview' in query string
     RewriteCond %{QUERY_STRING} !^(css|ACT|URL|preview)
 
     # Uncomment this if you want to disable static caching for logged-in users
@@ -49,7 +55,14 @@ Follow these steps to setup static caching:
     # See: http://ellislab.com/expressionengine/user-guide/urls/remove_index.php.html
     # -------------------------------------------------------------------------------
 
-    RewriteCond $1 !\.(gif|jpe?g|png)$ [NC]
+    RewriteBase /
+
+    # Removes index.php from ExpressionEngine URLs
+    RewriteCond %{THE_REQUEST} ^GET.*index\.php [NC]
+    RewriteCond %{REQUEST_URI} !/system/.* [NC]
+    RewriteRule (.*?)index\.php/*(.*) /$1$2 [R=301,NE,L]
+
+    # Directs all EE web requests through the site index file
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^(.*)$ /index.php/$1 [L]
