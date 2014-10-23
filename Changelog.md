@@ -6,7 +6,7 @@ Enhancements
 
 * Improved the way Stash sets embed variables for extended templates. Now variables are created at the instance the embed is parsed. This allows multiple instances of the same extended template to have separate embed variables.
 
-* Improved HTMl compression with `compress="yes"`. Now trims leading and trailing whitespace.
+* Improved HTMl compression with `compress="yes"`.
 
 Features
 * `compress="yes"` and the other string formatting functions can now be used with static caching.
