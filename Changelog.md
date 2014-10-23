@@ -2,7 +2,7 @@
 **Released October 23, 2014**
 
 Enhancements
-* Replaced multiple instances of EE's `assign_variables()` function with more efficient regular expressions. This dramatically improves performance when setting large lists, and speeds up Stash parsing in general. See [#121](/croxton/Stash/issues/121).
+* Replaced multiple instances of EE's `assign_variables()` function with more efficient regular expressions. This dramatically improves performance when setting large lists, and speeds up Stash parsing in general. HT @GDmac - see [#121](/croxton/Stash/issues/121).
 
 * Improved the way Stash sets embed variables for extended templates. Now variables are created at the instance the embed is parsed. This allows multiple instances of the same extended template to have separate embed variables.
 
