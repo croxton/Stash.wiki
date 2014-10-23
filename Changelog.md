@@ -9,7 +9,7 @@ Enhancements
 * Improved HTMl compression with `compress="yes"`. Now trims leading and trailing whitespace.
 
 Features
-* `Compress="yes"` and the other string formatting functions can now be used with static caching.
+* `compress="yes"` and the other string formatting functions can now be used with static caching.
 
 Bug fixes
 * Fixed a bug when using the backspace parameter with `{exp:stash:get_list}` where the trimmed string contains a `}`.
