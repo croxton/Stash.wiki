@@ -1,3 +1,19 @@
+## 2.5.9
+**Released October 23, 2014**
+
+Enhancements
+* Replaced multiple instances of EE's `assign_variables()` function with more efficient regular expressions. This dramatically improves the performance when setting large lists, and Stash parsing in general. See [#121](/croxton/Stash/issues/121)
+
+* Improved the way Stash sets embed variables for extended templates. Now variables are created at the instance the embed is parsed. This allows multiple instances of the same extended template to have separate embed variables.
+
+* Improved HTMl compression with `compress="yes"`. Now trims leading and trailing whitespace.
+
+Features
+* `Compress="yes"` and the other string formatting functions can now be used with static caching.
+
+Bug fixes
+* Fixed a bug when using the backspace parameter with `{exp:stash:get_list}` where the trimmed string contains a `}`.
+
 ## 2.5.8
 **Released September 30, 2014**
 
