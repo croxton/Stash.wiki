@@ -159,7 +159,7 @@ Loads the primary viewModel, compiles and caches the rendered templates as a var
         {/case}
         {/exp:switchee}
 
-### /stash_templates/layouts/page.html
+### /stash_templates/layouts/standard.html
         <!DOCTYPE html>
         <html>
             {sn_head}
