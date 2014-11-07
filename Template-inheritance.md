@@ -14,7 +14,7 @@ In the following example we're using a custom field to optionally choose a 'widg
 ### Stash templates
 
     layouts    
-       standard.html
+       page.html
     viewmodels    
        page_vm.html    
        projects_vm.html    
