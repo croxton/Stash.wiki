@@ -53,7 +53,7 @@ Page views measured over 5 mins, and we want a 15 second pruning interval:
 
 Your crontab line would look something like this, to trigger the pruning script every minute:
 
-    */1 * * * * wget 'http://my_website.com/?ACT=123&key=456&prune=1'
+    */1 * * * * wget -qO- 'http://my_website.com/?ACT=123&key=456&prune=1' >/dev/null 2>&1
 
 When using an external CRON, be sure to disable Stash's default "poor man's cron":
 
