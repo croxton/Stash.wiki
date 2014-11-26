@@ -2,15 +2,15 @@ Outputs the 404 template configured in Design > Templates > Global Preferences, 
 
 ## Simple example
 
-	    {exp:channel:entries 
-	        channel="my_channel"
-	        require_entry="yes"
-	    }
-	        {if no_results}
-	            {exp:stash:not_found}
-	        {/if}
+	{exp:channel:entries 
+	    channel="my_channel"
+	    require_entry="yes"
+	}
+	    {if no_results}
+	        {exp:stash:not_found}
+	    {/if}
 
-	    {/exp:channel:entries}
+	{/exp:channel:entries}
 
 ## Advanced example
 
