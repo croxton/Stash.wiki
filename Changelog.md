@@ -3,6 +3,7 @@
 
 Features
 * Reliable 404 handling with [`{exp:stash:not_found}`](/croxton/Stash/wiki/%7Bexp%3Astash%3Anot_found%7D)
+* Added the `limit=""` parameter to `{exp:stash:split_list}`
 
 ## 2.5.9
 **Released October 23, 2014**
