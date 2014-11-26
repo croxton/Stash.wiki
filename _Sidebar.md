@@ -59,6 +59,7 @@
 * [[{exp:stash:extend}]]  
 * [[{exp:stash:parse}]]   
 * [[{exp:stash:cache}]]   
-* [[{exp:stash:static}]]   
+* [[{exp:stash:static}]]  
+* [[{exp:stash:not_found}]]   
 * [[Short tag syntax]]   
 * [[Using Stash methods in your own add-ons]]
