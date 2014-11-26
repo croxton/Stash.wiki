@@ -14,7 +14,7 @@ Outputs the 404 template configured in `Design > Templates > Global Preferences`
 
 ## Advanced example
 
-ExpressionEngine allocates the special `{if no_results}..{/if}` conditional to the *outermost* module tag in a template which contains nested tag pairs. To address this issue, Stash tags such as `{exp;stash:cache}` accept the `unprefix=""` parameter to effectively 'hide' the conditional from the template parser until the point you actually need to use it.
+ExpressionEngine allocates the special `{if no_results}..{/if}` conditional to the *outermost* module tag in a template which contains nested tag pairs. To address this issue, Stash tags such as `{exp:stash:cache}` accept the `unprefix=""` parameter to effectively 'hide' the conditional from the template parser until the point you actually need to use it.
 
 	{exp:stash:cache unprefix="nested"}
 
