@@ -1,4 +1,4 @@
-Outputs the 404 template configured in `Design > Templates > Global Preferences`, with a 404 header and without changing the URL. An alternative to `{redirect="404"}` which can be problematic when used in native embeds, capturing content with Stash, or with other third-party caching add-ons.
+Outputs the 404 template configured in `Design > Templates > Global Preferences`, with a 404 header and without changing the URL. An alternative to `{redirect="404"}` which can be problematic when used in embeds, capturing content with Stash, or with other third-party caching add-ons.
 
 ## Simple example
 
