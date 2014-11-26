@@ -1,4 +1,4 @@
-Outputs the 404 template configured in Design > Templates > Global Preferences, with a 404 header and without changing the URL.
+Outputs the 404 template configured in `Design > Templates > Global Preferences`, with a 404 header and without changing the URL.
 
 ## Simple example
 
