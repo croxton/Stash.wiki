@@ -1,0 +1,32 @@
+Outputs the 404 template configured in Design > Templates > Global Preferences, with a 404 header and without changing the URL.
+
+## Simple example
+
+	    {exp:channel:entries 
+	        channel="my_channel"
+	        require_entry="yes"
+	    }
+	        {if no_results}
+	            {exp:stash:not_found}
+	        {/if}
+
+	    {/exp:channel:entries}
+
+## Advanced example
+
+As ExpressionEngine allocates the special `{if no_results}..{/if}` conditional to the *outermost* module tag in a template, most Stash tags accept the `unprefix=""` parameter to effectively 'hide' the conditional from the template parser until the point you actually need to use it.
+
+	{exp:stash:cache unprefix="nested"}
+
+	    {exp:stash:embed:views:layout}
+
+	    {exp:channel:entries 
+	        channel="my_channel"
+	        require_entry="yes"
+	    }
+	        {if nested:no_results}
+	            {exp:stash:not_found}
+	        {/if}
+
+	    {/exp:channel:entries}
+	{/exp:stash:cache} 
