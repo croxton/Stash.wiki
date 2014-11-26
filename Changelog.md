@@ -1,3 +1,9 @@
+## 2.6.0
+**Released November 26, 2014**
+
+Features
+* Reliable 404 handling with [`{exp:stash:not_found}`](/croxton/Stash/wiki/%7Bexp%3Astash%3Anot_found%7D)
+
 ## 2.5.9
 **Released October 23, 2014**
 
