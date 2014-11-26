@@ -20,7 +20,7 @@ To address this issue, Stash tags such as `{exp:stash:cache}` accept the `unpref
 
 	{exp:stash:cache unprefix="nested"}
 
-	    {exp:stash:embed:views:layout}
+	    {stash:embed:views:layout}
 
 	    {exp:channel:entries 
 	        channel="my_channel"
