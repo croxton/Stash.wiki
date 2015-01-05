@@ -1,3 +1,10 @@
+## 2.6.1
+**Released January 5, 2015**
+
+Bug fixes
+* Fixed a bug with static cache clearing the entire directory instead of targetted files when using cache-breaking rules. 
+* Corrected a bug in `{exp:stash:cache}` that prevented a custom context being used for cached items.
+
 ## 2.6.0
 **Released November 26, 2014**
 
