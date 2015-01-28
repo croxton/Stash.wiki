@@ -144,7 +144,7 @@ Base wrapper layout. Defines blocks with default markup that we can optionally e
         <main role="main">
             {exp:stash:block name="main"}
                  <article class="body">
-                     {exp:stash:block:body}
+                     {exp:stash:block:body name="body"}
                          <header>
                              {if pg_date_human}<time datetime="{pg_date_machine}">{pg_date_human}</time>{/if}
                              <h2>{pg_title}</h2>
