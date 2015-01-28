@@ -4,15 +4,14 @@ Rather than rely on Switchee or native conditionals for routing logic in your te
 
 Here's an example rule that will route requests to article/[entry url title] to an .article.html template.
 
-    $env_config['resource_router'] = array(
-    	'articles/(:url_title)' => function($router, $url_title) {
-    		if ($url_title->isValidUrlTitle()) {
-    			$router->setTemplate('articles/.article');
-    		} else {
-    			$router->set404();
-    		}
-    	},
-    );
+
+    'articles/(:url_title)' => function($router, $url_title) {
+        if ($url_title->isValidUrlTitle()) {
+            $router->setTemplate('articles/.article');
+        } else {
+            $router->set404();
+        }
+    },
 
 
 ### EE templates
