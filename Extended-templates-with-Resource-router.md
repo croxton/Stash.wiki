@@ -209,17 +209,14 @@ Layout for the sidebar of a single article
 
 	{!-- authors --}
 	{if {exp:stash:list_count name="authors"} > 0}
-	<div class="box">
+	<h3>Authors</h3>
 
-		<h3>Authors</h3>
-
-		<ul class="contacts">
-			{exp:stash:get_list name="authors"}<li>
-				<a href="/people/profile/{url_title}">
-					<h3>{title}</h3>
-					<p>{role}</p>
-				</a>
-			</li>{/exp:stash:get_list}
-		</ul>
-	</div>
+	<ul class="contacts">
+		{exp:stash:get_list name="authors"}<li>
+			<a href="/people/profile/{url_title}">
+				<h3>{title}</h3>
+				<p>{role}</p>
+			</a>
+		</li>{/exp:stash:get_list}
+	</ul>
 	{/if}
