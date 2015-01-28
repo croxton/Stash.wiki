@@ -110,15 +110,11 @@ Display a single article
 		{!-- article fields --}
 		{exp:stash:set type="snippet"}
 
-		    {stash:this_title}{title}{/stash:this_title}
-		    {stash:this_url_title}{url_title}{/stash:this_url_title}
-		    {stash:this_summary}{article_summary}{/stash:this_summary}
-		    {stash:this_body}{article_body}{/stash:this_body}
-		   	{stash:this_date_machine}{entry_date format="%Y-%m-%d %H:%i:%s"}{/stash:this_date_machine}
-		    {stash:this_date_human}{entry_date format="%d %F %Y"}{/stash:this_date_human}
-		    {stash:this_date_y}{entry_date format="%Y"}{/stash:this_date_y}
-			{stash:this_date_m}{entry_date format="%m"}{/stash:this_date_m}
-			{stash:this_date_d}{entry_date format="%d"}{/stash:this_date_d}
+		    {stash:pg_title}{title}{/stash:pg_title}
+		    {stash:pg_summary}{article_summary}{/stash:pg_summary}
+		    {stash:pg_body}{article_body}{/stash:pg_body}
+		    {stash:this_date_machine}{entry_date format="%Y-%m-%d %H:%i:%s"}{/stash:this_date_machine}
+		    {stash:pg_date_human}{entry_date format="%d %F %Y"}{/stash:pg_date_human}
 
 		{/exp:stash:set}
 
