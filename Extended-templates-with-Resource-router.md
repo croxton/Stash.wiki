@@ -25,10 +25,117 @@ https://github.com/rsanchez/resource_router
 
     views
        base.html
-       article.html
+       article_content.html
+       article_side.html
        article_list.html
 
 
+### /templates/default_site/articles/index.html
 
+Capture a list of articles.
 
+	{stash:embed:views:base}
+
+	{!-- extend the main content block --}
+	{exp:stash:extend name="content" with="article_list"}
+
+	{exp:stash:set_list name="articles" parse_tags="yes" parse_depth="2" unprefix="search"}
+		{exp:channel:entries 
+			channel="articles"
+			status="open"
+			limit="10"
+			paginate="bottom"
+			disable="member_data|categories"
+		}
+			{!-- single value fields --}
+			{stash:title}{title}{/stash:title}
+			{stash:url_title}{url_title}{/stash:url_title}
+			{stash:entry_id}{entry_id}{/stash:entry_id}
+			{stash:date}{entry_date}{/stash:date}
+			{stash:date_machine}{entry_date format="%Y-%m-%d %H:%i:%s"}{/stash:date_machine}
+			{stash:date_human}{entry_date format="%d %F %Y"}{/stash:date_human}
+			{stash:summary}{article_summary}{/stash:summary}
+			{stash:body}{article_body}{/stash:body}
+
+			{!-- author --}
+			{exp:stash:set_list:authors name="authors" context="{entry_id}" parse_tags="yes"}
+    			{exp:playa:children field="article_authors" var_prefix="rel" disable="member_data|pagination|categories|custom_fields"}
+    				{stash:title}{rel:title}{/stash:title}
+    				{stash:url_title}{rel:url_title}{/stash:url_title}
+				{/exp:playa:children}
+			{/exp:stash:set_list:authors}
+
+			{!-- pagination --}
+            {paginate}
+                {exp:stash:set_list name="pagination"}
+
+                    {stash:current_page}{current_page}{/stash:current_page}
+                    {stash:total_pages}{total_pages}{/stash:total_pages}
+                        
+                    {pagination_links}
+                        {first_page}{stash:first_page}{pagination_url}{/stash:first_page}{/first_page}
+                        {previous_page}{stash:previous_page}{pagination_url}{/stash:previous_page}{/previous_page}
+                        {next_page}{stash:next_page}{pagination_url}{/stash:next_page}{/next_page}
+                        {last_page}{stash:last_page}{pagination_url}{/stash:last_page}{/last_page}
+                    {/pagination_links}
+
+                {/exp:stash:set_list}
+            {/paginate}
+		{/exp:channel:entries}
+	{/exp:stash:set_list}
   
+
+### /templates/default_site/articles/.article.html
+
+Display a single article
+
+	{stash:embed:views:base}
+
+	{!-- extend body --}
+	{exp:stash:extend name="body" with="views/article"}
+
+	{!-- extend aside --}
+	{exp:stash:extend name="aside" with="views/side/article"}
+
+	{!-- article details --}
+	{exp:channel:entries
+		channel="{segment_2}"
+		status="not closed" 
+	    limit="1" 
+	    disable="member_data|pagination|categories"
+	    url_title="{segment_6}"
+	    dynamic="no"
+	    require_entry="yes"
+	}
+		{!-- article fields --}
+		{exp:stash:set type="snippet"}
+
+		    {stash:this_title}{title}{/stash:this_title}
+		    {stash:this_url_title}{url_title}{/stash:this_url_title}
+		    {stash:this_summary}{article_summary}{/stash:this_summary}
+		    {stash:this_body}{article_body}{/stash:this_body}
+		   	{stash:this_date_machine}{entry_date format="%Y-%m-%d %H:%i:%s"}{/stash:this_date_machine}
+		    {stash:this_date_human}{entry_date format="%d %F %Y"}{/stash:this_date_human}
+		    {stash:this_date_y}{entry_date format="%Y"}{/stash:this_date_y}
+			{stash:this_date_m}{entry_date format="%m"}{/stash:this_date_m}
+			{stash:this_date_d}{entry_date format="%d"}{/stash:this_date_d}
+
+		{/exp:stash:set}
+
+		{!-- page metadata --}
+		{exp:stash:prepend type="snippet"}
+			{stash:pg_titletrail}{title} : {/stash:pg_titletrail}
+			{stash:pg_description}{article_summary}{/stash:pg_description}
+		{/exp:stash:prepend}
+
+		{!-- article authors --}
+	   	{exp:stash:set_list name="authors" parse_tags="yes"}
+		   	{exp:playa:children field="article_authors" var_prefix="rel" disable="member_data|pagination"}
+				{stash:title}{rel:title}{/stash:title}
+				{stash:url_title}{rel:url_title}{/stash:url_title}
+				{stash:img}{rel:person_thumb}{/stash:img}
+				{stash:role}{categories show_group="2" limit="1"}{category_name}{/categories}{/stash:role}
+		   	{/exp:playa:children}
+	   	{/exp:stash:set_list}
+
+	{/exp:channel:entries}
