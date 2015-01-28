@@ -181,6 +181,8 @@ Display a single article
 
 ### /stash_templates/views/article_list.html
 
+Layout for our list of articles
+
     <ol>
         {exp:stash:get_list name="articles"}
         <li>
