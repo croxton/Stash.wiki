@@ -7,7 +7,7 @@ https://github.com/rsanchez/resource_router
     $env_config['resource_router'] = array(
     	'articles/(:url_title)' => function($router, $url_title) {
     		if ($url_title->isValidUrlTitle()) {
-    			$router->setTemplate('resources/.article');
+    			$router->setTemplate('articles/.article');
     		} else {
     			$router->set404();
     		}
