@@ -92,10 +92,10 @@ Display a single article
 	{stash:embed:views:base}
 
 	{!-- extend body --}
-	{exp:stash:extend name="body" with="views/article"}
+	{exp:stash:extend name="body" with="views/article_content"}
 
 	{!-- extend aside --}
-	{exp:stash:extend name="aside" with="views/side/article"}
+	{exp:stash:extend name="aside" with="views/article_side"}
 
 	{!-- article details --}
 	{exp:channel:entries
@@ -122,12 +122,6 @@ Display a single article
 
 		{/exp:stash:set}
 
-		{!-- page metadata --}
-		{exp:stash:prepend type="snippet"}
-			{stash:pg_titletrail}{title} : {/stash:pg_titletrail}
-			{stash:pg_description}{article_summary}{/stash:pg_description}
-		{/exp:stash:prepend}
-
 		{!-- article authors --}
 	   	{exp:stash:set_list name="authors" parse_tags="yes"}
 		   	{exp:playa:children field="article_authors" var_prefix="rel" disable="member_data|pagination"}
@@ -146,7 +140,7 @@ Display a single article
     <html>
 
     <head>
-        <title>{if pg_titletrail}{pg_titletrail} :{if:else}{if pg_title}{pg_title} :{/if}{/if} {site_name}</title>
+        <title>{pg_title} : {site_name}</title>
     </head>
 
     <body>
@@ -165,7 +159,11 @@ Display a single article
         <main role="main">
             {exp:stash:block name="main"}
                  <div class="body">
-                     {exp:stash:body}
+                     {exp:stash:block:body}
+                         <h2>{pg_title</h2>
+                         <p>{pg_summary}</p>
+                         {pg_body}
+                     {/exp:stash:block:body}
                  </div>
                  <aside role="complementary">
                      {exp:stash:aside}
