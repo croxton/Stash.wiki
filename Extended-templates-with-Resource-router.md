@@ -37,7 +37,7 @@ Capture a list of articles.
 	{stash:embed:views:base}
 
 	{!-- extend the main content block --}
-	{exp:stash:extend name="content" with="article_list"}
+	{exp:stash:extend name="main" with="article_list"}
 
 	{exp:stash:set_list name="articles" parse_tags="yes" parse_depth="2" unprefix="search"}
 		{exp:channel:entries 
@@ -139,3 +139,44 @@ Display a single article
 	   	{/exp:stash:set_list}
 
 	{/exp:channel:entries}
+
+### /stash_templates/views/base.html
+
+<!DOCTYPE html>
+    <html>
+
+    <head>
+        <title>{if pg_titletrail}{pg_titletrail} :{if:else}{if pg_title}{pg_title} :{/if}{/if} {site_name}</title>
+    </head>
+
+    <body>
+
+        {!-- main navigation --}
+        <nav role="navigation"> 
+
+        </nav>
+
+        {!-- banner --}
+        <header role="banner"> 
+            <h1>{site_name}</h1>
+        </header>
+
+        {!-- main content --} 
+        <main role="main">
+            {exp:stash:block name="main"}
+                 <div class="body">
+                     {exp:stash:body}
+                 </div>
+                 <aside role="complementary">
+                     {exp:stash:aside}
+                 </aside>
+            {/exp:stash:block}
+        </main>
+
+        {!-- footer--}
+        <footer role="contentinfo">
+
+        </footer>
+
+    </body>
+    </html>
