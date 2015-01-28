@@ -104,7 +104,7 @@ Display a single article.
 		    {stash:pg_title}{title}{/stash:pg_title}
 		    {stash:pg_summary}{article_summary}{/stash:pg_summary}
 		    {stash:pg_body}{article_body}{/stash:pg_body}
-		    {stash:this_date_machine}{entry_date format="%Y-%m-%d %H:%i:%s"}{/stash:this_date_machine}
+		    {stash:pg_date_machine}{entry_date format="%Y-%m-%d %H:%i:%s"}{/stash:pg_date_machine}
 		    {stash:pg_date_human}{entry_date format="%d %F %Y"}{/stash:pg_date_human}
 
 		{/exp:stash:set}
