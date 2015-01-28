@@ -25,20 +25,24 @@ https://github.com/rsanchez/resource_router
 
     views
        base.html
-       article_side.html
        article_list.html
+       article_side.html
 
 
 ### /templates/default_site/articles/index.html
 
-Display s list of articles.
+Display a list of articles.
 
 	{stash:embed:views:base}
 
 	{!-- extend the main content block --}
 	{exp:stash:extend name="main" with="article_list"}
 
-	{exp:stash:set_list name="articles" parse_tags="yes" parse_depth="2" unprefix="search"}
+	{!-- set the page title --}
+	{exp:stash:pg_title type="snippet"}Latest articles{/exp:stash:pg_title}
+
+	{!-- capture a list of articles --}
+	{exp:stash:set_list name="articles" parse_tags="yes" parse_depth="2"}
 		{exp:channel:entries 
 			channel="articles"
 			status="open"
@@ -55,14 +59,6 @@ Display s list of articles.
 			{stash:date_human}{entry_date format="%d %F %Y"}{/stash:date_human}
 			{stash:summary}{article_summary}{/stash:summary}
 			{stash:body}{article_body}{/stash:body}
-
-			{!-- author --}
-			{exp:stash:set_list:authors name="authors" context="{entry_id}" parse_tags="yes"}
-    			{exp:playa:children field="article_authors" var_prefix="rel" disable="member_data|pagination|categories|custom_fields"}
-    				{stash:title}{rel:title}{/stash:title}
-    				{stash:url_title}{rel:url_title}{/stash:url_title}
-				{/exp:playa:children}
-			{/exp:stash:set_list:authors}
 
 			{!-- pagination --}
             {paginate}
@@ -86,23 +82,19 @@ Display s list of articles.
 
 ### /templates/default_site/articles/.article.html
 
-Display a single article
+Display a single article.
 
 	{stash:embed:views:base}
-
-	{!-- extend body --}
-	{exp:stash:extend name="body" with="views/article_content"}
 
 	{!-- extend aside --}
 	{exp:stash:extend name="aside" with="views/article_side"}
 
 	{!-- article details --}
 	{exp:channel:entries
-		channel="{segment_2}"
-		status="not closed" 
+	    channel="articles"
 	    limit="1" 
 	    disable="member_data|pagination|categories"
-	    url_title="{segment_6}"
+	    url_title="{segment_2}"
 	    dynamic="no"
 	    require_entry="yes"
 	}
@@ -117,7 +109,7 @@ Display a single article
 
 		{/exp:stash:set}
 
-		{!-- article authors --}
+		{!-- article authors (playa field) --}
 	   	{exp:stash:set_list name="authors" parse_tags="yes"}
 		   	{exp:playa:children field="article_authors" var_prefix="rel" disable="member_data|pagination"}
 				{stash:title}{rel:title}{/stash:title}
@@ -178,9 +170,9 @@ Display a single article
 
 ### /stash_templates/views/article_list.html
 
-Layout for our list of articles
+Layout for our list of articles.
 
-    <h2>Latest articles</h2>
+    <h2>{pg_title}</h2>
     <ol>
         {exp:stash:get_list name="articles"}
         <li>
@@ -205,7 +197,7 @@ Layout for our list of articles
 
 ### /stash_templates/views/article_side.html
 
-Layout for the sidebar of a single article
+Layout for the sidebar of a single article.
 
 	{!-- authors --}
 	{if {exp:stash:list_count name="authors"} > 0}
