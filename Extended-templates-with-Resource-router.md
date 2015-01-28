@@ -119,7 +119,7 @@ Display a single article.
 
 ### /stash_templates/views/base.html
 
-Base wrapper layout. Defines blocks that we can extend with partial templates.
+Base wrapper layout. Defines blocks with default markup that we can optionally extend with partial templates.
 
     <!DOCTYPE html>
     <html>
