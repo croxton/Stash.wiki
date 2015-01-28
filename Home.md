@@ -29,7 +29,8 @@ This guide is intended to make you immediately productive with Stash, and help y
 ### Template design patterns    
 [[Template Partials]]      
 [[MVVM (Model-View-ViewModel)]]      
-[[Template Inheritance]]    
+[[Template Inheritance]]  
+[[Extended templates with Resource router]]    
 
 ### Tutorials
 [Expressionengine Stash tutorials](http://www.jamessmith.co.uk/articles/expressionengine-stash-tutorials)    
