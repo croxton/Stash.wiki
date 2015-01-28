@@ -32,7 +32,7 @@ https://github.com/rsanchez/resource_router
 
 ### /templates/default_site/articles/index.html
 
-Capture a list of articles.
+Display s list of articles.
 
 	{stash:embed:views:base}
 
@@ -178,3 +178,19 @@ Display a single article
 
     </body>
     </html>
+
+### /stash_templates/views/article_list.html
+
+    <ol id="js-headlines" class="news">
+
+    {exp:stash:get_list name="articles"}<li>
+        <time datetime="{date_machine}">{date_human}</time>
+        <h3><a href="/articles/{url_title}">{title}</a></h3>
+        {if summary}	
+        <p>
+             {summary}
+        </p>
+        {/if}
+    </li>{/exp:stash:get_list}
+
+    </ol>
