@@ -1,8 +1,8 @@
 ### Resource Router
 
-Rather than rely on Switchee or native conditionals for routing logic in your templates, Resource Router by @_rsan is a great way to organise routing in one place and keep your templates simple. Here's an example that will route requests to article/[entry url title] to an .article.html template.
+Rather than rely on Switchee or native conditionals for routing logic in your templates, [Resource Router](https://github.com/rsanchez/resource_router) by @_rsan is a great way to organise routing in one place and keep templates simple and modular. 
 
-https://github.com/rsanchez/resource_router
+Here's an example rule that will route requests to article/[entry url title] to an .article.html template.
 
     $env_config['resource_router'] = array(
     	'articles/(:url_title)' => function($router, $url_title) {
