@@ -25,7 +25,6 @@ https://github.com/rsanchez/resource_router
 
     views
        base.html
-       article_content.html
        article_side.html
        article_list.html
 
@@ -123,7 +122,6 @@ Display a single article
 		   	{exp:playa:children field="article_authors" var_prefix="rel" disable="member_data|pagination"}
 				{stash:title}{rel:title}{/stash:title}
 				{stash:url_title}{rel:url_title}{/stash:url_title}
-				{stash:img}{rel:person_thumb}{/stash:img}
 				{stash:role}{categories show_group="2" limit="1"}{category_name}{/categories}{/stash:role}
 		   	{/exp:playa:children}
 	   	{/exp:stash:set_list}
@@ -195,3 +193,25 @@ Layout for our list of articles
         </li>
         {/exp:stash:get_list}
     </ol>
+
+### /stash_templates/views/article_side.html
+
+Layout for the sidebar of a single article
+
+	{!-- authors --}
+	{if {exp:stash:list_count name="authors"} > 0}
+	<div class="box">
+
+		<h3>Authors</h3>
+
+		<ul class="contacts">
+			{exp:stash:get_list name="authors"}<li>
+				<a href="/people/profile/{url_title}">
+					<h3>{title}</h3>
+					<p>{role}</p>
+				</a>
+			</li>{/exp:stash:get_list}
+		</ul>
+	</div>
+	{/if}
+
