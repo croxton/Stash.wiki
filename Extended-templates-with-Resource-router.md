@@ -136,7 +136,7 @@ Display a single article
 
 ### /stash_templates/views/base.html
 
-<!DOCTYPE html>
+    <!DOCTYPE html>
     <html>
 
     <head>
