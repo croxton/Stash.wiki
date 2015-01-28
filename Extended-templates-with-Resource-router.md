@@ -180,6 +180,7 @@ Display a single article
 
 Layout for our list of articles
 
+    <h2>Latest articles</h2>
     <ol>
         {exp:stash:get_list name="articles"}
         <li>
@@ -193,6 +194,14 @@ Layout for our list of articles
         </li>
         {/exp:stash:get_list}
     </ol>
+
+	{exp:stash:get_list name="pagination" limit="1"}
+	<ul class="pagination pagination--footer">
+	    <li class="pagination-page">Page {current_page} of {total_pages}</li>
+	    {if previous_page}<li class="pagination-prev"><a href="{previous_page}">Prev</a></li>{/if}
+	    {if next_page}<li class="pagination-next"><a href="{next_page}">Next</a></li>{/if}
+	</ul> 
+	{/exp:stash:get_list}
 
 ### /stash_templates/views/article_side.html
 
@@ -214,4 +223,3 @@ Layout for the sidebar of a single article
 		</ul>
 	</div>
 	{/if}
-
