@@ -187,7 +187,7 @@ Layout for our list of articles.
     </ol>
 
 	{exp:stash:get_list name="pagination" limit="1"}
-	<ul class="pagination pagination--footer">
+	<ul class="pagination">
 	    <li class="pagination-page">Page {current_page} of {total_pages}</li>
 	    {if previous_page}<li class="pagination-prev"><a href="{previous_page}">Prev</a></li>{/if}
 	    {if next_page}<li class="pagination-next"><a href="{next_page}">Next</a></li>{/if}
