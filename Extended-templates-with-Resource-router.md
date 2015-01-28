@@ -158,13 +158,16 @@ Display a single article
         {!-- main content --} 
         <main role="main">
             {exp:stash:block name="main"}
-                 <div class="body">
+                 <article class="body">
                      {exp:stash:block:body}
-                         <h2>{pg_title</h2>
-                         <p>{pg_summary}</p>
+                         <header>
+                             {if pg_date_human}<time datetime="{pg_date_machine}">{pg_date_human}</time>{/if}
+                             <h2>{pg_title}</h2>
+                         </header>
+                         {if pg_summary}<p>{pg_summary}</p>{/if}
                          {pg_body}
                      {/exp:stash:block:body}
-                 </div>
+                 </article>
                  <aside role="complementary">
                      {exp:stash:aside}
                  </aside>
