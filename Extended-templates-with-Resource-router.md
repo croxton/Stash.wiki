@@ -27,7 +27,6 @@ Here's an example rule that will route requests to article/[entry url title] to 
        article_list.html
        article_side.html
 
-
 ### /templates/default_site/articles/index.html
 
 Display a list of articles.
@@ -121,6 +120,8 @@ Display a single article.
 
 ### /stash_templates/views/base.html
 
+Base wrapper layout. Defines blocks that we can extend with partial templates.
+
     <!DOCTYPE html>
     <html>
 
@@ -169,7 +170,7 @@ Display a single article.
 
 ### /stash_templates/views/article_list.html
 
-Layout for our list of articles.
+Partial template for our list of articles.
 
     <h2>{pg_title}</h2>
     <ol>
@@ -196,7 +197,7 @@ Layout for our list of articles.
 
 ### /stash_templates/views/article_side.html
 
-Layout for the sidebar of a single article.
+Partial template for the sidebar of a single article.
 
 	{!-- authors --}
 	{if {exp:stash:list_count name="authors"} > 0}
