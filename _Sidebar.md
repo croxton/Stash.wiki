@@ -31,6 +31,7 @@
 * [[Template Partials]]
 * [[MVVM (Model-View-ViewModel)]]  
 * [[Template Inheritance]] 
+* [[Extended templates with Resource router]]    
       
 **Tag reference**
 * [[{exp:stash:set}]]   
