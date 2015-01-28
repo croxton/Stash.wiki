@@ -51,7 +51,6 @@ Display a list of articles.
 			{!-- single value fields --}
 			{stash:title}{title}{/stash:title}
 			{stash:url_title}{url_title}{/stash:url_title}
-			{stash:entry_id}{entry_id}{/stash:entry_id}
 			{stash:date}{entry_date}{/stash:date}
 			{stash:date_machine}{entry_date format="%Y-%m-%d %H:%i:%s"}{/stash:date_machine}
 			{stash:date_human}{entry_date format="%d %F %Y"}{/stash:date_human}
