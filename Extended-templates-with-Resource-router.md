@@ -35,7 +35,7 @@ Display a list of articles.
 
 	{stash:embed:views:base}
 
-	{!-- extend the main content block --}
+	{!-- extend the main content block with a custom template --}
 	{exp:stash:extend name="main" with="article_list"}
 
 	{!-- set the page title --}
@@ -86,10 +86,10 @@ Display a single article.
 
 	{stash:embed:views:base}
 
-	{!-- extend aside --}
+	{!-- extend aside with a custom template --}
 	{exp:stash:extend name="aside" with="views/article_side"}
 
-	{!-- article details --}
+	{!-- capture article data --}
 	{exp:channel:entries
 	    channel="articles"
 	    limit="1" 
