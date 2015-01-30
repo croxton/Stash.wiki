@@ -4,10 +4,10 @@ Rather than rely on Switchee or native conditionals for routing logic in your te
 
 Let's say we wanted a url structure like this:
 
-/articles
+*/articles*    
 Displays a paginated list of articles.
 
-/articles/[entry url title]
+*/articles/[entry url title]*    
 Displays a single article.
 
 Here's a simple example rule that will route requests to article/[entry url title] to an .article.html template.
