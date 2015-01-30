@@ -2,6 +2,14 @@
 
 Rather than rely on Switchee or native conditionals for routing logic in your templates, [Resource Router](https://github.com/rsanchez/resource_router) by @_rsan is a great way to organise routing in one place and keep templates simple and modular. 
 
+Let's say we wanted a url structure like this:
+
+/articles
+Displays a paginated list of articles.
+
+/articles/[entry url title]
+Displays a single article.
+
 Here's a simple example rule that will route requests to article/[entry url title] to an .article.html template.
 
 
