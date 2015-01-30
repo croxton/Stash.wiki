@@ -68,7 +68,7 @@ Display a list of articles.
 
 			{!-- pagination --}
             {paginate}
-                {exp:stash:set_list name="pagination"}
+                {exp:stash:set_list:pagination name="pagination"}
 
                     {stash:current_page}{current_page}{/stash:current_page}
                     {stash:total_pages}{total_pages}{/stash:total_pages}
@@ -80,7 +80,7 @@ Display a list of articles.
                         {last_page}{stash:last_page}{pagination_url}{/stash:last_page}{/last_page}
                     {/pagination_links}
 
-                {/exp:stash:set_list}
+                {/exp:stash:set_list:pagination}
             {/paginate}
 		{/exp:channel:entries}
 	{/exp:stash:set_list}
