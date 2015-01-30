@@ -10,7 +10,7 @@ Let's say we wanted a url structure like this:
 */articles/[entry url title]*    
 - Displays a single article.
 
-Here's a simple example rule that will route requests to article/[entry url title] to an .article.html template.
+We just need a simple rule to route requests to article/[entry url title] to a hidden .article template:
 
 
     'articles/(:url_title)' => function($router, $url_title) {
