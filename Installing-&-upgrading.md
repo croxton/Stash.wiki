@@ -12,7 +12,7 @@
         $assign_to_config['stash_static_basepath'] = '/path/to/static_cache/';
         $assign_to_config['stash_static_url'] = '/static_cache/'; // should be a relative url
         $assign_to_config['stash_static_cache_enabled'] = FALSE; // set to TRUE to enable static caching
-        $assign_to_config['stash_query_strings'] = FALSE; // set to TRUE to cache query strings to db
+        $assign_to_config['stash_query_strings'] = FALSE; // set to TRUE to cache query strings when referencing the current uri with @URI
         $assign_to_config['stash_cookie'] = 'stashid'; // the stash cookie name
         $assign_to_config['stash_cookie_expire'] = 0; // seconds - 0 means expire at end of session
         $assign_to_config['stash_default_scope'] = 'local'; // default variable scope if not specified
