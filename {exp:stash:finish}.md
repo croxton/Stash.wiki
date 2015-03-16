@@ -7,7 +7,7 @@ This tag can be used to perform transformations on the final output of a page, f
 
 ### nocache = [yes | no]
 
-Set to '*no*' to disable nocache escaping and remove un-parsed `{stash:nocache}` markers, including any prefixed nocache markers (optional, default 'yes').
+Set to `nocache="no"` to *disable* nocache escaping and remove un-parsed `{stash:nocache}` markers, including any prefixed nocache markers (optional, default 'yes').
 
 ### compress = [ yes | no ]
 Remove whitespace from the final output (optional, default is 'no').
