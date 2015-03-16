@@ -6,7 +6,12 @@
 ### Don't cache
 **Non-global fragments**: Partials that generate output that is specific to the URI or user.
 
-**Non-addressable pages**: where the URI of a page alone is not sufficent to determine it's interaction state. E.g. forms that POST data, shopping carts, 404 pages.
+**Non-addressable pages**: where the URI of a page alone is not sufficient to determine it's interaction state. E.g. forms that POST data, shopping carts, 404 pages.
+
+**Dynamic content**
+* Search results**
+* User-specific content**
+* Forms
 
 ### Cache planning 
 
