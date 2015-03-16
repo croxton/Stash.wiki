@@ -9,7 +9,7 @@
 **Non-addressable pages**: where the URI of a page alone is not sufficient to determine it's interaction state. E.g. forms that POST data, shopping carts, 404 pages.
 
 **Dynamic content**
-* Search results**
+* Search results
 * User-specific content**
 * Forms
 
