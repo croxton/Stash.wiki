@@ -8,7 +8,7 @@
 
 **Non-addressable pages**: where the URI of a page alone is not sufficient to determine it's interaction state. E.g. forms that POST data, shopping carts, 404 pages.
 
-**Dynamic content**: which is dependent on a user session, form action or search. E.g. Search results, logged-in member data, feedback forms
+**Dynamic content**: which is dependent on a user session, form action or search. E.g. Search results, logged-in member data, contact forms.
 
 ### Cache planning 
 
