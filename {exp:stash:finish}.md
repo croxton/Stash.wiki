@@ -19,19 +19,16 @@ Remove leading / trailing whitespace and line breaks from the output (optional, 
 Strip HTML tags from the output (optional, default is 'no').
 
 ### strip_vars = [ var1 | var2 | var3 ]
-A pipe delimited list of variables to remove from output (optional, default is NULL).
+A pipe delimited list of variables to remove from the output (optional, default is NULL).
 
 ### strip_curly_braces = [ yes | no ]
 Strip curly braces ( { and } ) from the returned variable? (optional, default is 'no').
 
 ### backspace = [ _int_ ]
-Remove an arbitrary number of characters from the end of the returned string.
+Remove an arbitrary number of characters from the end of the returned string (optional).
 
 ### filter = [#(regex capture group)#]
-Return only part of the string designated by the first capture group in a regular expression (optional)
-
-	{!-- strip a trailing pipe character --}
-	{exp:stash:get name="title" filter="#^(.*)\|$#"}
+Return only part of the output designated by the first capture group in a regular expression (optional)
 
 
 
