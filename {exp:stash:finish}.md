@@ -1,4 +1,4 @@
-This tag can be used to perform certain transformations on the final output of a page, from removing unparsed`{stash:nocache}` tags to minifying HTML. Use the tag anywhere in your root (top-level) template.
+This tag can be used to perform transformations on the final output of a page, from removing unparsed `{stash:nocache}` tags to minifying HTML. Use the tag anywhere in your root (top-level) template.
 
     {exp:stash:finish nocache="no" compress="yes"}
 
