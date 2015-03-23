@@ -20,7 +20,7 @@ Then use this formula to calculate the probability:
 
     stash_prune_probability = ((m/i) / p) * 100
 
-#### Examples 
+##### Examples 
 
 Page views measured over 5 mins, and we want a 15 minute pruning interval:
 
