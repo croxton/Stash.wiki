@@ -7,7 +7,7 @@ Bug fixes
 Enhancements
 * Added `stash_default_refresh` config option, to determine the default expiry time of a variable when the `refresh=""` parameter is not used. **Make sure you set this value in your config after upgrading**; previously the default hardcoded value was 1440, it is now 0 (never expires).
 
-* Added `stash_query_strings` config option, to control whether the query string is included in the cache key when caching pages or using the `@URI` pointer. **By default this value is now `FALSE`, so if you relied on this feature previously ensure that make sure to set it to `TRUE`**.
+* Added `stash_query_strings` config option, to control whether the query string is included in the cache key when caching pages or using the `@URI` pointer. **By default this value is now `FALSE`, so if you relied on this feature previously be sure to set it to `TRUE`**.
 
 ## 2.6.1
 **Released January 5, 2015**
