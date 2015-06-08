@@ -22,7 +22,7 @@ The context of the Stash variable or block you are extending (optional).
 ### with = [ _string_ ]
 The Stash embed you wish to inject into the variable or block (required).
 
-### escape = [yes|no]
+### escape = [ yes | no ]
 Escape the Stash embed from caching (optional, default is 'no').
 
 ### stash:my_variable="value"
