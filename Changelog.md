@@ -2,7 +2,7 @@
 **Released June 8, 2015**
 
 Bug fixes
-* Fixed a regression introduced in v2.6.3 where Stash would initiate an unecessary file read for embeds set to `process="start"` even after the template was cached.
+* Fixed a regression introduced in v2.6.3 where Stash would initiate an unnecessary file read for embeds set to `process="start"` even after the template was cached.
 
 Enhancements
 * New `escape` parameter: `{exp:stash:extend name="my_block" with="my_partial" escape="yes"}`, will automatically escape the referenced template from caching, so the partial can be used in templates with or without full page caching.
