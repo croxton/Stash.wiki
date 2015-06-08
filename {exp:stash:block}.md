@@ -17,7 +17,7 @@ Retrieve a variable value. If the variable has no value, the tagdata enclosed by
     	</div>
 	{/exp:stash:block}
 
-Tagparts can optionally be used in place of the name and context parameters for a more concise syntax. For example this creates a variable with the context 'block' and the name 'page_content'.
+A 4th tagpart can optionally be used in place of the `name=""` parameter, for a more concise syntax. For example this creates a variable with the context 'block' and the name 'page_content'.
 
 	{exp:stash:block:page_content}
     	...
