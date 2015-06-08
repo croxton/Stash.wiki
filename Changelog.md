@@ -1,3 +1,23 @@
+## 2.6.4
+**Released June 8, 2015**
+
+Bug fixes
+* Fixed a regression introduced in v2.6.3 where Stash would initiate an unecessary file read for embeds set to `process="start"` even after the template was cached.
+
+Enhancements
+* New `escape` parameter: `{exp:stash:extend name="my:block" escape="yes"}`, will automatically escape the referenced template from caching, so the partial can be used in templates with or without full page caching.
+* New parameters: `logged_in_only="yes"` and `logged_out_only="yes"` for {exp:stash:cache}
+* Automated removal of `{stash:nocache}` tags when caching is disabled or static caching.
+* Feature: `{exp:stash:static}` now accepts the `refresh=""` parameter for time-limited static caching. (Requires Mustash)
+
+## 2.6.3
+**Released May 6, 2015**
+
+Enhancements
+* Add `stash_cookie_enabled` config option, to allow the Stash cookie to be disabled when user-scoped caching is not required.
+* A more concise syntax for defining blocks is now possible using additional tagparts, e.g. `{exp:stash:block:main}...{/exp:stash:block:main}`
+
+
 ## 2.6.2
 **Released March 13, 2015**
 
