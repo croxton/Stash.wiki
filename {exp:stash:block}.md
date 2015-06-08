@@ -25,4 +25,20 @@ A 4th tagpart can optionally be used in place of the `name=""` parameter, for a 
 
 ## Parameters
 
-Accepts the same parameters as [[{exp:stash:get}]]
+Accepts the same parameters as [[{exp:stash:get}]], and:
+
+#### requires = [ [ variable1|variable2|variable3[,...] ]]
+
+Require that one or more variables/blocks to *exist* before the block is output. In the following example the outermost block is only output when the 'alert' variable has a value:
+
+	{exp:stash:block:alert_wrap requires="alert"}
+	<div class="footer-panel">
+		<div class="layout-container">
+			<div class="layout-row">
+				<div class="layout-item col-footer-panel">
+					{exp:stash:get:alert}
+				</div>
+			</div>
+		</div>
+	</div>
+	{/exp:stash:block:alert_wrap}
