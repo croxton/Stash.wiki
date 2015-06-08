@@ -22,4 +22,4 @@ Only cache when the user is logged in.
 Only cache when the user is logged out.
 
 ### save = [ yes | no ]
-Enable or disable caching (default 'yes').
+Enable or disable caching (default="yes").
