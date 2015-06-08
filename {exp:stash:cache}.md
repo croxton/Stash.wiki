@@ -34,10 +34,10 @@ The number of minutes to store the cached variable (optional, default is 0 - nev
 ### replace = [ yes | no ]                
 Do you want the cached variable to be overwritten if it already exists? (optional, default is 'no')
 
-#### logged_out_only = [ yes | no ]
+### logged_out_only = [ yes | no ]
 Only cache when the user is logged in.
 
-#### logged_in_only = [ yes | no ]
+### logged_in_only = [ yes | no ]
 Only cache when the user is logged out.
 
 ### parse_depth = [ _int_ ]
