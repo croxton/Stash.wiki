@@ -36,7 +36,7 @@ Require that one or more variables/blocks *exist* before the block is output. In
 		<div class="layout-container">
 			<div class="layout-row">
 				<div class="layout-item col-footer-panel">
-					{exp:stash:get:alert}
+					{exp:stash:alert}
 				</div>
 			</div>
 		</div>
