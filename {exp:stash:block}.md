@@ -29,7 +29,7 @@ Accepts the same parameters as [[{exp:stash:get}]], and:
 
 #### requires = [ variable1 | variable2 | variable3 [|...] ]
 
-Require that one or more variables/blocks to *exist* before the block is output. In the following example the outermost block is only output when the 'alert' variable has a value:
+Require that one or more variables/blocks *exist* before the block is output. In the following example the outermost block is only output when the 'alert' variable has a value:
 
 	{exp:stash:block:alert_wrap requires="alert"}
 	<div class="footer-panel">
