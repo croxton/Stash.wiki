@@ -15,7 +15,7 @@ Enhancements
 
 Enhancements
 * Add `stash_cookie_enabled` config option, to allow the Stash cookie to be disabled when user-scoped caching is not required.
-* A more concise syntax for defining blocks is now possible using additional tagparts, e.g. `{exp:stash:block:main}...{/exp:stash:block:main}`
+* A more concise syntax for defining blocks is now possible using additional tagparts, e.g. `{exp:stash:block:main}...{/exp:stash:block:main}` defines the block "block:main"
 
 
 ## 2.6.2
