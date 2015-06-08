@@ -12,6 +12,9 @@ The name of your cached variable (optional).
 ### context = [ _string_ ]
 Define a context for your cached variable (optional). This is essentially a prefix for the name. Use to 'tag' your variables, in order to use as a target for cache-breaking.
 
+### refresh = [ _int_ ]
+The number of minutes to store the cache (optional, default is 0 - never). Note that this will only work reliably when using [Mustash and a CRON for cache-pruning](https://github.com/croxton/Stash/wiki/Cache-pruning-configuration#pruning-using-a-cron-job)
+
 ### logged_out_only = [ yes | no ]
 Only cache when the user is logged in.
 
