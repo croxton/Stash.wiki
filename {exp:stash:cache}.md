@@ -80,4 +80,4 @@ Prefix to use with globally namespaced variables parsed by *other* nested tags, 
     {/exp:stash:cache}
 
 
-## `logged_in_only="[ yes | no ]"`
+#### logged_in_only="[ yes | no ]"
