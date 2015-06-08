@@ -11,3 +11,9 @@ The name of your cached variable (optional).
 
 ### context = [ _string_ ]
 Define a context for your cached variable (optional). This is essentially a prefix for the name. Use to 'tag' your variables, in order to use as a target for cache-breaking.
+
+### logged_out_only = [ yes | no ]
+Only cache when the user is logged in.
+
+### logged_in_only = [ yes | no ]
+Only cache when the user is logged out.
