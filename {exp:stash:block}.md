@@ -1,4 +1,4 @@
-Retrieve a variable value. If the variable has no value, the enclosed tagdata is returned.
+Retrieve a variable value. If the variable has no value, the tagdata enclosed by the tag is returned.
 
 	{exp:stash:block name="my_var"}Fallback value{/exp:stash:block}
 
@@ -16,6 +16,12 @@ Retrieve a variable value. If the variable has no value, the enclosed tagdata is
         	</div>
     	</div>
 	{/exp:stash:block}
+
+Tagparts can optionally be used in place of the name and context parameters for a more concise syntax. For example this creates a variable with the context 'block' and the name 'page_content'.
+
+	{exp:stash:block:page_content}
+    	...
+	{/exp:stash:block:page_content}
 
 ## Parameters
 
