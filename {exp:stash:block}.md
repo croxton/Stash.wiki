@@ -27,7 +27,7 @@ A 4th tagpart can optionally be used in place of the `name=""` parameter, for a 
 
 Accepts the same parameters as [[{exp:stash:get}]], and:
 
-#### requires = [ variable1|variable2|variable3[|...] ]
+#### requires = [ variable1 | variable2 | variable3 [|...] ]
 
 Require that one or more variables/blocks to *exist* before the block is output. In the following example the outermost block is only output when the 'alert' variable has a value:
 
