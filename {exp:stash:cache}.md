@@ -34,6 +34,12 @@ The number of minutes to store the cached variable (optional, default is 0 - nev
 ### replace = [ yes | no ]                
 Do you want the cached variable to be overwritten if it already exists? (optional, default is 'no')
 
+#### logged_out_only = [ yes | no ]
+Only cache when the user is logged in.
+
+#### logged_in_only = [ yes | no ]
+Only cache when the user is logged out.
+
 ### parse_depth = [ _int_ ]
 How many passes of the template to make by the parser? (optional, default is 4)
 
@@ -80,4 +86,3 @@ Prefix to use with globally namespaced variables parsed by *other* nested tags, 
     {/exp:stash:cache}
 
 
-#### logged_in_only = [ yes | no ]
