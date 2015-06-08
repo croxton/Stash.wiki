@@ -77,4 +77,7 @@ Prefix to use with globally namespaced variables parsed by *other* nested tags, 
             {/if}
 
         {/exp:channel:entries}
-    {/exp:stash:cach
+    {/exp:stash:cache}
+
+
+## `logged_in_only="[ yes | no ]"`
