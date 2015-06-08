@@ -14,13 +14,16 @@ Or alternatively as a tag pair, appending a 4th tagpart to the tag, variables ca
 ## Parameters
 
 ### name = [ _string_ ]
-The name of the native Stash variable or block that you want to extend.
+The name of the native Stash variable or block that you want to extend (optional).
 
 ### context = [ _string_ ]
-The context of the Stash variable or block you are extending.
+The context of the Stash variable or block you are extending (optional).
 
 ### with = [ _string_ ]
-The Stash embed you wish to inject into the variable or block. 
+The Stash embed you wish to inject into the variable or block (required).
+
+### escape = [yes|no]
+Escape the Stash embed from caching (optional, default is 'no').
 
 ### stash:my_variable="value"
 
