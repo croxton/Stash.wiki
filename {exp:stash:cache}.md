@@ -34,6 +34,9 @@ The number of minutes to store the cached variable (optional, default is 0 - nev
 ### replace = [ yes | no ]                
 Do you want the cached variable to be overwritten if it already exists? (optional, default is 'no')
 
+### save = [ yes | no ]
+Enable or disable caching (default="yes").
+
 ### logged_out_only = [ yes | no ]
 Only cache when the user is logged in.
 
