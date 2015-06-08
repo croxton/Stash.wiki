@@ -7,6 +7,7 @@ Bug fixes
 Enhancements
 * New `escape` parameter: `{exp:stash:extend name="my_block" with="my_partial" escape="yes"}`, will automatically escape the referenced template from caching, so the same partial can be used in templates with or without full page caching.
 * New parameters: `logged_in_only="yes"` and `logged_out_only="yes"` for `{exp:stash:cache}`
+* New parameter `requires="another_block_or_variable"` for `{exp:stash:block}`, to conditionally show the block only when another block or variable has a non-empty value.
 * Automated removal of `{stash:nocache}` tags when caching is disabled or static caching.
 * New feature: `{exp:stash:static}` now accepts the `refresh=""` parameter for time-limited static caching. (Requires Mustash)
 
