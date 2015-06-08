@@ -60,3 +60,21 @@ Parse the tagdata before caching AND after it is retrieved. This can be very use
 
 ### prefix = [ _string_ ]
 Prefix to use in place of 'stash' in `{stash:nocache}` pairs.
+
+### unprefix = [ _string_ ]
+Prefix to use with globally namespaced variables parsed by *other* nested tags, which might otherwise be overwritten by `{exp:stash:cache}`. For example, `{if no_results}` conditionals:
+
+    {exp:stash:cache unprefix="nested"}
+
+        {stash:embed:views:layout}
+
+        {exp:channel:entries 
+            channel="my_channel"
+            require_entry="yes"
+        }
+            {if nested:no_results}
+                {exp:stash:not_found}
+            {/if}
+
+        {/exp:channel:entries}
+    {/exp:stash:cach
