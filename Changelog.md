@@ -1,3 +1,8 @@
+## 2.6.5
+**Released July 16, 2015**
+
+* Stash now isolates it's own recursive template parsing routines to prevent redundant calls to extensions used by other add-ons on the `template_post_parse` and `template_fetch_template` hooks. This has a significant performance benefit for users of Structure in particular, who have large numbers of pages.
+
 ## 2.6.4
 **Released June 8, 2015**
 
