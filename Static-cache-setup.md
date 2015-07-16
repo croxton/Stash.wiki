@@ -68,3 +68,38 @@ Follow these steps to setup static caching:
     RewriteRule ^(.*)$ /index.php/$1 [L]
 
     </IfModule>
+
+### Nginx version
+
+Drop this anywhere in your main location block:
+
+	# BEGIN STATIC CACHE RULES
+	set $cache false;
+
+	# Only serve up cache if this cache file exists
+	if (-f $document_root/static_cache/[site_id]$request_uri/index.html) {
+	    set $cache true;
+	}
+
+	# Don't serve up cache if not GET request
+	if ($request_method != GET) {
+	    set $cache false;
+	}
+
+	# Don't serve up cache if any of these arg names start the query string
+	if ($args ~* ^(css|ACT|URL|preview)) {
+	    set $cache false;
+	}
+
+	# Uncomment this to disable static caching for logged-in users
+	# if ($http_cookie ~ 'exp_sessionid') {
+	#     set $cache false;
+	# }
+
+	# If cache is still enabled, go!
+	if ($cache = true) {
+	    rewrite ^(.*)$ /cache/1$request_uri/index.html break;
+	}
+	# END STATIC CACHE RULES
+
+(source: http://expressionengine.stackexchange.com/questions/32314/how-can-i-set-up-nginx-to-serve-stashs-static-cache)
