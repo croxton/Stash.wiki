@@ -7,7 +7,7 @@
 5. Open your webroot index.php file, find the "CUSTOM CONFIG VALUES" section and add the following lines:
 
         $assign_to_config['stash_file_basepath'] = '/path/to/stash_templates/';
-        $assign_to_config['stash_file_sync'] = TRUE; // set to FALSE for production
+        $assign_to_config['stash_file_sync'] = FALSE; // set to TRUE for development, FALSE for production
         $assign_to_config['stash_file_extensions'] = array('html', 'md', 'css', 'js', 'rss', 'xml');
         $assign_to_config['stash_static_basepath'] = '/path/to/static_cache/';
         $assign_to_config['stash_static_url'] = '/static_cache/'; // should be a relative url
