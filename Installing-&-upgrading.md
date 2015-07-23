@@ -15,8 +15,9 @@
         $assign_to_config['stash_query_strings'] = FALSE; // set to TRUE to cache query strings when referencing the current uri with @URI
         $assign_to_config['stash_cookie'] = 'stashid'; // the stash cookie name
         $assign_to_config['stash_cookie_expire'] = 0; // seconds - 0 means expire at end of session
+        $assign_to_config['stash_cookie_enabled'] = TRUE; // set to FALSE if not using 'user' scope and cache pruning is disabled
         $assign_to_config['stash_default_scope'] = 'local'; // default variable scope if not specified
-        $assign_to_config['stash_default_refresh'] = 1440; // default cache refresh period in minutes
+        $assign_to_config['stash_default_refresh'] = 0; // default cache refresh period in minutes
         $assign_to_config['stash_limit_bots'] = FALSE; // stop database writes by bots to reduce load on busy sites
         $assign_to_config['stash_bots'] = array('bot', 'crawl', 'spider', 'archive', 'search', 'java', 'yahoo', 'teoma');
         $assign_to_config['stash_prune_enabled'] = TRUE; // set FALSE if you trigger pruning with a CRON/scheduled task (via Mustash API)
