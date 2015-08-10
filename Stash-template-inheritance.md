@@ -1,6 +1,6 @@
 The Stash template inheritance pattern allows you to build a base "skeleton" template that contains all the common elements of your site and defines variables and blocks that can be populated with content and that child templates can optionally override ("extend"). 
 
-It can be combined with the powerful routing add-on [Resource Router (https://github.com/rsanchez/resource_router) by @_rsan to allow you to create simple modular templates.
+It can be combined with the powerful routing add-on [Resource Router] (https://github.com/rsanchez/resource_router) by @_rsan to allow you to create simple modular templates.
 
 An illustrated introduction to the concept can be found here:
 
