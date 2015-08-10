@@ -31,7 +31,7 @@ This guide is intended to make you immediately productive with Stash, and help y
 ##### Recommended approach
 [[Stash template inheritance]]
 
-##### Legacy patterns   
+##### Legacy examples   
 [[Template Partials]]      
 [[MVVM (Model-View-ViewModel)]]      
 [[Template Inheritance]]  
