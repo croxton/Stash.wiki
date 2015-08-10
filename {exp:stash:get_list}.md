@@ -43,7 +43,7 @@ Offset from 0. Pass a fraction, e.g. `1/3` to offset from a fraction of the abso
 Limit the number of rows returned. Pass a fraction, e.g. `1/3`  to limit to a fraction of the absolute count. (optional). 
 
 ### slice = [ _int_ offset [,_int_ length] ]
-Slice the list array *before* order/sort/limit are applied.
+Slice the list array *before* limit/offset and other filters are applied, but *after* orderby/sort has been applied.
  
 If *offset* is non-negative, the sequence will start at that offset in the array. If offset is negative, the sequence will start that far from the end of the array.
 
