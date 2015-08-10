@@ -26,7 +26,12 @@ This guide is intended to make you immediately productive with Stash, and help y
 [[Mustash plugin development]]    
 [[Mustash API]]      
 
-### Template design patterns    
+### Template design patterns 
+
+#### Recommended approach
+[[Stash template inheritance]]
+
+#### Legacy patterns   
 [[Template Partials]]      
 [[MVVM (Model-View-ViewModel)]]      
 [[Template Inheritance]]  
