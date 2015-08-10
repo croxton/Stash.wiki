@@ -28,7 +28,7 @@
 * [[Mustash API]]    
 
 **Template design patterns**
-* [[Stash template partials]]    
+* [[Stash template inheritance]]    
 * [[Legacy template design patterns]]   
       
 **Tag reference**
