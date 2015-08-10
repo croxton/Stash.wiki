@@ -1,3 +1,10 @@
+## 2.6.6
+**Released August 10, 2015**
+
+* Fixed a regression introduced in 2.6.5 where static cached pages were not fully parsed by third party add-ons that make use of the `template_post_parse` hook.
+
+Bug fixes
+
 ## 2.6.5
 **Released July 16, 2015**
 
