@@ -28,10 +28,8 @@
 * [[Mustash API]]    
 
 **Template design patterns**
-* [[Template Partials]]
-* [[MVVM (Model-View-ViewModel)]]  
-* [[Template Inheritance]] 
-* [[Extended templates with Resource router]]    
+* [[Stash template partials]]    
+* [[Legacy template design patterns]]   
       
 **Tag reference**
 * [[{exp:stash:set}]]   
