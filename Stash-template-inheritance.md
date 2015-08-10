@@ -7,4 +7,4 @@ An illustrated introduction to the concept can be found here:
 [![Stash Template Inheritance](https://speakerd.s3.amazonaws.com/presentations/14b4cadb41a04cfa8272a931f7191fc7/slide_0.jpg)](
 https://speakerdeck.com/croxton/stash-template-inheritance)
 
-A [full implementation](https://github.com/croxton/ee_zen_garden/tree/develop/vendors/croxton/stash_template_inheritance) of the pattern was created as part of the [EE Zen Garden challenge](https://github.com/croxton/ee_zen_garden).
+A [full implementation](https://github.com/croxton/ee_zen_garden/tree/develop/vendors/croxton/stash_template_inheritance) of this pattern, with working code that you can dissect, was created as part of the [EE Zen Garden challenge](https://github.com/croxton/ee_zen_garden).
