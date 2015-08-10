@@ -1,0 +1,1 @@
+Various approaches to the 'template partials' template design pattern:
