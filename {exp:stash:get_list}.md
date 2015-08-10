@@ -42,6 +42,13 @@ Offset from 0. Pass a fraction, e.g. `1/3` to offset from a fraction of the abso
 ### limit = [ _int_ | _fraction_]
 Limit the number of rows returned. Pass a fraction, e.g. `1/3`  to limit to a fraction of the absolute count. (optional). 
 
+### slice = [ _int_ offset [,_int_ length] ]
+Slice the list array *before* order/sort/limit are applied.
+ 
+If *offset* is non-negative, the sequence will start at that offset in the array. If offset is negative, the sequence will start that far from the end of the array.
+
+If *length* is given and is positive, then the sequence will have up to that many elements in it. If the array is shorter than the length, then only the available array elements will be present. If length is given and is negative then the sequence will stop that many elements from the end of the array. If it is omitted, then the sequence will have everything from offset up until the end of the array.
+
 ### match = [ #regex# ]
 Match a column in the list against a regular expression. Only rows in the list that match will be returned.
 
