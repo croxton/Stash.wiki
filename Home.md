@@ -28,10 +28,10 @@ This guide is intended to make you immediately productive with Stash, and help y
 
 ### Template design patterns 
 
-#### Recommended approach
+##### Recommended approach
 [[Stash template inheritance]]
 
-#### Legacy patterns   
+##### Legacy patterns   
 [[Template Partials]]      
 [[MVVM (Model-View-ViewModel)]]      
 [[Template Inheritance]]  
