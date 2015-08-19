@@ -14,7 +14,9 @@ The plugin requires Varnish to be installed on your server, and that some specia
 
 * If you have renamed `admin.php`, change the references to it in the code below with the new filename.
 
-* You may want to customise the TTL and grace periods
+* You may want to customise the TTL and grace periods.
+
+* You may wish to add additional paths to be excluded from caching, e.g `/members`.
 
         # Configure backend with probing
         backend default {
