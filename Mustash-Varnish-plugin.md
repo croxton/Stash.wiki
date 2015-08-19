@@ -127,7 +127,13 @@ The plugin requires Varnish to be installed on your server, and that some specia
         	}
 
         	# Our cache TTL
-            set beresp.ttl = 5m;
+            if (bereq.url ~ "\.(js|css|jpg|jpeg|png|gif|gz|tgz|bz2|tbz|mp3|ogg|swf|pdf|ico)$" && ! (req.url ~ "\.(php)") ) {
+                /* TTL for static files */
+                set beresp.ttl = 20m;
+            } else {
+                /* standard TTL */
+                set beresp.ttl = 5m;
+            }
             
             # Grace period
             set beresp.grace = 1h;
