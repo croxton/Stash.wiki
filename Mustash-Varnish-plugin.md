@@ -8,6 +8,8 @@ The plugin requires Varnish to be installed on your server, and that some specia
 
 ### default.vcl
 
+* This config is for Varnish 3.x. You will need to rename the `vcl_fetch` directive to `vcl_backend_response` in Varnish 4.x
+
 * If you have set a custom `cookie_prefix` in your site config, change `exp_sessionid` to `your_prefix_sessionid` in the code below.
 
 * If you have renamed `admin.php`, change the references to it in the code below with the new filename.
