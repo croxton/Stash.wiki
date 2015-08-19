@@ -190,4 +190,4 @@ On the advanced configuration page:
 * Set Memory Cache to 250M (can go up to 2G, depends on how big site is and how much memory you have available).
 * Add these URLs using the 'URL opt-out' field: `admin\.php` and `ACT=`. (Add any other URLs you want to exclude from caching, e.g. 'system' if you still have that in your webroot).
 
-Now you will need to customize `/etc/varnish/default.vcl`. Unixy's `default.vcl` contains some additional includes that you should leave in the config, but you should be able to copy and pasted the relevant rules from the config above.
+Now you will need to customize `/etc/varnish/default.vcl`. Unixy's `default.vcl` contains some additional includes that you should leave in the config, but you should be able to copy and pasted the relevant rules from the config above. Restart Varnish (from WHM control panel) after editing default.vcl.
