@@ -12,6 +12,8 @@ The plugin requires Varnish to be installed on your server, and that some specia
 
 * If you have renamed `admin.php`, change the references to it in the code below with the new filename.
 
+* You may want to customise the TTL and grace periods
+
         # Configure backend with probing
         backend default {
             .host = "127.0.0.1";
