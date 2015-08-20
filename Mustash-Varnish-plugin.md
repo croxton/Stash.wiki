@@ -18,347 +18,347 @@ The plugin requires Varnish to be installed on your server, and that some specia
 
 ####Varnish 3.x
 
-        # Configure backend with probing
-        backend default {
-            .host = "127.0.0.1";
-            .port = "8080";
-            .probe = { 
-                .url = "/";
-                .timeout = 34 ms; 
-                .interval = 1s; 
-                .window = 10;
-                .threshold = 8;
-            }
+    # Configure backend with probing
+    backend default {
+        .host = "127.0.0.1";
+        .port = "8080";
+        .probe = { 
+            .url = "/";
+            .timeout = 34 ms; 
+            .interval = 1s; 
+            .window = 10;
+            .threshold = 8;
         }
+    }
 
-        sub vcl_recv {
+    sub vcl_recv {
 
-        	# Request headers from user
-        	
-          	# Forward client IP to backend
-          	remove req.http.X-Forwarded-For;
-        	set req.http.X-Forwarded-For = client.ip;
-          	
-            # Properly handle different encoding types
-        	if (req.http.Accept-Encoding) {
-            	if (req.url ~ "\.(jpg|jpeg|png|gif|gz|tgz|bz2|tbz|mp3|ogg|swf|ico)$") {
-                	# No point in compressing these
-                	remove req.http.Accept-Encoding;
-            	} elsif (req.http.Accept-Encoding ~ "gzip") {
-                	set req.http.Accept-Encoding = "gzip";
-            	} elsif (req.http.Accept-Encoding ~ "deflate") {
-                	set req.http.Accept-Encoding = "deflate";
-            	} else {
-                	# unkown algorithm
-                	remove req.http.Accept-Encoding;
-            	}
-        	}
-          
-            # Clear the cache for an entire domain
-        	if (req.request == "EE_PURGE") {
-            	ban("req.url ~ ^/.*$ && req.http.host == "+req.http.host);
-            	error 200 "Purged";
-        	}
-
-        	# Clear any cached object that matches the exact req.url
-        	if (req.request == "EE_PURGE_URL") {
-            	ban("req.url == "+req.url+" && req.http.host == "+req.http.host);
-            	error 200 "Purged";
-        	}
-          
-          	# Only deal with GET and HEAD by default - don't cache dynamic content
-          	if (req.request != "GET" && req.request != "HEAD") {
-          		return (pass);
-          	}
-          
-          	# Don't cache these paths
-          	# Don't cache Expressionengine logged-in user sessions
-          	if (req.url ~ "^/admin\.php" ||
-          		req.url ~ "ACT=" ||
-          		req.http.Cookie ~ "exp_sessionid") 	
-          	{
-        		return (pass);
-          	}
-          		
-          	# Remove cookies
-          	unset req.http.Cookie;
-
-          	# Allow a grace period for offering "stale" data in case backend lags
-        	if (req.backend.healthy) {
-            	set req.grace = 30s;
-          	} else {
-            	set req.grace = 1h;
-          	}	
-          
-          	return (lookup);
-        }
-
-        sub vcl_fetch {
-
-        	# Response headers from backend 
-
-        	# These status codes should always pass through and never cache
-        	if (beresp.status == 503 || beresp.status == 500) {
-            	set beresp.http.X-Cacheable = "NO: beresp.status";
-            	set beresp.http.X-Cacheable-status = beresp.status;
-            	return (hit_for_pass);
-        	}
-        	if (beresp.status == 404) {
-            	set beresp.http.magicmarker = "1";
-            	set beresp.http.X-Cacheable = "YES";
-            	set beresp.ttl = 20s;
-           	 	return (deliver);
-        	}
-
-        	# Marker for vcl_deliver to reset age:
-        	set beresp.http.magicmarker = "1";
-        	
-        	# Check if the requested page is cacheable
-        	if (bereq.url !~ "^/admin\.php" && 
-        		bereq.url !~ "ACT=" && 
-        		bereq.http.Cookie !~ "exp_sessionid" &&
-        		(bereq.request ~ "GET" || bereq.request ~ "HEAD")) {
-        			
-        			/* Remove set-cookies from response */
-        			unset beresp.http.set-cookie;
-        			set beresp.http.X-Cacheable = "YES";
-        		
-        			/* Remove expires header from response */    
-        			unset beresp.http.expires;
-        	}
-        	else
-        	{
-        		set beresp.http.X-Cacheable = "NO";
-        	}
-
-        	# Our cache TTL
-            if (bereq.url ~ "\.(js|css|jpg|jpeg|png|gif|gz|tgz|bz2|tbz|mp3|ogg|swf|pdf|ico)$" && ! (req.url ~ "\.(php)") ) {
-                /* TTL for static files */
-                set beresp.ttl = 20m;
+        # Request headers from user
+        
+        # Forward client IP to backend
+        remove req.http.X-Forwarded-For;
+        set req.http.X-Forwarded-For = client.ip;
+        
+        # Properly handle different encoding types
+        if (req.http.Accept-Encoding) {
+            if (req.url ~ "\.(jpg|jpeg|png|gif|gz|tgz|bz2|tbz|mp3|ogg|swf|ico)$") {
+                # No point in compressing these
+                remove req.http.Accept-Encoding;
+            } elsif (req.http.Accept-Encoding ~ "gzip") {
+                set req.http.Accept-Encoding = "gzip";
+            } elsif (req.http.Accept-Encoding ~ "deflate") {
+                set req.http.Accept-Encoding = "deflate";
             } else {
-                /* standard TTL */
-                set beresp.ttl = 5m;
+                # unkown algorithm
+                remove req.http.Accept-Encoding;
             }
+        }
+      
+        # Clear the cache for an entire domain
+        if (req.request == "EE_PURGE") {
+            ban("req.url ~ ^/.*$ && req.http.host == "+req.http.host);
+            error 200 "Purged";
+        }
+
+        # Clear any cached object that matches the exact req.url
+        if (req.request == "EE_PURGE_URL") {
+            ban("req.url == "+req.url+" && req.http.host == "+req.http.host);
+            error 200 "Purged";
+        }
+      
+        # Only deal with GET and HEAD by default - don't cache dynamic content
+        if (req.request != "GET" && req.request != "HEAD") {
+            return (pass);
+        }
+      
+        # Don't cache these paths
+        # Don't cache Expressionengine logged-in user sessions
+        if (req.url ~ "^/admin\.php" ||
+            req.url ~ "ACT=" ||
+            req.http.Cookie ~ "exp_sessionid")  
+        {
+            return (pass);
+        }
             
-            # Grace period
-            set beresp.grace = 1h;
+        # Remove cookies
+        unset req.http.Cookie;
 
-            return(deliver);
+        # Allow a grace period for offering "stale" data in case backend lags
+        if (req.backend.healthy) {
+            set req.grace = 30s;
+        } else {
+            set req.grace = 1h;
+        }   
+      
+        return (lookup);
+    }
+
+    sub vcl_fetch {
+
+        # Response headers from backend 
+
+        # These status codes should always pass through and never cache
+        if (beresp.status == 503 || beresp.status == 500) {
+            set beresp.http.X-Cacheable = "NO: beresp.status";
+            set beresp.http.X-Cacheable-status = beresp.status;
+            return (hit_for_pass);
+        }
+        if (beresp.status == 404) {
+            set beresp.http.magicmarker = "1";
+            set beresp.http.X-Cacheable = "YES";
+            set beresp.ttl = 20s;
+            return (deliver);
         }
 
-        sub vcl_deliver {
-        	
-        	# From http://varnish-cache.org/wiki/VCLExampleLongerCaching
-          	if (resp.http.magicmarker) {
-             	/* Remove the magic marker */
-             	unset resp.http.magicmarker;
-
-             	/* By definition we have a fresh object */
-             	set resp.http.age = "0";
-           	}
-
-           	# Add cache hit data
-        	if (obj.hits > 0) {
-             	# if hit add hit count
-             	set resp.http.X-Cache = "HIT";
-             	set resp.http.X-Cache-Hits = obj.hits;
-        	}
-        	else 
-        	{
-        		set resp.http.X-Cache = "MISS";
-           	}
-
-           	# Add cache object url
-           	set resp.http.X-Url = req.url;
-           
-        	return (deliver);
+        # Marker for vcl_deliver to reset age:
+        set beresp.http.magicmarker = "1";
+        
+        # Check if the requested page is cacheable
+        if (bereq.url !~ "^/admin\.php" && 
+            bereq.url !~ "ACT=" && 
+            bereq.http.Cookie !~ "exp_sessionid" &&
+            (bereq.request ~ "GET" || bereq.request ~ "HEAD")) {
+                
+                /* Remove set-cookies from response */
+                unset beresp.http.set-cookie;
+                set beresp.http.X-Cacheable = "YES";
+            
+                /* Remove expires header from response */    
+                unset beresp.http.expires;
         }
+        else
+        {
+            set beresp.http.X-Cacheable = "NO";
+        }
+
+        # Our cache TTL
+        if (bereq.url ~ "\.(js|css|jpg|jpeg|png|gif|gz|tgz|bz2|tbz|mp3|ogg|swf|pdf|ico)$" && ! (req.url ~ "\.(php)") ) {
+            /* TTL for static files */
+            set beresp.ttl = 20m;
+        } else {
+            /* standard TTL */
+            set beresp.ttl = 5m;
+        }
+        
+        # Grace period
+        set beresp.grace = 1h;
+
+        return(deliver);
+    }
+
+    sub vcl_deliver {
+        
+        # From http://varnish-cache.org/wiki/VCLExampleLongerCaching
+        if (resp.http.magicmarker) {
+            /* Remove the magic marker */
+            unset resp.http.magicmarker;
+
+            /* By definition we have a fresh object */
+            set resp.http.age = "0";
+        }
+
+        # Add cache hit data
+        if (obj.hits > 0) {
+            # if hit add hit count
+            set resp.http.X-Cache = "HIT";
+            set resp.http.X-Cache-Hits = obj.hits;
+        }
+        else 
+        {
+            set resp.http.X-Cache = "MISS";
+        }
+
+        # Add cache object url
+        set resp.http.X-Url = req.url;
+       
+        return (deliver);
+    }
 
 ####Varnish 4.x
 
-        import std;
+    import std;
 
-        # Configure backend with probing
-        backend default {
-            .host = "127.0.0.1";
-            .port = "8080";
-            .probe = { 
-                .url = "/";
-                .timeout = 34 ms; 
-                .interval = 1s; 
-                .window = 10;
-                .threshold = 8;
+    # Configure backend with probing
+    backend default {
+        .host = "127.0.0.1";
+        .port = "8080";
+        .probe = { 
+            .url = "/";
+            .timeout = 34 ms; 
+            .interval = 1s; 
+            .window = 10;
+            .threshold = 8;
+        }
+    }
+
+    sub vcl_recv {
+
+        # Request headers from user
+        
+        # Forward client IP to backend
+        remove req.http.X-Forwarded-For;
+        set req.http.X-Forwarded-For = client.ip;
+        
+        # Properly handle different encoding types
+        if (req.http.Accept-Encoding) {
+            if (req.url ~ "\.(jpg|jpeg|png|gif|gz|tgz|bz2|tbz|mp3|ogg|swf|ico)$") {
+                # No point in compressing these
+                remove req.http.Accept-Encoding;
+            } elsif (req.http.Accept-Encoding ~ "gzip") {
+                set req.http.Accept-Encoding = "gzip";
+            } elsif (req.http.Accept-Encoding ~ "deflate") {
+                set req.http.Accept-Encoding = "deflate";
+            } else {
+                # unkown algorithm
+                remove req.http.Accept-Encoding;
             }
         }
-
-        sub vcl_recv {
-
-            # Request headers from user
-            
-            # Forward client IP to backend
-            remove req.http.X-Forwarded-For;
-            set req.http.X-Forwarded-For = client.ip;
-            
-            # Properly handle different encoding types
-            if (req.http.Accept-Encoding) {
-                if (req.url ~ "\.(jpg|jpeg|png|gif|gz|tgz|bz2|tbz|mp3|ogg|swf|ico)$") {
-                    # No point in compressing these
-                    remove req.http.Accept-Encoding;
-                } elsif (req.http.Accept-Encoding ~ "gzip") {
-                    set req.http.Accept-Encoding = "gzip";
-                } elsif (req.http.Accept-Encoding ~ "deflate") {
-                    set req.http.Accept-Encoding = "deflate";
-                } else {
-                    # unkown algorithm
-                    remove req.http.Accept-Encoding;
-                }
-            }
-          
-            # Clear the cache for an entire domain
-            if (req.request == "EE_PURGE") {
-                ban("req.url ~ ^/.*$ && req.http.host == "+req.http.host);
-                error 200 "Purged";
-            }
-
-            # Clear any cached object that matches the exact req.url
-            if (req.request == "EE_PURGE_URL") {
-                ban("req.url == "+req.url+" && req.http.host == "+req.http.host);
-                error 200 "Purged";
-            }
-          
-            # Only deal with GET and HEAD by default - don't cache dynamic content
-            if (req.request != "GET" && req.request != "HEAD") {
-                return (pass);
-            }
-          
-            # Don't cache these paths
-            # Don't cache Expressionengine logged-in user sessions
-            if (req.url ~ "^/admin\.php" ||
-                req.url ~ "ACT=" ||
-                req.http.Cookie ~ "exp_sessionid")  
-            {
-                return (pass);
-            }
-                
-            # Remove cookies
-            unset req.http.Cookie;
-
-            # Set default grace
-            set req.http.grace = "none";
-          
-            return (lookup);
+      
+        # Clear the cache for an entire domain
+        if (req.request == "EE_PURGE") {
+            ban("req.url ~ ^/.*$ && req.http.host == "+req.http.host);
+            error 200 "Purged";
         }
 
-        sub vcl_backend_response {
+        # Clear any cached object that matches the exact req.url
+        if (req.request == "EE_PURGE_URL") {
+            ban("req.url == "+req.url+" && req.http.host == "+req.http.host);
+            error 200 "Purged";
+        }
+      
+        # Only deal with GET and HEAD by default - don't cache dynamic content
+        if (req.request != "GET" && req.request != "HEAD") {
+            return (pass);
+        }
+      
+        # Don't cache these paths
+        # Don't cache Expressionengine logged-in user sessions
+        if (req.url ~ "^/admin\.php" ||
+            req.url ~ "ACT=" ||
+            req.http.Cookie ~ "exp_sessionid")  
+        {
+            return (pass);
+        }
+            
+        # Remove cookies
+        unset req.http.Cookie;
 
-            # Response headers from backend 
+        # Set default grace
+        set req.http.grace = "none";
+      
+        return (lookup);
+    }
 
-            # These status codes should always pass through and never cache
-            if (beresp.status == 503 || beresp.status == 500) {
-                set beresp.http.X-Cacheable = "NO: beresp.status";
-                set beresp.http.X-Cacheable-status = beresp.status;
-                return (hit_for_pass);
-            }
-            if (beresp.status == 404) {
-                set beresp.http.magicmarker = "1";
-                set beresp.http.X-Cacheable = "YES";
-                set beresp.ttl = 20s;
-                return (deliver);
-            }
+    sub vcl_backend_response {
 
-            # Marker for vcl_deliver to reset age:
+        # Response headers from backend 
+
+        # These status codes should always pass through and never cache
+        if (beresp.status == 503 || beresp.status == 500) {
+            set beresp.http.X-Cacheable = "NO: beresp.status";
+            set beresp.http.X-Cacheable-status = beresp.status;
+            return (hit_for_pass);
+        }
+        if (beresp.status == 404) {
             set beresp.http.magicmarker = "1";
-            
-            # Check if the requested page is cacheable
-            if (bereq.url !~ "^/admin\.php" && 
-                bereq.url !~ "ACT=" && 
-                bereq.http.Cookie !~ "exp_sessionid" &&
-                (bereq.request ~ "GET" || bereq.request ~ "HEAD")) {
-                    
-                    /* Remove set-cookies from response */
-                    unset beresp.http.set-cookie;
-                    set beresp.http.X-Cacheable = "YES";
-                
-                    /* Remove expires header from response */    
-                    unset beresp.http.expires;
-            }
-            else
-            {
-                set beresp.http.X-Cacheable = "NO";
-            }
-
-            # Our cache TTL
-            if (bereq.url ~ "\.(js|css|jpg|jpeg|png|gif|gz|tgz|bz2|tbz|mp3|ogg|swf|pdf|ico)$" && ! (req.url ~ "\.(php)") ) {
-                /* TTL for static files */
-                set beresp.ttl = 20m;
-            } else {
-                /* standard TTL */
-                set beresp.ttl = 5m;
-            }
-            
-            # Grace period on incoming objects
-            set beresp.grace = 1h;
-
-            return(deliver);
-        }
-
-        sub vcl_hit {
-            if (obj.ttl >= 0s) {
-                # normal hit
-                return (deliver);
-            }
-            # We have no fresh fish. Lets look at the stale ones.
-            if (std.healthy(req.backend_hint)) {
-                # Backend is healthy. Limit age to 10s.
-                if (obj.ttl + 10s > 0s) {
-                    set req.http.grace = "normal(limited)";
-                    return (deliver);
-                } else {
-                    # No candidate for grace. Fetch a fresh object.
-                    return(fetch);
-                }
-            } else {
-                # backend unhealthy - use full grace
-                if (obj.ttl + obj.grace > 0s) {
-                    set req.http.grace = "full";
-                    return (deliver);
-                } else {
-                    # no graced object.
-                    return (fetch);
-                }
-            }
-        }
-
-        sub vcl_deliver {
-            
-            # From http://varnish-cache.org/wiki/VCLExampleLongerCaching
-            if (resp.http.magicmarker) {
-                /* Remove the magic marker */
-                unset resp.http.magicmarker;
-
-                /* By definition we have a fresh object */
-                set resp.http.age = "0";
-            }
-
-            # Add cache hit data
-            if (obj.hits > 0) {
-                # if hit add hit count
-                set resp.http.X-Cache = "HIT";
-                set resp.http.X-Cache-Hits = obj.hits;
-            }
-            else 
-            {
-                set resp.http.X-Cache = "MISS";
-            }
-
-            # Add cache object url
-            set resp.http.X-Url = req.url;
-
-            # Copy grace header from request
-            set resp.http.grace = req.http.grace;
-           
+            set beresp.http.X-Cacheable = "YES";
+            set beresp.ttl = 20s;
             return (deliver);
         }
+
+        # Marker for vcl_deliver to reset age:
+        set beresp.http.magicmarker = "1";
+        
+        # Check if the requested page is cacheable
+        if (bereq.url !~ "^/admin\.php" && 
+            bereq.url !~ "ACT=" && 
+            bereq.http.Cookie !~ "exp_sessionid" &&
+            (bereq.request ~ "GET" || bereq.request ~ "HEAD")) {
+                
+                /* Remove set-cookies from response */
+                unset beresp.http.set-cookie;
+                set beresp.http.X-Cacheable = "YES";
+            
+                /* Remove expires header from response */    
+                unset beresp.http.expires;
+        }
+        else
+        {
+            set beresp.http.X-Cacheable = "NO";
+        }
+
+        # Our cache TTL
+        if (bereq.url ~ "\.(js|css|jpg|jpeg|png|gif|gz|tgz|bz2|tbz|mp3|ogg|swf|pdf|ico)$" && ! (req.url ~ "\.(php)") ) {
+            /* TTL for static files */
+            set beresp.ttl = 20m;
+        } else {
+            /* standard TTL */
+            set beresp.ttl = 5m;
+        }
+        
+        # Grace period on incoming objects
+        set beresp.grace = 1h;
+
+        return(deliver);
+    }
+
+    sub vcl_hit {
+        if (obj.ttl >= 0s) {
+            # normal hit
+            return (deliver);
+        }
+        # We have no fresh fish. Lets look at the stale ones.
+        if (std.healthy(req.backend_hint)) {
+            # Backend is healthy. Limit age to 10s.
+            if (obj.ttl + 10s > 0s) {
+                set req.http.grace = "normal(limited)";
+                return (deliver);
+            } else {
+                # No candidate for grace. Fetch a fresh object.
+                return(fetch);
+            }
+        } else {
+            # backend unhealthy - use full grace
+            if (obj.ttl + obj.grace > 0s) {
+                set req.http.grace = "full";
+                return (deliver);
+            } else {
+                # no graced object.
+                return (fetch);
+            }
+        }
+    }
+
+    sub vcl_deliver {
+        
+        # From http://varnish-cache.org/wiki/VCLExampleLongerCaching
+        if (resp.http.magicmarker) {
+            /* Remove the magic marker */
+            unset resp.http.magicmarker;
+
+            /* By definition we have a fresh object */
+            set resp.http.age = "0";
+        }
+
+        # Add cache hit data
+        if (obj.hits > 0) {
+            # if hit add hit count
+            set resp.http.X-Cache = "HIT";
+            set resp.http.X-Cache-Hits = obj.hits;
+        }
+        else 
+        {
+            set resp.http.X-Cache = "MISS";
+        }
+
+        # Add cache object url
+        set resp.http.X-Url = req.url;
+
+        # Copy grace header from request
+        set resp.http.grace = req.http.grace;
+       
+        return (deliver);
+    }
 
 ### Installing Varnish on a cPanel server
 
