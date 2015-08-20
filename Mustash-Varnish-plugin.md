@@ -79,6 +79,14 @@ The plugin requires Varnish to be installed on your server, and that some specia
                 remove req.http.Accept-Encoding;
             }
         }
+
+        # Allow purging
+        if (req.request == "PURGE") {
+            if (!client.ip ~ purge) {
+                error 405 "This IP is not allowed to send PURGE requests.";
+            }
+            return (lookup);
+        }
       
         # Clear the cache for an entire domain
         if (req.request == "EE_PURGE") {
@@ -123,6 +131,20 @@ The plugin requires Varnish to be installed on your server, and that some specia
         }   
       
         return (lookup);
+    }
+
+    sub vcl_hit {
+        if (req.request == "PURGE") {
+                purge;
+                error 200 "Purged.";
+        }
+    }
+
+    sub vcl_miss {
+        if (req.request == "PURGE") {
+                purge;
+                error 200 "Purged.";
+        }
     }
 
     sub vcl_fetch {
@@ -285,7 +307,7 @@ The plugin requires Varnish to be installed on your server, and that some specia
 
         # Allow purging
         if (req.method == "PURGE") {
-            if (!client.ip ~ purge) { # purge is the ACL defined at the begining
+            if (!client.ip ~ purge) { # purge is the ACL defined at the beginning
                 # Not from an allowed IP? Then die with an error.
                 return (synth(405, "This IP is not allowed to send PURGE requests."));
             }
