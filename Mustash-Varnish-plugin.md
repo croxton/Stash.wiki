@@ -176,6 +176,10 @@ The plugin requires Varnish to be installed on your server, and that some specia
 
 ####Varnish 4.x
 
+    # Required for VCL 4.0
+    vcl 4.0;
+
+    # Import VMod's
     import std;
 
     # Configure backend with probing
