@@ -14,7 +14,15 @@ The plugin requires Varnish to be installed on your server, and that some specia
 
 * You may want to customise the TTL and grace periods.
 
-* You may wish to add additional paths to be excluded from caching, e.g `/members`.
+* Content is never cached for logged-in users, and logged-in users will always see un-cached content.
+
+* You may wish to add additional paths to be excluded from caching, e.g `/members`, `/cart` etc. 
+
+* We're stripping ALL cookies for cached content, so make sure your pages do not rely on certain cookies being set to alter their state. For example:
+
+  * The Cookie Consent module will not work, as it requires a cookie to be set after consent.
+  * Multi-language sites that use a cookie to select the currently displayed language will not work (use a unique url segment for each language instead).
+  * Pages containing forms that make use of EE's built-in CSRF tokens will not work. One solution is to include them via AJAX to a URL path that you have specifically excluded.
 
 ####Varnish 3.x
 
