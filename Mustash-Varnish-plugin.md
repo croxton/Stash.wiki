@@ -355,7 +355,7 @@ The plugin requires Varnish to be installed on your server, and that some specia
         set resp.http.X-Url = req.url;
 
         # Copy grace header from request
-        set resp.http.grace = req.http.grace;
+        set resp.http.X-Grace = req.http.grace;
        
         return (deliver);
     }
