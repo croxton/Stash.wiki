@@ -28,15 +28,33 @@ The plugin requires Varnish to be installed on your server, and that some specia
 
     # Configure backend with probing
     backend default {
-        .host = "127.0.0.1";
-        .port = "8080";
-        .probe = { 
-            .url = "/";
-            .timeout = 34 ms; 
-            .interval = 1s; 
-            .window = 10;
-            .threshold = 8;
+        .host = "127.0.0.1"; # The domain or IP address of your ExpressionEngine Site
+        .port = "8080"; # The port of your EE site. In production, Varnish should be on port 80, so consider changing your Apache server to port 8080 
+        .max_connections = 300;
+        .probe = {
+            #.url = "/"; # short easy way (GET /)
+            # We prefer to only do a HEAD /
+            .request =
+                "HEAD / HTTP/1.1"
+                "Host: localhost"
+                "Connection: close";
+
+            .interval  = 5s; # check the health of each backend every 5 seconds
+            .timeout   = 1s; # timing out after 1 second.
+            .window    = 5;  # If 3 out of the last 5 polls succeeded the backend is considered healthy, otherwise it will be marked as sick
+            .threshold = 3;
         }
+
+        .first_byte_timeout     = 300s;   # How long to wait before we receive a first byte from our backend?
+        .connect_timeout        = 5s;     # How long to wait for a backend connection?
+        .between_bytes_timeout  = 2s;     # How long to wait between bytes received from our backend?
+    }
+
+    # Be sure to add your server IP here:
+    acl purge {
+       "localhost";
+       "127.0.0.1";
+       "::1";
     }
 
     sub vcl_recv {
@@ -64,12 +82,18 @@ The plugin requires Varnish to be installed on your server, and that some specia
       
         # Clear the cache for an entire domain
         if (req.request == "EE_PURGE") {
+            if (!client.ip ~ purge) {
+                error(403, "Not allowed.");
+            }
             ban("req.url ~ ^/.*$ && req.http.host == "+req.http.host);
             error 200 "Purged";
         }
 
         # Clear any cached object that matches the exact req.url
         if (req.request == "EE_PURGE_URL") {
+            if (!client.ip ~ purge) {
+                error(403, "Not allowed.");
+            }
             ban("req.url == "+req.url+" && req.http.host == "+req.http.host);
             error 200 "Purged";
         }
