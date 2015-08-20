@@ -231,19 +231,19 @@ The plugin requires Varnish to be installed on your server, and that some specia
         }
       
         # Clear the cache for an entire domain
-        if (req.request == "EE_PURGE") {
+        if (req.method == "EE_PURGE") {
             ban("req.url ~ ^/.*$ && req.http.host == "+req.http.host);
             return(synth(200, "Purged"));
         }
 
         # Clear any cached object that matches the exact req.url
-        if (req.request == "EE_PURGE_URL") {
+        if (req.method == "EE_PURGE_URL") {
             ban("req.url == "+req.url+" && req.http.host == "+req.http.host);
             return(synth(200, "Purged"));
         }
       
         # Only deal with GET and HEAD by default - don't cache dynamic content
-        if (req.request != "GET" && req.request != "HEAD") {
+        if (req.method != "GET" && req.method != "HEAD") {
             return (pass);
         }
       
@@ -262,7 +262,7 @@ The plugin requires Varnish to be installed on your server, and that some specia
         # Set default grace
         set req.http.grace = "none";
       
-        return (lookup);
+        return (hash);
     }
 
     sub vcl_backend_response {
@@ -273,7 +273,8 @@ The plugin requires Varnish to be installed on your server, and that some specia
         if (beresp.status == 503 || beresp.status == 500) {
             set beresp.http.X-Cacheable = "NO: beresp.status";
             set beresp.http.X-Cacheable-status = beresp.status;
-            return (hit_for_pass);
+            set beresp.uncacheable = true;
+            return (deliver);
         }
         if (beresp.status == 404) {
             set beresp.http.magicmarker = "1";
@@ -289,7 +290,7 @@ The plugin requires Varnish to be installed on your server, and that some specia
         if (bereq.url !~ "^/admin\.php" && 
             bereq.url !~ "ACT=" && 
             bereq.http.Cookie !~ "exp_sessionid" &&
-            (bereq.request ~ "GET" || bereq.request ~ "HEAD")) {
+            (bereq.method ~ "GET" || bereq.method ~ "HEAD")) {
                 
                 /* Remove set-cookies from response */
                 unset beresp.http.set-cookie;
