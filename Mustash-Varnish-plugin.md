@@ -191,27 +191,43 @@ The plugin requires Varnish to be installed on your server, and that some specia
         }
     }
 
+    acl purge {
+       "localhost";
+       "127.0.0.1";
+       "::1";
+    }
+
     sub vcl_recv {
 
         # Request headers from user
         
         # Forward client IP to backend
-        remove req.http.X-Forwarded-For;
+        unset req.http.X-Forwarded-For;
         set req.http.X-Forwarded-For = client.ip;
         
         # Properly handle different encoding types
         if (req.http.Accept-Encoding) {
             if (req.url ~ "\.(jpg|jpeg|png|gif|gz|tgz|bz2|tbz|mp3|ogg|swf|ico)$") {
                 # No point in compressing these
-                remove req.http.Accept-Encoding;
+                unset req.http.Accept-Encoding;
             } elsif (req.http.Accept-Encoding ~ "gzip") {
                 set req.http.Accept-Encoding = "gzip";
             } elsif (req.http.Accept-Encoding ~ "deflate") {
                 set req.http.Accept-Encoding = "deflate";
             } else {
                 # unkown algorithm
-                remove req.http.Accept-Encoding;
+                unset req.http.Accept-Encoding;
             }
+        }
+
+        # Allow purging
+        if (req.method == "PURGE") {
+            if (!client.ip ~ purge) { # purge is the ACL defined at the begining
+                # Not from an allowed IP? Then die with an error.
+                return (synth(405, "This IP is not allowed to send PURGE requests."));
+            }
+            # If you got this stage (and didn't error out above), purge the cached result
+            return (purge);
         }
       
         # Clear the cache for an entire domain
