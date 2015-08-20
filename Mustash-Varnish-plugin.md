@@ -64,6 +64,25 @@ The plugin requires Varnish to be installed on your server, and that some specia
         # Forward client IP to backend
         remove req.http.X-Forwarded-For;
         set req.http.X-Forwarded-For = client.ip;
+
+        # Strip hash, server doesn't need it
+        if (req.url ~ "\#") {
+            set req.url = regsub(req.url, "\#.*$", "");
+        }
+
+        # Strip a trailing ? if it exists
+        if (req.url ~ "\?$") {
+            set req.url = regsub(req.url, "\?$", "");
+        }
+
+        # Some generic URL manipulation, useful for all templates that follow
+        # First remove the Google Analytics added parameters, useless for our backend
+        if (req.url ~ "(\?|&)(utm_source|utm_medium|utm_campaign|utm_content|gclid|cx|ie|cof|siteurl)=") {
+            set req.url = regsuball(req.url, "&(utm_source|utm_medium|utm_campaign|utm_content|gclid|cx|ie|cof|siteurl)=([A-z0-9_\-\.%25]+)", "");
+            set req.url = regsuball(req.url, "\?(utm_source|utm_medium|utm_campaign|utm_content|gclid|cx|ie|cof|siteurl)=([A-z0-9_\-\.%25]+)", "?");
+            set req.url = regsub(req.url, "\?&", "?");
+            set req.url = regsub(req.url, "\?$", "");
+        }
         
         # Properly handle different encoding types
         if (req.http.Accept-Encoding) {
