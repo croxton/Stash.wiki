@@ -205,11 +205,38 @@ The plugin requires Varnish to be installed on your server, and that some specia
 
         # Request headers from user
         
-        # Forward client IP to backend
-        unset req.http.X-Forwarded-For;
-        set req.http.X-Forwarded-For = client.ip;
+        # Forward client IP to backend (first request)
+        if (req.restarts == 0) {
+            if (req.http.X-Forwarded-For) { # set or append the client.ip to X-Forwarded-For header
+                set req.http.X-Forwarded-For = req.http.X-Forwarded-For + ", " + client.ip;
+            } else {
+                set req.http.X-Forwarded-For = client.ip;
+            }
+        }
+
+        # Normalize the query arguments
+        set req.url = std.querysort(req.url);
+
+        # Strip hash, server doesn't need it
+        if (req.url ~ "\#") {
+            set req.url = regsub(req.url, "\#.*$", "");
+        }
+
+        # Strip a trailing ? if it exists
+        if (req.url ~ "\?$") {
+            set req.url = regsub(req.url, "\?$", "");
+        }
+
+        # Some generic URL manipulation, useful for all templates that follow
+        # First remove the Google Analytics added parameters, useless for our backend
+        if (req.url ~ "(\?|&)(utm_source|utm_medium|utm_campaign|utm_content|gclid|cx|ie|cof|siteurl)=") {
+            set req.url = regsuball(req.url, "&(utm_source|utm_medium|utm_campaign|utm_content|gclid|cx|ie|cof|siteurl)=([A-z0-9_\-\.%25]+)", "");
+            set req.url = regsuball(req.url, "\?(utm_source|utm_medium|utm_campaign|utm_content|gclid|cx|ie|cof|siteurl)=([A-z0-9_\-\.%25]+)", "?");
+            set req.url = regsub(req.url, "\?&", "?");
+            set req.url = regsub(req.url, "\?$", "");
+        }
         
-        # Properly handle different encoding types
+        # Normalize Accept-Encoding header
         if (req.http.Accept-Encoding) {
             if (req.url ~ "\.(jpg|jpeg|png|gif|gz|tgz|bz2|tbz|mp3|ogg|swf|ico)$") {
                 # No point in compressing these
@@ -236,14 +263,25 @@ The plugin requires Varnish to be installed on your server, and that some specia
       
         # Clear the cache for an entire domain
         if (req.method == "EE_PURGE") {
+            if (!client.ip ~ purge) {
+                return(synth(403, "Not allowed."));
+            }
             ban("req.url ~ ^/.*$ && req.http.host == "+req.http.host);
             return(synth(200, "Purged"));
         }
-
+        
         # Clear any cached object that matches the exact req.url
         if (req.method == "EE_PURGE_URL") {
+            if (!client.ip ~ purge) {
+                return(synth(403, "Not allowed."));
+            }
             ban("req.url == "+req.url+" && req.http.host == "+req.http.host);
             return(synth(200, "Purged"));
+        }
+
+        # Implementing websocket support (https://www.varnish-cache.org/docs/4.0/users-guide/vcl-example-websockets.html)
+        if (req.http.Upgrade ~ "(?i)websocket") {
+            return (pipe);
         }
       
         # Only deal with GET and HEAD by default - don't cache dynamic content
@@ -263,67 +301,72 @@ The plugin requires Varnish to be installed on your server, and that some specia
         # Remove cookies
         unset req.http.Cookie;
 
+        # Send Surrogate-Capability headers to announce ESI support to backend
+        set req.http.Surrogate-Capability = "key=ESI/1.0";
+
         # Set default grace
         set req.http.grace = "none";
       
         return (hash);
     }
 
-    sub vcl_backend_response {
+    sub vcl_pipe {
+      # Called upon entering pipe mode.
+      # In this mode, the request is passed on to the backend, and any further data from both the client
+      # and backend is passed on unaltered until either end closes the connection. Basically, Varnish will
+      # degrade into a simple TCP proxy, shuffling bytes back and forth. For a connection in pipe mode,
+      # no other VCL subroutine will ever get called after vcl_pipe.
 
-        # Response headers from backend 
+      # Note that only the first request to the backend will have
+      # X-Forwarded-For set.  If you use X-Forwarded-For and want to
+      # have it set for all requests, make sure to have:
+      # set bereq.http.connection = "close";
+      # here.  It is not set by default as it might break some broken web
+      # applications, like IIS with NTLM authentication.
 
-        # These status codes should always pass through and never cache
-        if (beresp.status == 503 || beresp.status == 500) {
-            set beresp.http.X-Cacheable = "NO: beresp.status";
-            set beresp.http.X-Cacheable-status = beresp.status;
-            set beresp.uncacheable = true;
-            return (deliver);
-        }
-        if (beresp.status == 404) {
-            set beresp.http.magicmarker = "1";
-            set beresp.http.X-Cacheable = "YES";
-            set beresp.ttl = 20s;
-            return (deliver);
-        }
+      set bereq.http.Connection = "Close";
 
-        # Marker for vcl_deliver to reset age:
-        set beresp.http.magicmarker = "1";
-        
-        # Check if the requested page is cacheable
-        if (bereq.url !~ "^/admin\.php" && 
-            bereq.url !~ "ACT=" && 
-            bereq.http.Cookie !~ "exp_sessionid" &&
-            (bereq.method ~ "GET" || bereq.method ~ "HEAD")) {
-                
-                /* Remove set-cookies from response */
-                unset beresp.http.set-cookie;
-                set beresp.http.X-Cacheable = "YES";
-            
-                /* Remove expires header from response */    
-                unset beresp.http.expires;
-        }
-        else
-        {
-            set beresp.http.X-Cacheable = "NO";
-        }
+      # Implementing websocket support (https://www.varnish-cache.org/docs/4.0/users-guide/vcl-example-websockets.html)
+      if (req.http.upgrade) {
+        set bereq.http.upgrade = req.http.upgrade;
+      }
 
-        # Our cache TTL
-        if (bereq.url ~ "\.(js|css|jpg|jpeg|png|gif|gz|tgz|bz2|tbz|mp3|ogg|swf|pdf|ico)$" && ! (req.url ~ "\.(php)") ) {
-            /* TTL for static files */
-            set beresp.ttl = 20m;
+      return (pipe);
+    }
+
+    sub vcl_pass {
+      # Called upon entering pass mode. In this mode, the request is passed on to the backend, and the
+      # backend's response is passed on to the client, but is not entered into the cache. Subsequent
+      # requests submitted over the same client connection are handled normally.
+
+      # return (pass);
+    }
+
+    sub vcl_hash {
+
+        # The data on which the hashing will take place
+        # Called after vcl_recv to create a hash value for the request. This is used as a key
+        # to look up the object in Varnish.
+
+        hash_data(req.url);
+
+        if (req.http.host) {
+            hash_data(req.http.host);
         } else {
-            /* standard TTL */
-            set beresp.ttl = 5m;
+            hash_data(server.ip);
         }
-        
-        # Grace period on incoming objects
-        set beresp.grace = 1h;
 
-        return(deliver);
+        # Hash cookies for requests that have them 
+        # Note: we're removing cookies from request so this should never be run
+        if (req.http.Cookie) {
+            hash_data(req.http.Cookie);
+        }
     }
 
     sub vcl_hit {
+
+        # Called when a cache lookup is successful.
+
         if (obj.ttl >= 0s) {
             # normal hit
             return (deliver);
@@ -348,7 +391,99 @@ The plugin requires Varnish to be installed on your server, and that some specia
                 return (fetch);
             }
         }
+
+        # fetch & deliver once we get the result
+        return (fetch); # Dead code, keep as a safeguard
     }
+
+    sub vcl_miss {
+      # Called after a cache lookup if the requested document was not found in the cache. Its purpose
+      # is to decide whether or not to attempt to retrieve the document from the backend, and which
+      # backend to use.
+
+      return (fetch);
+    }
+
+
+    sub vcl_backend_response {
+
+        # Response headers from backend 
+
+        # Pause ESI request and remove Surrogate-Control header
+        if (beresp.http.Surrogate-Control ~ "ESI/1.0") {
+            unset beresp.http.Surrogate-Control;
+            set beresp.do_esi = true;
+        }
+
+        # These status codes should always pass through and never cache
+        if (beresp.status == 503 || beresp.status == 500) {
+            set beresp.http.X-Cacheable = "NO: beresp.status";
+            set beresp.http.X-Cacheable-status = beresp.status;
+            set beresp.uncacheable = true;
+            return (deliver);
+        }
+        if (beresp.status == 404) {
+            set beresp.http.magicmarker = "1";
+            set beresp.http.X-Cacheable = "YES";
+            set beresp.ttl = 20s;
+            return (deliver);
+        }
+
+        # Sometimes, a 301 or 302 redirect formed via Apache's mod_rewrite can mess with the HTTP port that is being passed along.
+        # This often happens with simple rewrite rules in a scenario where Varnish runs on :80 and Apache on :8080 on the same box.
+        # A redirect can then often redirect the end-user to a URL on :8080, where it should be :80.
+        # This may need finetuning on your setup.
+        #
+        # To prevent accidental replace, we only filter the 301/302 redirects for now.
+        if (beresp.status == 301 || beresp.status == 302) {
+            set beresp.http.Location = regsub(beresp.http.Location, ":[0-9]+", "");
+        }
+
+        # Marker for vcl_deliver to reset age:
+        set beresp.http.magicmarker = "1";
+        
+        # Check if the requested page is cacheable
+        if (bereq.url !~ "^/admin\.php" && 
+            bereq.url !~ "ACT=" && 
+            bereq.http.Cookie !~ "exp_sessionid" &&
+            (bereq.method ~ "GET" || bereq.method ~ "HEAD")) {
+                
+                /* Remove set-cookies from response */
+                unset beresp.http.set-cookie;
+                set beresp.http.X-Cacheable = "YES";
+            
+                /* Remove expires header from response */    
+                unset beresp.http.expires;
+        }
+        else
+        {
+            set beresp.http.X-Cacheable = "NO";
+        }
+
+        # Large static files are delivered directly to the end-user without
+        # waiting for Varnish to fully read the file first.
+        # Varnish 4 fully supports Streaming, so use streaming here to avoid locking.
+        if (bereq.url ~ "^[^?]*\.(mp[34]|rar|tar|tgz|gz|wav|zip|bz2|xz|7z|avi|mov|ogm|mpe?g|mk[av]|webm)(\?.*)?$") {
+            unset beresp.http.set-cookie;
+            set beresp.do_stream = true;  # Check memory usage it'll grow in fetch_chunksize blocks (128k by default) if the backend doesn't send a Content-Length header, so only enable it for big objects
+            set beresp.do_gzip = false;   # Don't try to compress it for storage
+        }
+
+        # Our cache TTL
+        if (bereq.url ~ "\.(js|css|jpg|jpeg|png|gif|gz|tgz|bz2|tbz|mp3|ogg|swf|pdf|ico)$" && ! (req.url ~ "\.(php)") ) {
+            /* TTL for static files */
+            set beresp.ttl = 20m;
+        } else {
+            /* standard TTL */
+            set beresp.ttl = 5m;
+        }
+        
+        # Grace period on incoming objects
+        set beresp.grace = 1h;
+
+        return(deliver);
+    }
+
 
     sub vcl_deliver {
         
@@ -362,6 +497,9 @@ The plugin requires Varnish to be installed on your server, and that some specia
         }
 
         # Add cache hit data
+        # Please note that obj.hits behaviour changed in 4.0, now it counts per objecthead, not per object
+        # and obj.hits may not be reset in some cases where bans are in use. See bug 1492 for details.
+        # So take hits with a grain of salt
         if (obj.hits > 0) {
             # if hit add hit count
             set resp.http.X-Cache = "HIT";
@@ -377,8 +515,32 @@ The plugin requires Varnish to be installed on your server, and that some specia
 
         # Copy grace header from request
         set resp.http.X-Grace = req.http.grace;
+
+        # Security: remove some headers: PHP version, Apache version & OS
+        unset resp.http.X-Powered-By;
+        unset resp.http.Server;
+        unset resp.http.X-Varnish;
+        unset resp.http.Via;
+        unset resp.http.Link;
+        unset resp.http.X-Generator;
        
         return (deliver);
+    }
+
+    sub vcl_purge {
+      # Only handle actual PURGE HTTP methods, everything else is discarded
+      if (req.method != "PURGE") {
+        # restart request
+        set req.http.X-Purge = "Yes";
+        return(restart);
+      }
+    }
+
+    sub vcl_fini {
+      # Called when VCL is discarded only after all requests have exited the VCL.
+      # Typically used to clean up VMODs.
+
+      return (ok);
     }
 
 ### Installing Varnish on a cPanel server
