@@ -215,7 +215,7 @@ The plugin requires Varnish to be installed on your server, and that some specia
             } elsif (req.http.Accept-Encoding ~ "deflate") {
                 set req.http.Accept-Encoding = "deflate";
             } else {
-                # unkown algorithm
+                # unknown algorithm
                 unset req.http.Accept-Encoding;
             }
         }
@@ -233,13 +233,13 @@ The plugin requires Varnish to be installed on your server, and that some specia
         # Clear the cache for an entire domain
         if (req.request == "EE_PURGE") {
             ban("req.url ~ ^/.*$ && req.http.host == "+req.http.host);
-            error 200 "Purged";
+            return(synth(200, "Purged"));
         }
 
         # Clear any cached object that matches the exact req.url
         if (req.request == "EE_PURGE_URL") {
             ban("req.url == "+req.url+" && req.http.host == "+req.http.host);
-            error 200 "Purged";
+            return(synth(200, "Purged"));
         }
       
         # Only deal with GET and HEAD by default - don't cache dynamic content
