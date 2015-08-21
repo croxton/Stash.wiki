@@ -205,7 +205,7 @@ The plugin requires Varnish to be installed on your server, and that some specia
         }
 
         # Our cache TTL
-        if (bereq.url ~ "\.(js|css|jpg|jpeg|png|gif|gz|tgz|bz2|tbz|mp3|ogg|swf|pdf|ico)$" && ! (req.url ~ "\.(php)") ) {
+        if (bereq.url ~ "\.(js|css|jpg|jpeg|png|gif|gz|tgz|bz2|tbz|mp3|ogg|swf|pdf|ico)$" && ! (bereq.url ~ "\.(php)") ) {
             /* TTL for static files */
             set beresp.ttl = 20m;
         } else {
@@ -555,7 +555,7 @@ The plugin requires Varnish to be installed on your server, and that some specia
         }
 
         # Our cache TTL
-        if (bereq.url ~ "\.(js|css|jpg|jpeg|png|gif|gz|tgz|bz2|tbz|mp3|ogg|swf|pdf|ico)$" && ! (req.url ~ "\.(php)") ) {
+        if (bereq.url ~ "\.(js|css|jpg|jpeg|png|gif|gz|tgz|bz2|tbz|mp3|ogg|swf|pdf|ico)$" && ! (bereq.url ~ "\.(php)") ) {
             /* TTL for static files */
             set beresp.ttl = 20m;
         } else {
