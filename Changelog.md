@@ -1,3 +1,15 @@
+## 2.6.7
+**Released September 15, 2015**
+
+Bug fixes
+
+* Fixed a [bug](/croxton/stash/issues/136) where static caching using an embed left some late-parsed global variables un-parsed in the cached page.
+
+Enhancements
+
+* Added `uri=""` parameter to `{exp:stash:static}` to allow the cache URI to be overridden. Should only be used in conjunction with custom `.htaccess` rules that rewrite to the altered URI.
+
+
 ## 2.6.6
 **Released August 10, 2015**
 
