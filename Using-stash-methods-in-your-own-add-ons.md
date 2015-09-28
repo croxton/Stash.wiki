@@ -35,7 +35,7 @@
     $value = 'value';
     $type  = 'snippet';
     $scope = 'user';
-    Stash::set($name, $value, $type, $scope);
+    $stash->set($name, $value, $type, $scope);
 
     // set a variable, passing parameters as the 1st arg, value as 2nd arg
     $params = array(
