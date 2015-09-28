@@ -7,7 +7,7 @@
 
     $stash = new Stash(TRUE); // instantiate with initialising
 
-## Getting variables
+### Getting variables
 
     // get a variable
     $var = $stash->get('my_var');
@@ -25,7 +25,7 @@
     );
     $var = $stash->get($params);
 
-## Setting variables
+### Setting variables
 
     // set a variable
     $stash->set('my_var', 'value');
@@ -44,11 +44,11 @@
     );
     $stash->set($params, $value);
 
-## Parse a template
+### Parse a template
 
     $stash->parse($params, $template);
 
-## Unset / destroy
+### Unset / destroy
 
     // unset a variable, passing the name, type and scope as arguments
     $stash->destroy($name, $type, $scope);
@@ -56,7 +56,7 @@
     // pass parameters as an array
     $stash->destroy($params);
 
-## Get a list
+### Get a list
 
     // retrieve a list as an array, passing the name, type and scope as arguments
     $list = $stash->rebuild_list($name, $type, $scope);
@@ -64,7 +64,7 @@
     // retrieve a list as an array, passing parameters as an array
     $list = $stash->rebuild_list($params);
 
-## Set a list
+### Set a list
 
 	// format your list as a multidimensional array of arrays
 	$list = array(
