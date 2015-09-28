@@ -16,7 +16,7 @@
     $name  = 'my_var';
     $type  = 'snippet';
     $scope = 'user';
-    $var = Stash::get($name, $type, $scope);
+    $var = $stash->get($name, $type, $scope);
 
     // get a variable, passing parameters as an array
     $params = array(
