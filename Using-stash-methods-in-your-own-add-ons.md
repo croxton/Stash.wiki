@@ -39,7 +39,7 @@
 
     // set a variable, passing parameters as the 1st arg, value as 2nd arg
     $params = array(
-        'name'  => 'My_var',
+        'name'  => 'my_var',
         'scope' => 'site'
     );
     $stash->set($params, $value);
