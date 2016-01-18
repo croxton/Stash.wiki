@@ -47,9 +47,7 @@ On the settings screen of Mustash:
 ###Upgrading Mustash 1.x (EE2)
 
 Copy the mustash folder to ./system/expressionengine/third_party/
-In the CP, navigate to Add-ons > Modules and click the 'Run module upgrades' link
-Check that you have all the config settings listed above in your webroot index.php file (or config bootstrap, if you use one)
-
+In the CP, navigate to Add-ons > Modules and click the 'Run module upgrades' link.
 
 ###Upgrading from Mustash 1.x (EE2) to Mustash 2.x (EE3)
 
