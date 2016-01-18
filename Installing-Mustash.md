@@ -40,3 +40,15 @@ On the settings screen of Mustash:
 ###Optional: setup static caching
 
 [Setup static caching](Static-cache-setup)
+
+
+Upgrading Mustash 1.x branch (for EE2)
+
+Copy the mustash folder to ./system/expressionengine/third_party/
+In the CP, navigate to Add-ons > Modules and click the 'Run module upgrades' link
+Check that you have all the config settings listed above in your webroot index.php file (or config bootstrap, if you use one)
+
+
+Upgrading from Mustash 1.x (EE2) to Mustash 2.x (EE3)
+
+Unfortunately there is no straightforward way to upgrade as an entirely new set of system hooks were introduced in EE 3. Please make a note of your rules before uninstalling Mustash 1.x. Install and setup Mustash 2.x as new and recreate your rules using the new hooks.
