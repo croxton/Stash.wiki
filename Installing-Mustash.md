@@ -1,31 +1,47 @@
 ###Installation
 
-####Check Requirements
+Mustash requires ExpressionEngine 2.4 - 2.10.x, or ExpressionEngine 3.1 or later. Some [plugin hooks](Mustash-plugins) require newer versions of ExpressionEngine, so please check that the plugins you want to use are supported by your version of EE, and that your third party modules are up-to-date.
 
-Mustash requires ExpressionEngine 2.4+. Some [plugin hooks](Mustash-plugins) require newer versions of ExpressionEngine, so please check that the plugins you want to use are supported by your version of EE, and that your third party modules are up-to-date.
+#### EE 2.4.x+ Installation 
 
-####Install Stash
+##### Install Stash
+* Install and configure [Stash](https://github.com/croxton/Stash/wiki/Installing-%26-upgrading) (version 2.3.8 or later is required).
 
-* Install and configure [Stash](https://github.com/croxton/Stash/wiki/Installing-%26-upgrading) (version 2.3.8 or later is required)
-
-####Upload the Mustash files to your webserver
+##### Upload the Mustash files to your webserver
 
 * Upload the system/expressionengine/third_party/mustash folder to ./system/expressionengine/third_party/
 * Upload the themes/third_party/mustash folder to ./themes/third_party/
 
 
-#### Install the Mustash module and extension
+##### Install the Mustash module and extension
 
 In the CP, navigate to Add-ons > Modules and click the 'Install' link for the Mustash module.
 
+##### Create an Encryption Key
 
-####Create an Encryption Key
-
-Use a password generator to generate a strong key composed of 32 random characters. Open your ./system/expressionengine/config/config.php file, and enter your key as follows:
+Use a password generator to generate a strong key composed of 32 random characters. Open your `./system/expressionengine/config/config.php` file, and enter your key as follows:
 
     $config['encryption_key'] = 'my key'; 
 
-For more information on CodeIgniter's encryption key see: "[Setting your Key](http://codeigniter.com/user_guide/libraries/encryption.html)"
+
+#### EE 3.1.x+ Installation 
+
+* Install and configure [Stash](https://github.com/croxton/Stash/wiki/Installing-%26-upgrading) (version 3.0.0 or later is required)
+
+####Upload the Mustash files to your webserver
+
+* Upload the system/user/addons/mustash folder to ./system/user/addons/
+
+
+##### Install the Mustash module and extension
+
+In the CP, avigate to the Add-on Manager and click the 'Install' link for the Mustash module.
+
+##### Create an Encryption Key
+
+Use a password generator to generate a strong key composed of 32 random characters. Open your `./system/user/config/config.php` file, and enter your key as follows:
+
+    $config['encryption_key'] = 'my key'; 
 
 
 ####Configure settings
@@ -46,8 +62,13 @@ On the settings screen of Mustash:
 
 ###Upgrading Mustash 1.x (EE2)
 
-Copy the mustash folder to ./system/expressionengine/third_party/
-In the CP, navigate to Add-ons > Modules and click the 'Run module upgrades' link.
+* Copy the mustash folder to ./system/expressionengine/third_party/
+* In the CP, navigate to Add-ons > Modules and click the 'Run module upgrades' link.
+
+###Upgrading Mustash 2.x (EE3)
+
+* Copy the mustash folder to ./system/user/addons/
+* In the CP, navigate to Add-on Manager and click the 'Update to…' button for Mustash.
 
 ###Upgrading from Mustash 1.x (EE2) to Mustash 2.x (EE3)
 
