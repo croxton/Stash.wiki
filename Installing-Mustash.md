@@ -29,7 +29,7 @@ Use a password generator to generate a strong key composed of 32 random characte
 ##### Install Stash
 * Install and configure [Stash](https://github.com/croxton/Stash/wiki/Installing-%26-upgrading) (version 3.0.0 or later is required)
 
-####Upload the Mustash files to your webserver
+##### Upload the Mustash files to your webserver
 
 * Upload the system/user/addons/mustash folder to ./system/user/addons/
 
