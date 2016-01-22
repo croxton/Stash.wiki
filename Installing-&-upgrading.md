@@ -12,11 +12,11 @@
         $config['stash_static_basepath'] = '/path/to/static_cache/';
         $config['stash_static_url'] = '/static_cache/'; // should be a relative url
         $config['stash_static_cache_enabled'] = FALSE; // set to TRUE to enable static caching
+        $config['stash_static_cache_index'] = TRUE; // set to TRUE to use Stash as an index only when static caching (variable value not saved)
         $config['stash_query_strings'] = FALSE; // set to TRUE to cache query strings when referencing the current uri with @URI
         $config['stash_cookie'] = 'stashid'; // the stash cookie name
         $config['stash_cookie_expire'] = 0; // seconds - 0 means expire at end of session
         $config['stash_cookie_enabled'] = TRUE; // set to FALSE if not using 'user' scope and cache pruning is disabled
-        $config['stash_static_cache_index'] = TRUE; // set to TRUE to use Stash as an index only when static caching (variable value not saved)
         $config['stash_default_scope'] = 'local'; // default variable scope if not specified
         $config['stash_default_refresh'] = 0; // default cache refresh period in minutes
         $config['stash_limit_bots'] = FALSE; // stop database writes by bots to reduce load on busy sites
