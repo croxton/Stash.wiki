@@ -5,7 +5,7 @@ Enhancements
 
 * Performance improvement: we now cache the result of calls to EE_URI when parsing the `@URI` pointer in the context parameter, to avoid costly and redundant object instantiation. Fixes [140](/croxton/stash/issues/140).
 
-* Added `stash_static_cache_index` config option, to allow Stash to be used as an index only, when static caching (i.e. no variable data is saved, instead we just save the metadata about the variable). This avoids bloating the database unnecessarily, when static caching is used for many thousands of pages.
+* Added `stash_static_cache_index` config option, to allow Stash to be used as an index only, when static caching (i.e. no variable data is saved, instead we just save the metadata about the variable). This avoids bloating the database unnecessarily when static caching is used for many thousands of pages.
 
 Bug fixes
 
