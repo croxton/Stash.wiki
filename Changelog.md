@@ -1,3 +1,16 @@
+## 2.6.8
+**Released January 25, 2015**
+
+Enhancements
+
+* Performance improvement: we now cache the result of calls to EE_URI when parsing @URI pointer in the context parameter, to avoid costly and redundant object instantiation. Fixes [140](/croxton/stash/issues/140).
+
+* Added `stash_static_cache_index` config option, to allow Stash to be used as an index only, when static caching (i.e. no variable data is saved, instead we just save the metadata about the variable). This avoids bloating the database unnecessarily, when static caching is used for many thousands of pages.
+
+Bug fixes
+
+* Fixed a bug where `{exp:stash:not_found}` would return a SSL certification validation error when returning a 404 over https.
+
 ## 2.6.7
 **Released September 15, 2015**
 
