@@ -1,5 +1,5 @@
 ## 2.6.8 (EE2) / 3.0.1 (EE3)
-**Released January 25, 2015**
+**Released January 25, 2016**
 
 Enhancements
 
