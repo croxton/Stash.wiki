@@ -9,7 +9,7 @@ Enhancements
 
 Bug fixes
 
-* Fixed a bug where `{exp:stash:not_found}` would return a SSL certification validation error when returning a 404 over https.
+* Fixed a bug where `{exp:stash:not_found}` would return a SSL certificate validation error when returning a 404 over https.
 
 
 ## 3.0.0 (EE3)
