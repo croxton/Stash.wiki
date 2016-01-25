@@ -1,4 +1,4 @@
-## 2.6.8
+## 2.6.8 (EE2) / 3.0.1 (EE3)
 **Released January 25, 2015**
 
 Enhancements
@@ -10,6 +10,12 @@ Enhancements
 Bug fixes
 
 * Fixed a bug where `{exp:stash:not_found}` would return a SSL certification validation error when returning a 404 over https.
+
+
+## 3.0.0 (EE3)
+**Released October 13, 2015**
+
+* Initial release for ExpressionEngine 3.
 
 ## 2.6.7
 **Released September 15, 2015**
