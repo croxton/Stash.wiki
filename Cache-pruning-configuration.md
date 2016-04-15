@@ -8,7 +8,7 @@ Stash provides a number of configuration options that affect pruning. Calculatin
 
 By default Stash uses a "poor man's cron" to trigger cache pruning periodically. As users browse your website and request pages, Stash effectively rolls a dice to see whether a particular request should trigger pruning. How likely that pruning is triggered by a request is determined by the `stash_prune_probability` value.
 
-To calculate prune probability, first find out how many pages your site serves over a given interval. Look at the peak traffic times for your site, not simply the average. [Google Analytics](http://www.google.com/analytics/) is a good place to start for this data. 
+To calculate prune probability, first find out roughly how many pages your site serves over a given interval. [Google Analytics](http://www.google.com/analytics/) is a good place to start for this data.
 
 Now decide how often pruning should be triggered. This would usually be **half the smallest refresh period** that you have used for cached items in your templates. 
 
