@@ -50,7 +50,7 @@ Allows substituting one's own template parsing class.
 
 ### stash_prune
 
-Called when the Stash cache is periodically pruned of expired variables.
+Called when the Stash cache is periodically pruned of expired variables (whether there are variables to evict or not).
 
 #### Arguments
 **$data** (array) — an array of variables due to be evicted from the cache.
