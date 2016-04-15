@@ -55,10 +55,10 @@ Called when the Stash cache is periodically pruned of expired variables.
 #### Arguments
 **$data** (array) — an array of variables due to be evicted from the cache.
 
-        // -------------------------------------
-        // 'stash_prune' hook
-        // -------------------------------------
-        if ($this->EE->extensions->active_hook('stash_prune') === TRUE)
-        {
-            $this->EE->extensions->call('stash_prune', $query->result_array());
-        }
+	// -------------------------------------
+	// 'stash_prune' hook
+	// -------------------------------------
+	if ($this->EE->extensions->active_hook('stash_prune') === TRUE)
+	{
+	    $this->EE->extensions->call('stash_prune', $query->result_array());
+	}
