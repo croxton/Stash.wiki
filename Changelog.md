@@ -1,3 +1,10 @@
+## 2.6.9 (EE2) / 3.0.2 (EE3)
+**Released April 15, 2016**
+
+Enhancements
+
+* New hook: `stash_prune`. Allows third-party extensions to be called when the stash cache is periodically pruned of expired variables.
+
 ## 2.6.8 (EE2) / 3.0.1 (EE3)
 **Released January 25, 2016**
 
