@@ -7,7 +7,7 @@
 5. Open your `./system/expressionengine/config/config.php` file (EE2) or `./system/user/config/config.php` (EE3), add the following lines at the bottom of the file:
 
         $config['stash_file_basepath'] = '/path/to/stash_templates/';
-        $config['stash_file_sync'] = FALSE; // set to TRUE for development, FALSE for production
+        $config['stash_file_sync'] = FALSE; // set to TRUE to sync stash embed file changes during development
         $config['stash_file_extensions'] = array('html', 'md', 'css', 'js', 'rss', 'xml');
         $config['stash_static_basepath'] = '/path/to/static_cache/';
         $config['stash_static_url'] = '/static_cache/'; // should be a relative url
