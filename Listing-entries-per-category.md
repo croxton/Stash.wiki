@@ -3,7 +3,7 @@
 	        {exp:stash:append_list name="blog" context="{category_id}"}
 		     	{stash:this_title}{title}{/stash:this_title}
 		     	{stash:this_url_title}{url_title}{/stash:this_url_title}
-		     	{stash:this_body}{news_body}{/stash:this_body}
+		     	{stash:this_body}{blog_body}{/stash:this_body}
 	        {/exp:stash:append_list}
 	    {/categories}
 	{/exp:channel:entries}
