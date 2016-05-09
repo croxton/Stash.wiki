@@ -1,4 +1,4 @@
-	{exp:channel:entries channel="news" dynamic="no" disable="member_data|pagination|category_fields"}
+	{exp:channel:entries channel="blog" dynamic="no" disable="member_data|pagination|category_fields"}
 	    {categories}
 	        {exp:stash:append_list name="blog" context="{category_id}"}
 		     	{stash:this_title}{title}{/stash:this_title}
@@ -11,7 +11,7 @@
 	{exp:channel:categories channel="blog" style="linear" disable="category_fields" show_empty="no"}
 	    <h2>{category_name}</h2>
 	    <ul>
-	    {exp:stash:get_list name="news" context="{category_id}"}
+	    {exp:stash:get_list name="blog" context="{category_id}"}
 		<li>
 		    <a href=-"/blog/{this_url_title}">
 		     	<h2>{this_title}</h2>
