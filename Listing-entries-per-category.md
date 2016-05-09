@@ -3,8 +3,8 @@ http://devot-ee.com/add-ons/support/stash/viewthread/4021
 	{exp:channel:entries channel="news" dynamic="no" disable="member_data|pagination|category_fields"}
 	    {categories}
 	        {exp:stash:append_list name="blog" context="{category_id}"}
-		    {stash:this_title}{title}{/stash:this_title}
-		    {stash:this_body}{news_body}{/stash:this_body}
+		     {stash:this_title}{title}{/stash:this_title}
+		     {stash:this_body}{news_body}{/stash:this_body}
 	        {/exp:stash:append_list}
 	    {/categories}
 	{/exp:channel:entries}
