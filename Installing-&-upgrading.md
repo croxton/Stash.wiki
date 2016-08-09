@@ -13,7 +13,7 @@
         $config['stash_static_url'] = '/static_cache/'; // should be a relative url
         $config['stash_static_cache_enabled'] = FALSE; // set to TRUE to enable static caching
         $config['stash_static_cache_index'] = TRUE; // set to TRUE to use Stash as an index only when static caching (variable value not saved)
-        $config['stash_static_character_blacklist'] = array(LD, RD, '<', '>', ':', '"', '\\', '|', '*', '.');
+        $config['stash_static_character_blacklist'] = array('{', '}', '<', '>', ':', '"', '\\', '|', '*', '.');
         $config['stash_query_strings'] = FALSE; // set to TRUE to cache query strings when referencing the current uri with @URI
         $config['stash_cookie'] = 'stashid'; // the stash cookie name
         $config['stash_cookie_expire'] = 0; // seconds - 0 means expire at end of session
