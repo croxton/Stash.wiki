@@ -1,3 +1,8 @@
+## 2.7.0 (EE2) / 3.0.3 (EE3)
+**Released July 27, 2016**
+
+* Added a configuration variable `stash_static_character_blacklist` for blacklisting characters in directory names created by static caching. Primarily useful for websites hosted on Windows servers where certain characters are forbidden in directory names. 
+
 ## 2.6.9 (EE2) / 3.0.2 (EE3)
 **Released April 15, 2016**
 
