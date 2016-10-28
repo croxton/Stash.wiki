@@ -5,8 +5,6 @@ Bug fixes
 
 When using the Stash API in your own add-ons, Stash will sometimes need to instantiate a new template parser object. Overloading ee()->TMPL now uses ee()->set() instead of directly replacing the object and throwing a deprecated notice in EE.
 
-Enhancements
-
 ## 2.7.0 (EE2) / 3.0.3 (EE3)
 **Released July 27, 2016**
 
