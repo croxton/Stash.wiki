@@ -1,5 +1,16 @@
+## 3.0.4 (EE3)
+**Released October 20, 2016**
+
+Bug fixes
+
+When using the Stash API in your own add-ons, Stash will sometimes need to instantiate a new template parser object. Overloading ee()->TMPL now uses ee()->set() instead of directly replacing the object and throwing a deprecated notice in EE.
+
+Enhancements
+
 ## 2.7.0 (EE2) / 3.0.3 (EE3)
 **Released July 27, 2016**
+
+Enhancements
 
 * Added a configuration variable `stash_static_character_blacklist` for blacklisting characters in directory names created by static caching. Primarily useful for websites hosted on Windows servers where certain characters are forbidden in directory names. 
 
