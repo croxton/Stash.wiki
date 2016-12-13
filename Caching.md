@@ -66,7 +66,7 @@ I highly recommend using [Resource Router](https://github.com/rsanchez/resource_
 	{exp:stash:static logged_out_only="yes"}
 
 
-#### Database caching
+#### Database caching, escaping some regions so they remain dynamic
 
 	{!-- templates/default_site/blog/index.html --}
 	{exp:stash:cache unprefix="entry"}
