@@ -17,6 +17,6 @@ ExpressionEngine will choke if you use the same tag as a single and as a pair in
 
     {exp:stash:test}Test value{/exp:stash:test}
 
-If you want to use the short syntax, make sure the SETing and the GETing of the variable are in different templates.
+If you use the short tag syntax for both setting and getting variables, make sure to get a variable in a different template than the one you set it in.
 
 
