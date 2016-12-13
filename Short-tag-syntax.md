@@ -7,3 +7,14 @@ When used as a single tag, this is equivalent to {exp:stash:get name="your_var_n
 ## {stash:embed:your_template} or {stash:embed:your_context:your_template}
 
 Alternative syntax for stash embeds.
+
+
+## Important:
+
+ExpressionEngine will choke if you use the same tag as a single and as a pair in the _same_ template:
+
+    {exp:stash:test process="end"}
+
+    {exp:stash:test}Test value{/exp:stash:test}
+
+
