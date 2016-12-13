@@ -127,16 +127,32 @@ I highly recommend using [Resource Router](https://github.com/rsanchez/resource_
 
 ### Fragment caching
 
-      {!-- save a list of 5 latest jobs for an hour --}
-      {exp:stash:set_list 	
-         name="jobs"	
-         parse_tags="yes"	
-         save="yes"	
-         scope="site"	
-         refresh="60"	
-         replace="no"}	
-         {exp:channel:entries channel="jobs" limit="5"}			
-            {stash:job_title}{title}{/stash:pg_title}			
-            {stash:job_url}{url_title}{/stash:job_url}	
-         {/exp:channel:entries}
-      {/exp:stash:set_list}
+	{!-- save a list of 5 latest jobs for an hour --}
+	{exp:stash:set_list 	
+		 	name="jobs"	
+		 	parse="yes"	
+		 	save="yes"	
+		 	scope="site"	
+		 	refresh="60"	
+		 	replace="no"}	
+		{exp:channel:entries channel="jobs" limit="5"}			
+		    {stash:job_title}{title}{/stash:pg_title}			
+		    {stash:job_url}{url_title}{/stash:job_url}	
+		{/exp:channel:entries}
+	{/exp:stash:set_list}
+
+	{!-- save a html fragment for an hour, and output --}
+	{exp:stash:set
+	   name="my_job"
+	   parse="yes"
+	   save="yes"
+	   scope="site"
+	   refresh="60"
+	   replace="no"
+	   output="yes"
+	}
+	  	{exp:channel:entries channel="jobs" limit="1"}			
+		    {title}
+		{/exp:channel:entries}
+
+	{/exp:stash:set}
