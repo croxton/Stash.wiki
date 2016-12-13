@@ -42,7 +42,7 @@ Page views measured over 10 minutes, and we want a 5 minute pruning interval:
     ~500 page views (5 concurrent users) 
     stash_prune_probability: 0.4
 
-    ~250 page views (5 concurrent users) 
+    ~250 page views (2 concurrent users) 
     stash_prune_probability: 0.8
 
 ***
