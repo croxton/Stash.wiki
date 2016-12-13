@@ -26,6 +26,38 @@
 
 **Non-strict URLs** - It's very important to ensure that your templates return a 404 if additional segments are added to the URL or an entry doesn't exist. URL variants can bloat your cache.
 
+
+### Before caching, validate the routes into your website:
+
+    {!-- no results --}
+    {if no_results}
+       {redirect="404"}
+    {/if}
+
+    {!-- additional segments --}
+    {if segment_4}
+       {redirect="404"}
+    {/if}
+
+I highly recommend using [Resource Router](https://github.com/rsanchez/resource_router) to define and validate known routes:
+
+	'blog/:url_title' => function($router, $wildcard) {
+	   // valid blog entry (channel 2)?
+	   if ($wildcard->isValidUrlTitle(array('channel_id' => 2))) {
+	      
+	      // route to template
+	      $router->setTemplate('blog/post');
+	   }
+	},
+
+	// any other rules here
+
+	// send any other non-matching routes to 404
+	'.*' => function($router) {
+	    $router->set404();
+	},
+
+
 ### Fragment caching
 
       {!-- save a list of 5 latest jobs for an hour --}
