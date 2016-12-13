@@ -57,48 +57,43 @@ I highly recommend using [Resource Router](https://github.com/rsanchez/resource_
 	    $router->set404();
 	},
 
+### Page caching examples
 
-### Fragment caching
 
-      {!-- save a list of 5 latest jobs for an hour --}
-      {exp:stash:set_list 	
-         name="jobs"	
-         parse_tags="yes"	
-         save="yes"	
-         scope="site"	
-         refresh="60"	
-         replace="no"}	
-         {exp:channel:entries channel="jobs" limit="5"}			
-            {stash:job_title}{title}{/stash:pg_title}			
-            {stash:job_url}{url_title}{/stash:job_url}	
-         {/exp:channel:entries}
-      {/exp:stash:set_list}
+#### Static caching
 
-      {!-- Make the above a snippet or low variable and re-use --}
-      {snippet:stash_set_jobs_list}
+	{!-- simply add to the bottom of the template --}
+	{exp:stash:static logged_out_only="yes"}
 
-### Page caching
 
-#### With {exp:stash:cache}
-      {!-- templates/default_site/blog/index.html --}
-      {exp:stash:cache bundle="blog"}
+#### Database caching
 
-         {stash:embed:layouts:standard}
+	{!-- templates/default_site/blog/index.html --}
+	{exp:stash:cache unprefix="entry"}
 
-         {!-- capture channel data for a single entry --}  
-         {exp:channel:entries channel="blog" limit="1"}       
-            {exp:stash:set}        
-               {stash:pg_title}{title}{/stash:pg_title}       
-               {stash:pg_intro}{cf_blog_intro}{/stash:pg_intro}        
-               {stash:pg_body}{cf_blog_body}{/stash:pg_body}     
-            {/exp:stash:set} 
-         {/exp:channel:entries}
-         
-         {!-- this will be escaped --}   
-         {stash:nocache}     
-            Hi, {screen_name}   
-         {/stash:nocache}
-      {/exp:stash:cache}
+		{stash:embed:layouts:standard}
+
+		{!-- capture channel data for a single entry --}  
+		{exp:channel:entries channel="blog" limit="1"}    
+
+			{exp:stash:set}        
+		    	{stash:pg_title}{title}{/stash:pg_title}       
+		    	{stash:pg_intro}{cf_blog_intro}{/stash:pg_intro}        
+		    	{stash:pg_body}{cf_blog_body}{/stash:pg_body}     
+			{/exp:stash:set} 
+
+			{if entry:no_results}
+				{redirect="404"}
+			{/if}
+
+		{/exp:channel:entries}
+		
+		{!-- this will be escaped --}   
+		{stash:nocache}     
+		   Hi, {screen_name}   
+		{/stash:nocache}
+
+	{/exp:stash:cache}
 
 #### Or with {stash:embed}
 
@@ -125,3 +120,20 @@ I highly recommend using [Resource Router](https://github.com/rsanchez/resource_
       {stash:nocache}     
          Hi, {screen_name}   
       {/stash:nocache}
+
+
+### Fragment caching
+
+      {!-- save a list of 5 latest jobs for an hour --}
+      {exp:stash:set_list 	
+         name="jobs"	
+         parse_tags="yes"	
+         save="yes"	
+         scope="site"	
+         refresh="60"	
+         replace="no"}	
+         {exp:channel:entries channel="jobs" limit="5"}			
+            {stash:job_title}{title}{/stash:pg_title}			
+            {stash:job_url}{url_title}{/stash:job_url}	
+         {/exp:channel:entries}
+      {/exp:stash:set_list}
