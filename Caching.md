@@ -129,12 +129,13 @@ I highly recommend using [Resource Router](https://github.com/rsanchez/resource_
 
 	{!-- save a list of 5 latest jobs for an hour --}
 	{exp:stash:set_list 	
-		 	name="jobs"	
-		 	parse="yes"	
-		 	save="yes"	
-		 	scope="site"	
-		 	refresh="60"	
-		 	replace="no"}	
+		 name="jobs"	
+		 parse="yes"	
+		 save="yes"	
+		 scope="site"	
+		 refresh="60"	
+		 replace="no"
+	}	
 		{exp:channel:entries channel="jobs" limit="5"}			
 		    {stash:job_title}{title}{/stash:pg_title}			
 		    {stash:job_url}{url_title}{/stash:job_url}	
