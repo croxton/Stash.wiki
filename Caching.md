@@ -68,7 +68,6 @@ I highly recommend using [Resource Router](https://github.com/rsanchez/resource_
 
 #### Database caching, escaping some regions so they remain dynamic
 
-	{!-- templates/default_site/blog/index.html --}
 	{exp:stash:cache unprefix="entry"}
 
 		{stash:embed:layouts:standard}
@@ -95,31 +94,35 @@ I highly recommend using [Resource Router](https://github.com/rsanchez/resource_
 
 	{/exp:stash:cache}
 
-#### Or with {stash:embed}
+#### Database caching with stash embeds
 
-      {!-- templates/default_site/blog/index.html --}
-      {stash:embed  
-         name="@URI:base"  
-         file_name="viewmodels:base_vm"  
-         parse_stage="both"
-      }
+	{!-- templates/default_site/blog/index.html --}
+	{stash:embed  
+	 	name="@URI:base"  
+	 	file_name="viewmodels:base_vm"  
+	 	parse_stage="both"
+	}
 
-      {!-- stash_templates/viewmodels/base_vm.html --}
-      {stash:embed:layouts:standard}
+	{!-- stash_templates/viewmodels/base_vm.html --}
+	{stash:embed:layouts:standard}
 
-      {!-- capture channel data for a single entry --}  
-      {exp:channel:entries channel="blog" limit="1"}       
-         {exp:stash:set}        
-            {stash:pg_title}{title}{/stash:pg_title}       
-            {stash:pg_intro}{cf_blog_intro}{/stash:pg_intro}        
-            {stash:pg_body}{cf_blog_body}{/stash:pg_body}     
-         {/exp:stash:set} 
-      {/exp:channel:entries}
-      
-      {!-- this will be escaped --}   
-      {stash:nocache}     
-         Hi, {screen_name}   
-      {/stash:nocache}
+	{!-- capture channel data for a single entry --}  
+	{exp:channel:entries channel="blog" limit="1"}       
+	 	{exp:stash:set}        
+	    	{stash:pg_title}{title}{/stash:pg_title}       
+	    	{stash:pg_intro}{cf_blog_intro}{/stash:pg_intro}        
+	    	{stash:pg_body}{cf_blog_body}{/stash:pg_body}     
+	 	{/exp:stash:set} 
+
+	 	{if no_results}
+	 		{redirect="404"}
+	 	{/if}
+	{/exp:channel:entries}
+
+	{!-- this will be escaped --}   
+	{stash:nocache}     
+		Hi, {screen_name}   
+	{/stash:nocache}
 
 
 ### Fragment caching
