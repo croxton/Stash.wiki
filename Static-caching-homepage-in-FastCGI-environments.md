@@ -1,5 +1,5 @@
 # The problem
-In some hosting environments it is necessary to add an additional `?` to ExpressionEngine’s default `.htaccess` rule when removing `index.php` from URLs, so that the path is passed as a query string to index.php (see: [Removing index.php from URLs](https://docs.expressionengine.com/latest/urls/remove_index.php.html):
+In some hosting environments (CGI / FastCGI / PHP-FPM) it is necessary to add an additional `?` to ExpressionEngine’s default `.htaccess` rule when removing `index.php` from URLs, so that the path is passed as a query string to index.php (see: [Removing index.php from URLs](https://docs.expressionengine.com/latest/urls/remove_index.php.html):
 
     RewriteRule ^(.*)$ /index.php?/ [L]
 
