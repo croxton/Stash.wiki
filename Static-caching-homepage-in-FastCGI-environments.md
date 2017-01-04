@@ -28,7 +28,7 @@ Now add this block of rules **_above_** the original Stash static caching rules:
     RewriteCond %{REQUEST_METHOD} ^GET
     RewriteCond %{HTTP:ACT} !=^$
     RewriteCond %{HTTP:X-Requested-With} !=XMLHttpRequest 
-    RewriteCond %{QUERY_STRING} !^(css|ACT|URL|preview|&page)
+    RewriteCond %{QUERY_STRING} !^(css|ACT|URL|preview)
     RewriteCond %{HTTP_COOKIE} !exp_sessionid [NC]
     RewriteCond %{DOCUMENT_ROOT}/static_cache/[site_id]/home/index.html -f
     RewriteRule ^$ /static_cache/[site_id]/home/index.html [L,ENV=HOMEPAGE]
