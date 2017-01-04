@@ -9,3 +9,4 @@ A collection of techniques for solving specific problems in ExpressionEngine.
 * [[Visited page history]]    
 * [[Saving user preferences with jQuery & Stash]]    
 * [Filtering lists with match/against](Filtering lists with match against)
+* [Static caching homepage in FastCGI environments]
