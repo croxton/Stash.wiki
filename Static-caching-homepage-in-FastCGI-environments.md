@@ -3,7 +3,7 @@ In some hosting environments (where PHP is run as CGI, FastCGI or PHP-FPM on rec
 
     RewriteRule ^(.*)$ /index.php?/ [L]
 
-Should you wish to static cache the homepage you will find that, once this page is cached, every other URL is rewritten to the homepage when using Stash's default [static caching mod_rewrite rules](https://github.com/croxton/Stash/wiki/Static-cache-setup#htaccess-file).
+Should you use this rule and wish to static cache the homepage you will find that, once the homepage is cached, every other URL is rewritten to the homepage when using Stash's default [static caching mod_rewrite rules](https://github.com/croxton/Stash/wiki/Static-cache-setup#htaccess-file). 
 
 Fortunately you can use this workaround to cache both internal pages and the homepage.
 
