@@ -3,7 +3,7 @@
 
 Bug fixes
 
-* [SECURITY] Changed the way Stash session cookie data is encoded to prevent tampering.
+* Changed the way Stash session cookie data is encoded to prevent tampering.
 
 ## 3.0.4 (EE3)
 **Released October 20, 2016**
