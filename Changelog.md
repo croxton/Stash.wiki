@@ -1,3 +1,10 @@
+## 2.7.1 (EE2) / 3.0.5 (EE3)
+**Released February 2, 2017**
+
+Bug fixes
+
+* [SECURITY] Changed the way Stash session cookie data is encoded to prevent tampering.
+
 ## 3.0.4 (EE3)
 **Released October 20, 2016**
 
