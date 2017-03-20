@@ -47,3 +47,5 @@ Now add this block of rules **_above_** the original Stash static caching rules:
 
 
 As with the original rules, replace `[site_id]` with the id number of your site (usually `1` unless you are using MSM).
+
+Note that in some environments (notably, Nexcess hosting) you may need to adjust the rewrite condition that ignores POST requests. See this thread for details: http://expressionengine.stackexchange.com/questions/18550/stash-static-caching-not-ignoring-posts-like-i-think-it-should
