@@ -69,6 +69,14 @@ Follow these steps to setup static caching:
 
     </IfModule>
 
+#### POST requests not working?
+you may have trouble in some environments getting the static cache rewrite rule to ignore POSTed requests. Please see this thread for possible resolutions: 
+http://expressionengine.stackexchange.com/questions/18550/stash-static-caching-not-ignoring-posts-like-i-think-it-should
+
+#### Every page requests shows the homepage?
+In some environments you may find that static caching the homepage causes all other urls to start rewriting to the homepage. See this article for a solution: 
+[[Static-caching-homepage-in-FastCGI-environments]]
+
 ### Nginx version
 
 Drop this anywhere in your main location block:
