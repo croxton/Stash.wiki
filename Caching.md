@@ -32,7 +32,7 @@ DO use addressable URIs
 
     /products/shoes/mens/9
 
-AVOID query strings
+AVOID query strings (but if you must, don't cache these pages)
 
     /products?cat=shoe&type=mens&size=9
 
@@ -42,7 +42,7 @@ AVOID absolute URLs in templates
     https://shoes.com/assets/scripts/myscript.js
     https://shoes.co.uk/assets/scripts/myscript.js
 
-AVOID random entries
+AVOID random entries (but if you must, don't cache these pages)
 
     {exp:channel:entries orderby="random"}
 
