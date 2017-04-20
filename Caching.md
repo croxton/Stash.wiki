@@ -26,6 +26,36 @@
 
 **Non-strict URLs** - It's very important to ensure that your templates return a 404 if additional segments are added to the URL or an entry doesn't exist. URL variants can bloat your cache.
 
+### URL scheme
+
+DO use addressable URIs
+
+    /products/shoes/mens/9
+
+AVOID query strings
+
+    /products?cat=shoe&type=mens&size=9
+
+AVOID absolute URLs in templates
+
+    http://shoes.com/assets/scripts/myscript.js
+    https://shoes.com/assets/scripts/myscript.js
+    https://shoes.co.uk/assets/scripts/myscript.js
+
+AVOID random entries
+
+    {exp:channel:entries orderby="random"}
+
+DON'T cache page 2+ of paginated lists
+
+    /products/shoes/mens/9/P30
+
+DON'T cache 404s or invalid URIs
+
+    /404
+    /products/shoes/mens/9/unexpected-extra-segment
+    /products/shoes/mens/hey-i-should-be-a-number
+
 
 ### Before caching, validate the routes into your website:
 
