@@ -26,7 +26,7 @@
 
 **Non-strict URLs** - It's very important to ensure that your templates return a 404 if additional segments are added to the URL or an entry doesn't exist. URL variants can bloat your cache.
 
-### URL scheme
+### Carefully plan your URL scheme
 
 DO use addressable URIs
 
