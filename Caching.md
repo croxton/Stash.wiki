@@ -36,7 +36,7 @@ AVOID query strings (but if you must, don't cache these pages)
 
     /products?cat=shoe&type=mens&size=9
 
-AVOID absolute URLs in templates (unless you are absolutely sure your site will only be accessed via a single canonical domain)
+AVOID absolute URLs in templates (unless you are sure your site will only be accessed via a single canonical domain)
 
     http://shoes.com/assets/scripts/myscript.js
     https://shoes.com/assets/scripts/myscript.js
