@@ -24,7 +24,7 @@ The plugin requires Varnish to be installed on your server, and that some specia
   * Multi-language sites that use a cookie to select the currently displayed language will not work (use a unique url segment for each language instead).
   * Pages containing forms that make use of EE's built-in CSRF tokens will not work. One solution is to include them via AJAX to a URL path that you have specifically excluded.
 
-####Varnish 3.x
+#### Varnish 3.x
 
     # Configure backend with probing
     backend default {
@@ -247,7 +247,7 @@ The plugin requires Varnish to be installed on your server, and that some specia
         return (deliver);
     }
 
-####Varnish 4.x
+#### Varnish 4.x
 
     # Required for VCL 4.0
     vcl 4.0;
