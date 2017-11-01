@@ -1,3 +1,9 @@
+## 3.0.6 (EE3 / EE4)
+**Released November 1, 2017**
+
+* EE4 compatibility.
+
+
 ## 2.7.1 (EE2) / 3.0.5 (EE3)
 **Released February 2, 2017**
 
