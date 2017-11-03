@@ -1,4 +1,4 @@
-###Installation
+### Installation
 
 Mustash requires ExpressionEngine 2.4 - 2.10.x, or ExpressionEngine 3.1 or later. Some [plugin hooks](Mustash-plugins) require newer versions of ExpressionEngine, so please check that the plugins you want to use are supported by your version of EE, and that your third party modules are up-to-date.
 
@@ -45,7 +45,7 @@ Use a password generator to generate a strong key composed of 32 random characte
     $config['encryption_key'] = 'my key'; 
 
 
-####Configure settings
+#### Configure settings
 
 On the settings screen of Mustash:
 
@@ -56,21 +56,21 @@ On the settings screen of Mustash:
 ![](https://raw.github.com/wiki/croxton/Stash/images/settings.png)
 
 
-####Optional: setup static caching
+#### Optional: setup static caching
 
 [Setup static caching](Static-cache-setup)
 
 
-###Upgrading Mustash 1.x (EE2)
+### Upgrading Mustash 1.x (EE2)
 
 * Copy the mustash folder to ./system/expressionengine/third_party/
 * In the CP, navigate to Add-ons > Modules and click the 'Run module upgrades' link.
 
-###Upgrading Mustash 2.x (EE3)
+### Upgrading Mustash 2.x (EE3)
 
 * Copy the mustash folder to ./system/user/addons/
 * In the CP, navigate to Add-on Manager and click the 'Update to…' button for Mustash.
 
-###Upgrading from Mustash 1.x (EE2) to Mustash 2.x (EE3)
+### Upgrading from Mustash 1.x (EE2) to Mustash 2.x (EE3)
 
 Unfortunately there is no straightforward way to upgrade as an entirely new set of system hooks were introduced in EE 3. Please make a note of your rules before uninstalling Mustash 1.x. Install and setup Mustash 2.x as new and recreate your rules using the new hooks.
