@@ -1,7 +1,7 @@
 **[[Home]]**
 
 **Getting started**
-* [[Installing & upgrading]]
+* [[Installing and upgrading]]
 * [[Static cache setup]]  
 * [[Cache pruning configuration]]     
 * [[Changelog]]
