@@ -4,7 +4,7 @@ Variables can be set dynamically from the GET or POST superglobals and can optio
 
 _Variables that you create are available to templates embedded below the level at which you are using the tag, or later in the parse order of the current template._
 
-###Set / get
+### Set / get
 Set and get a variable.
 
 #### Standard syntax
@@ -29,7 +29,7 @@ Set and get a variable.
 	    {stash:content}Some content{/stash:content}
     {/exp:stash:set}
 
-####Short syntax
+#### Short syntax
 
     {!-- set a variable --}
     {exp:stash:foo}bar{/exp:stash:foo}
@@ -37,7 +37,7 @@ Set and get a variable.
     {!-- get a variable --}
     {exp:stash:foo}
 
-###Append / prepend
+### Append / prepend
 Append or prepend to a variable. If the variable you are trying to append or prepend to doesn't exist, it will be created.
 
     {exp:stash:set name="foo"}bar{/exp:stash:set}
@@ -51,7 +51,7 @@ Append or prepend to a variable. If the variable you are trying to append or pre
     {!-- get a variable (prints "barfoofoo") --}
     {exp:stash:get name="foo"}
 
-###Dynamic variables
+### Dynamic variables
 
 Get a variable from the $_GET or $_POST superglobal arrays. Use `match="#regex#"` to validate the global value against a regular expression. 
 
@@ -60,7 +60,7 @@ Get a variable from the $_GET or $_POST superglobal arrays. Use `match="#regex#"
 
 **Warning: Never trust values passed in the superglobal arrays. ALWAYS take care to validate your variables.**
 
-###Default values
+### Default values
 
 Set a default value for your variable placeholders.
 
@@ -70,9 +70,9 @@ Set a default value for your variable placeholders.
     If 'foo' doesn't exist, this will be printed
     {/exp:stash:block}
 
-###Conditionals
+### Conditionals
 
-####If/else advanced conditionals
+#### If/else advanced conditionals
 
     {!-- Set a native Stash variable --}
     {exp:stash:set_value name="foo" value="bar"}
@@ -96,7 +96,7 @@ Set a default value for your variable placeholders.
     Do this
     {/if}
 
-####Switchee
+#### Switchee
 
     {!-- Set a native Stash variable --}
     {exp:stash:set_value name="foo" value="bar"}
@@ -108,7 +108,7 @@ Set a default value for your variable placeholders.
         {/case}
     {/exp:switchee}
 
-###Copy
+### Copy
 
 Make a copy of an existing variable. By default the cloned variable will be created with the same scope, context and type of the original, but that can be changed:  
 
